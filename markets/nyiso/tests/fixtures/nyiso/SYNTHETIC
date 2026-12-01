@@ -1,0 +1,3 @@
+SYNTHETIC: every file here (and in variants/) is invented by tests/fixtures/make_fixtures.py; no value comes from a NYISO file. Never present these numbers as real.
+Values, interval stamps, days, PTIDs (seven-digit ids, a range NYISO's lists do not use) and every generator, bidder, equipment and constraint name are invented. Only the zone names and the reference row's name (NYISO_LBMP_REFERENCE) are NYISO's identifiers.
+The file layouts (file names, header lines, quoting, time formats, the repeated and skipped hours) follow NYISO's posted files. They are kept as format facts, needed only to read the files a user downloads from NYISO; no row of a NYISO file is reproduced.

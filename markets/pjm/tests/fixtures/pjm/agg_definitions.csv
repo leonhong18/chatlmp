@@ -1,0 +1,4 @@
+effective_date_ept,terminate_date_ept,agg_pnode_id,agg_pnode_name,bus_pnode_id,bus_pnode_name,bus_pnode_factor
+6/1/2026 12:00:00 AM,,2000001,ZONE ALPHA,1000001,ALDERTON 138 KV T1,0.5
+6/1/2026 12:00:00 AM,,2000001,ZONE ALPHA,1000002,BIRCHVALE 230 KV G1,0.3
+6/1/2026 12:00:00 AM,,2000001,ZONE ALPHA,1000003,CEDARHOLM 500 KV EHV,0.2

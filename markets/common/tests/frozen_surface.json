@@ -1,0 +1,3927 @@
+{
+ "exports": {
+  "chatlmp_markets.backcast": [
+   "ALL",
+   "Aggregate",
+   "AggregateResult",
+   "AggregateSupply",
+   "Bar",
+   "BarResult",
+   "E0Report",
+   "E0Spec",
+   "E1Report",
+   "E1Spec",
+   "E2Hour",
+   "E2Model",
+   "E2Options",
+   "E2Source",
+   "FleetUnit",
+   "FundamentalError",
+   "FundamentalResult",
+   "FundamentalStack",
+   "HOUR_CLASSES",
+   "Harness",
+   "HarnessError",
+   "HourClassifier",
+   "HourModel",
+   "InferenceOptions",
+   "InferredCommitment",
+   "IntertieModel",
+   "MISSING_INPUT",
+   "MaskedDay",
+   "MaskedError",
+   "MaskedOffer",
+   "POOL",
+   "Placement",
+   "Plan",
+   "PublishedOutput",
+   "Recovery",
+   "ResultStore",
+   "Scoreboard",
+   "Sourced",
+   "StackPiece",
+   "StoreError",
+   "SupplyMap",
+   "ThermalTranche",
+   "aggregate_curve",
+   "aggregates_from_params",
+   "bars_from_ladder",
+   "build_stack",
+   "canonical",
+   "check_aggregates",
+   "check_e0",
+   "check_e1",
+   "check_model",
+   "classify_hours",
+   "code_days",
+   "content_hash",
+   "copper_plate",
+   "decompose",
+   "e0_spec",
+   "e1_spec",
+   "error_stats",
+   "from_rows",
+   "full",
+   "ieso_clip_resplit",
+   "infer_commitment",
+   "inferred",
+   "locked",
+   "merge",
+   "missing_inputs",
+   "module_sources",
+   "package_data",
+   "place_fleet",
+   "published",
+   "recompute",
+   "recovery",
+   "sample_days",
+   "score",
+   "score_aggregates",
+   "select",
+   "source_hash",
+   "stamp",
+   "write_atomic",
+   "write_json"
+  ],
+  "chatlmp_markets.infer": [
+   "ConstraintLibrary",
+   "Entry",
+   "Fit",
+   "Identifiability",
+   "LossFit",
+   "Panel",
+   "Projection",
+   "Shadows",
+   "diagnose",
+   "fit_losses",
+   "holdout_mask",
+   "loss_factors",
+   "pivot",
+   "project",
+   "readoff",
+   "regress",
+   "shadows"
+  ],
+  "chatlmp_markets.model": [
+   "Area",
+   "CONGESTION",
+   "Citation",
+   "Component",
+   "Confidence",
+   "DERIVATIONS",
+   "Dual",
+   "ENERGY",
+   "FrozenMap",
+   "GHG",
+   "Horizon",
+   "IdentityReport",
+   "InjectionRow",
+   "LOSS",
+   "Lag",
+   "Link",
+   "Location",
+   "LocationSet",
+   "Market",
+   "ModelError",
+   "Param",
+   "Pass",
+   "PenaltyClass",
+   "PriceOutput",
+   "PriceSchema",
+   "ProcessClock",
+   "Product",
+   "Ref",
+   "RefUse",
+   "Reference",
+   "Requirement",
+   "Resolver",
+   "Run",
+   "Rung",
+   "STANDARD",
+   "WeightSet",
+   "active_areas",
+   "check_market",
+   "clock_on",
+   "currency_on",
+   "dated",
+   "dated_keys",
+   "derive_columns",
+   "money",
+   "parse_lag",
+   "parse_ref",
+   "per_mwh",
+   "references",
+   "refs",
+   "resolve",
+   "schema",
+   "sources"
+  ],
+  "chatlmp_markets.nodes": [
+   "ACCEPT",
+   "Aggregate",
+   "Anchor",
+   "AreaRecord",
+   "Assignment",
+   "Branch",
+   "CurationStore",
+   "FilingNames",
+   "Lexicon",
+   "Lexicons",
+   "MIN_SAMPLE",
+   "MaskedCodeError",
+   "MatchConfig",
+   "Matcher",
+   "Membership",
+   "Node",
+   "NodeRegistry",
+   "PRECISION",
+   "Placement",
+   "RegistryError",
+   "Site",
+   "SiteGraph",
+   "StationGraph",
+   "Target",
+   "Tie",
+   "TieReport",
+   "areas",
+   "assign",
+   "auto_accept",
+   "code_side_names",
+   "compare_counts",
+   "curation",
+   "curation_root",
+   "effective",
+   "gate",
+   "grade",
+   "graph",
+   "guard",
+   "kv_class",
+   "lexicon",
+   "load",
+   "market_root",
+   "matcher",
+   "name_tier",
+   "orphans",
+   "place_anchored",
+   "policy_ok",
+   "queue",
+   "registry",
+   "tie_counts",
+   "ties"
+  ],
+  "chatlmp_markets.params": [
+   "COLUMNS",
+   "CONFIDENCE",
+   "Change",
+   "Issue",
+   "MissingParam",
+   "ParamError",
+   "ParamTable",
+   "file_notices",
+   "load",
+   "notices",
+   "parse_day",
+   "parse_value",
+   "read",
+   "read_file",
+   "validate"
+  ],
+  "chatlmp_markets.plugin": [
+   "FEATURES",
+   "GUIDE",
+   "PLUGIN"
+  ],
+  "chatlmp_markets.registry": [
+   "ATTR",
+   "ATTR_ON",
+   "MarketRegistryError",
+   "NAME",
+   "NotDefinedOn",
+   "dated",
+   "get",
+   "ids",
+   "markets",
+   "on",
+   "owners",
+   "reset"
+  ],
+  "chatlmp_markets.timeline": [
+   "AmbiguousTime",
+   "BASES",
+   "CPT",
+   "EPT",
+   "EST",
+   "FIFTEEN_MIN",
+   "FIVE_MIN",
+   "HOURLY",
+   "IRREGULAR",
+   "Interval",
+   "IntervalKind",
+   "KINDS",
+   "NonexistentTime",
+   "PT",
+   "RollUp",
+   "SeriesIssue",
+   "TimeBase",
+   "TimeError",
+   "UTC",
+   "base",
+   "check_series",
+   "classify",
+   "day_start",
+   "epoch",
+   "fixed_divisor",
+   "flags_by_order",
+   "from_epoch",
+   "from_utc",
+   "grid",
+   "hour_ending_to_utc",
+   "hours_in_day",
+   "interval_end",
+   "kind",
+   "operating_day",
+   "repeated_from_abbrev",
+   "time_weighted",
+   "to_utc",
+   "to_utc_abbrev",
+   "to_utc_array",
+   "utc_to_hour_ending"
+  ],
+  "chatlmp_markets.clearing": [
+   "AddDemand",
+   "Adder",
+   "Amortization",
+   "AreaPrices",
+   "AreaSpec",
+   "Bid",
+   "CCTParams",
+   "CapRegime",
+   "Carry",
+   "Chain",
+   "ChainResult",
+   "ClearingError",
+   "Composite",
+   "ConductImpact",
+   "ConstraintError",
+   "Curve",
+   "CurveError",
+   "Cutter",
+   "DCPAParams",
+   "Demand",
+   "DemandCurve",
+   "DynamicPathAssessment",
+   "Eligibility",
+   "EnergyLimit",
+   "FastStartError",
+   "FastStartPricing",
+   "FastStartUnit",
+   "GraphResult",
+   "HourState",
+   "KV_TIERS_ERCOT",
+   "KvTiers",
+   "LMP",
+   "LinkRamp",
+   "LinkSpec",
+   "Lookahead",
+   "LookaheadChainResult",
+   "LookaheadError",
+   "LookaheadSolution",
+   "Mitigated",
+   "MitigatedOffer",
+   "MitigationError",
+   "MitigationResult",
+   "MitigationStep",
+   "Node",
+   "Offer",
+   "PassContext",
+   "PassGraph",
+   "PassResult",
+   "PenaltyRule",
+   "PenaltyTable",
+   "PriceError",
+   "Problem",
+   "ProxyOffers",
+   "Ramp",
+   "RampShare",
+   "Relaxation",
+   "ReleaseUnits",
+   "RequirementCurves",
+   "ReserveError",
+   "ReserveOffer",
+   "ReserveRequirement",
+   "ResourceCap",
+   "RollResult",
+   "Rolled",
+   "Row",
+   "RunContext",
+   "RunError",
+   "Scenario",
+   "Segment",
+   "SetLimits",
+   "Setter",
+   "Solution",
+   "SolveOptions",
+   "Stage",
+   "State",
+   "StepTest",
+   "Storage",
+   "TPSParams",
+   "Terminal",
+   "ThreePart",
+   "ThreePivotalSupplier",
+   "Threshold",
+   "TwoStepSCED",
+   "WHAT_IF_ONLY",
+   "WhatIfCase",
+   "WindowPlan",
+   "aggregate",
+   "assemble",
+   "average_blocks",
+   "bands",
+   "branch_rows",
+   "cap",
+   "clip_resplit",
+   "composite",
+   "composite_offer",
+   "external_key",
+   "fill",
+   "from_quadratic",
+   "identity_residual",
+   "injection_rows_from_market",
+   "intertie_split",
+   "lag_day",
+   "links_from_market",
+   "location_nodes",
+   "nearest_energized",
+   "nisl_row",
+   "plan",
+   "price_output",
+   "requirements_from_market",
+   "roll",
+   "rows_from_matrix",
+   "single_product",
+   "solve_chain",
+   "stages",
+   "step_minutes",
+   "steps",
+   "uniform",
+   "weights"
+  ],
+  "chatlmp_markets.clearing.mitigation": [
+   "CCTParams",
+   "ConductImpact",
+   "DCPAParams",
+   "DynamicPathAssessment",
+   "HourState",
+   "Level",
+   "MitigatedOffer",
+   "MitigationError",
+   "MitigationResult",
+   "MitigationStep",
+   "StepTest",
+   "TPSParams",
+   "ThreePivotalSupplier",
+   "Threshold",
+   "TwoStepSCED",
+   "WHAT_IF_ONLY",
+   "WhatIfCase"
+  ],
+  "chatlmp_markets.backcast.fundamental": [
+   "Basis",
+   "FundamentalError",
+   "FundamentalResult",
+   "FundamentalStack",
+   "IntertieModel",
+   "PublishedOutput",
+   "Sourced",
+   "StackPiece",
+   "ThermalTranche",
+   "build_stack",
+   "inferred",
+   "published"
+  ],
+  "chatlmp_markets.losses": [
+   "AreaLosses",
+   "LossError",
+   "LossFactors",
+   "from_components",
+   "from_delivery_factors",
+   "from_loss_price",
+   "linear_losses",
+   "loss_offset",
+   "rereference"
+  ],
+  "chatlmp_markets.data": [
+   "ATTR",
+   "MarketData",
+   "NONE",
+   "Read",
+   "SYNTHETIC_FILE",
+   "TABLES",
+   "archive_mark",
+   "data_for",
+   "reset",
+   "unread"
+  ],
+  "chatlmp_markets.externals": [
+   "ExternalAsynchronousResource",
+   "ExternalEquivalent",
+   "ExternalError",
+   "LoopFlow",
+   "ParallelFlow",
+   "ProxyRule",
+   "proxy_prices",
+   "proxy_rows"
+  ],
+  "chatlmp_markets.network": [
+   "Calibration",
+   "ConstraintMap",
+   "Grid",
+   "KINDS",
+   "LimitFlow",
+   "MarketAdapter",
+   "MarketTargets",
+   "Method",
+   "NetworkError",
+   "OFFSET",
+   "Objective",
+   "Pair",
+   "Published",
+   "Reference",
+   "SignTest",
+   "THETA_MAX",
+   "TIERS",
+   "TieFlow",
+   "TopologyEvent",
+   "Yardstick",
+   "ac_loss_factors",
+   "calibrate",
+   "effective_reactance",
+   "fill_references",
+   "fit",
+   "fit_identified",
+   "holdout_split",
+   "identified",
+   "limit_flow_residuals",
+   "loss_factor_residuals",
+   "pair_metrics",
+   "pairs_from_fit",
+   "published_reference",
+   "report",
+   "setup",
+   "shift_factor_residuals",
+   "sign_test",
+   "tie_flow_residuals",
+   "yardstick_report"
+  ],
+  "chatlmp_markets.research": [
+   "APPLIED_STATUS",
+   "COLUMNS",
+   "CONFIDENCE",
+   "ELEMENTS",
+   "EXTRACT",
+   "NUMERIC",
+   "RankRule",
+   "RecordRules",
+   "dataset_dirs",
+   "filed_mva",
+   "filed_rank",
+   "kv_levels",
+   "load_records",
+   "read_elements",
+   "xfmr_pair"
+  ],
+  "chatlmp_markets.testing": [
+   "MARK_CREDIT",
+   "MARK_ISSUE",
+   "MARK_NOTE",
+   "MARK_SYNTHETIC",
+   "check_case_provider",
+   "check_op",
+   "core_clone",
+   "core_root",
+   "core_suite",
+   "csv_variants",
+   "dst_days",
+   "fuzz_parser",
+   "good_param_rows",
+   "marks_for",
+   "mcp_error_paths",
+   "minimal_market",
+   "missing_marks",
+   "ops_under",
+   "param_csv",
+   "param_mutations",
+   "recording",
+   "sandbox_env",
+   "stamp_marks",
+   "ui_marks",
+   "uncovered_reads",
+   "wall_stamp"
+  ],
+  "chatlmp_markets.commands.common": [
+   "ALL_NOTES",
+   "NOTE",
+   "notes"
+  ],
+  "chatlmp_markets.network.assign": [
+   "Decision",
+   "Evidence",
+   "Policy",
+   "TIERS",
+   "resolve",
+   "spread_majority",
+   "spread_subareas"
+  ],
+  "chatlmp_markets.network.east": [
+   "CURATED",
+   "DC_TIES",
+   "DcTie",
+   "ERCOT_YAML",
+   "KEEP_CONVERTERS",
+   "REGION_YAML",
+   "build_core",
+   "converter_keep_ids",
+   "curated_evidence",
+   "dc_ties_frame",
+   "ercot_cut",
+   "ercot_polygon",
+   "polygon_of",
+   "region",
+   "write_core"
+  ],
+  "chatlmp_markets.network.slices": [
+   "RING_230",
+   "RING_345",
+   "SPECS",
+   "SPEC_BY_NAME",
+   "SliceReport",
+   "SliceSpec",
+   "UNASSIGNED",
+   "build_slice",
+   "dc_ties_for_slice",
+   "equivalent",
+   "ptdf_error",
+   "retained_mask"
+  ],
+  "chatlmp_markets.network.west": [
+   "DC_LINKS",
+   "DcLink",
+   "EDAM",
+   "ENRICH_KEYS",
+   "INPUT_KEYS",
+   "MARKET_AREA",
+   "Resolved",
+   "Ring",
+   "SLICES",
+   "SPP_WEST",
+   "SliceSpec",
+   "Sources",
+   "Stations",
+   "WEIM",
+   "WestParameters",
+   "build",
+   "check",
+   "constraint_buses",
+   "eia860_records",
+   "exactness",
+   "interchange",
+   "load_enrich",
+   "load_inputs",
+   "operator_area",
+   "pair_table",
+   "propagate",
+   "published_pairs",
+   "reduce_dc",
+   "resolve",
+   "slice_case",
+   "solve_dc",
+   "transfer_pairs",
+   "utility_records",
+   "west_config",
+   "west_polygon"
+  ]
+ },
+ "fields": {
+  "chatlmp_markets.backcast.Aggregate": [
+   "id",
+   "members",
+   "drop_deenergized",
+   "residual",
+   "reason"
+  ],
+  "chatlmp_markets.backcast.AggregateResult": [
+   "id",
+   "members",
+   "intervals",
+   "max_abs",
+   "worst",
+   "status",
+   "reason",
+   "present",
+   "unchecked"
+  ],
+  "chatlmp_markets.backcast.AggregateSupply": [
+   "floor",
+   "floor_cost",
+   "curve"
+  ],
+  "chatlmp_markets.backcast.Bar": [
+   "rung",
+   "metric",
+   "stat",
+   "le",
+   "min_n",
+   "classes"
+  ],
+  "chatlmp_markets.backcast.BarResult": [
+   "bar",
+   "value",
+   "n",
+   "ok",
+   "reason"
+  ],
+  "chatlmp_markets.backcast.E0Report": [
+   "market",
+   "source",
+   "rows",
+   "identity",
+   "energy",
+   "unconstrained",
+   "bounds",
+   "aggregates",
+   "reasons",
+   "notes",
+   "canonical",
+   "energy_series",
+   "clipped",
+   "errors",
+   "coverage",
+   "report_only"
+  ],
+  "chatlmp_markets.backcast.E0Spec": [
+   "source",
+   "price",
+   "rounding",
+   "tolerance",
+   "implied",
+   "energy",
+   "bounds",
+   "aggregate_tolerance",
+   "interval",
+   "location",
+   "area",
+   "max_skipped",
+   "unconstrained_exempt",
+   "constraints_complete",
+   "aggregate_min_share",
+   "interval_minutes",
+   "min_coverage",
+   "aggregates_report_only"
+  ],
+  "chatlmp_markets.backcast.E1Report": [
+   "market",
+   "method",
+   "intervals",
+   "locations",
+   "constraints",
+   "congestion",
+   "loss",
+   "identifiability",
+   "readoff",
+   "fit",
+   "losses",
+   "coverage",
+   "reasons",
+   "notes",
+   "errors",
+   "canonical",
+   "currency",
+   "checked"
+  ],
+  "chatlmp_markets.backcast.E1Spec": [
+   "method",
+   "offset",
+   "anchor",
+   "holdout_every",
+   "shadow_sign",
+   "min_mu",
+   "min_energy",
+   "rounding",
+   "congestion_median",
+   "congestion_p99",
+   "losses",
+   "loss_median",
+   "loss_p99",
+   "allow_unidentified",
+   "coverage_min",
+   "penalty_tolerance",
+   "report_only",
+   "pool_days"
+  ],
+  "chatlmp_markets.backcast.E2Hour": [
+   "hour",
+   "interval_end",
+   "areas",
+   "demand",
+   "bids",
+   "links",
+   "fixed",
+   "located",
+   "products",
+   "requirements",
+   "reserve_offers",
+   "published_lambda",
+   "published_mcp",
+   "binding",
+   "penalty_priced",
+   "missing"
+  ],
+  "chatlmp_markets.backcast.E2Options": [
+   "commitment",
+   "inference",
+   "solve_time_limit"
+  ],
+  "chatlmp_markets.backcast.FleetUnit": [
+   "id",
+   "source",
+   "capacity_mw",
+   "area",
+   "node",
+   "status"
+  ],
+  "chatlmp_markets.backcast.HourClassifier": [
+   "base",
+   "peak_hours",
+   "peak_days",
+   "scarcity_price",
+   "flagged"
+  ],
+  "chatlmp_markets.backcast.InferenceOptions": [
+   "fit_capacity",
+   "penalty_generation",
+   "penalty_capacity",
+   "penalty_reserves",
+   "transition",
+   "start_up_default",
+   "no_load_default",
+   "merit_weight",
+   "capacity_band",
+   "mip_rel_gap",
+   "time_limit"
+  ],
+  "chatlmp_markets.backcast.InferredCommitment": [
+   "day",
+   "status",
+   "aggregates",
+   "solver_status",
+   "objective",
+   "groups",
+   "pooled",
+   "notes",
+   "missing",
+   "ni_fitted",
+   "mip_gap"
+  ],
+  "chatlmp_markets.backcast.MaskedDay": [
+   "day",
+   "hours",
+   "offers",
+   "initial_on"
+  ],
+  "chatlmp_markets.backcast.MaskedOffer": [
+   "code",
+   "hour",
+   "curve",
+   "seq",
+   "area",
+   "eco_min",
+   "eco_max",
+   "no_load",
+   "start_up",
+   "min_up_h",
+   "min_down_h",
+   "status",
+   "virtual",
+   "reserve",
+   "reserve_mw"
+  ],
+  "chatlmp_markets.backcast.Placement": [
+   "level",
+   "shares",
+   "placed_mw",
+   "unplaced_mw",
+   "sources"
+  ],
+  "chatlmp_markets.backcast.Recovery": [
+   "n",
+   "agreement",
+   "capacity_agreement",
+   "capacity_mae",
+   "capacity_max"
+  ],
+  "chatlmp_markets.backcast.Scoreboard": [
+   "market",
+   "table",
+   "bars",
+   "notes",
+   "currency"
+  ],
+  "chatlmp_markets.backcast.SupplyMap": [
+   "areas",
+   "placement",
+   "areas_of",
+   "pooled"
+  ],
+  "chatlmp_markets.infer.Entry": [
+   "key",
+   "monitored",
+   "contingency",
+   "first_seen",
+   "last_seen",
+   "bindings",
+   "mass",
+   "limits",
+   "sf",
+   "sf_as_of",
+   "sf_method",
+   "observed"
+  ],
+  "chatlmp_markets.infer.Fit": [
+   "keys",
+   "locations",
+   "sf",
+   "offset",
+   "residual",
+   "train",
+   "identifiability",
+   "anchor",
+   "unidentified_at"
+  ],
+  "chatlmp_markets.infer.Identifiability": [
+   "intervals",
+   "constraints",
+   "rank",
+   "condition",
+   "never_binding",
+   "unidentified",
+   "collinear"
+  ],
+  "chatlmp_markets.infer.LossFit": [
+   "locations",
+   "ell",
+   "spread",
+   "n",
+   "series",
+   "identified",
+   "residual",
+   "train"
+  ],
+  "chatlmp_markets.infer.Panel": [
+   "intervals",
+   "locations",
+   "values"
+  ],
+  "chatlmp_markets.infer.Projection": [
+   "keys",
+   "locations",
+   "sf",
+   "delta",
+   "residual",
+   "pinned",
+   "identifiability",
+   "left_at_prior"
+  ],
+  "chatlmp_markets.infer.Shadows": [
+   "intervals",
+   "keys",
+   "values"
+  ],
+  "chatlmp_markets.model.Area": [
+   "id",
+   "interconnection",
+   "reference_da",
+   "reference_rt",
+   "energy_name",
+   "active",
+   "balance"
+  ],
+  "chatlmp_markets.model.Citation": [
+   "doc",
+   "version",
+   "section",
+   "url"
+  ],
+  "chatlmp_markets.model.Component": [
+   "id",
+   "source_names",
+   "sign",
+   "derived"
+  ],
+  "chatlmp_markets.model.Dual": [
+   "id",
+   "kind",
+   "value",
+   "penalty_priced",
+   "in_lmp"
+  ],
+  "chatlmp_markets.model.IdentityReport": [
+   "source",
+   "rows",
+   "failures",
+   "max_abs",
+   "tolerance",
+   "worst",
+   "skipped"
+  ],
+  "chatlmp_markets.model.Link": [
+   "id",
+   "kind",
+   "a",
+   "b",
+   "limit_ab",
+   "limit_ba",
+   "loss",
+   "ramp",
+   "nisl",
+   "turnaround"
+  ],
+  "chatlmp_markets.model.Location": [
+   "id",
+   "kind",
+   "area",
+   "weights"
+  ],
+  "chatlmp_markets.model.LocationSet": [
+   "id",
+   "within",
+   "relation",
+   "members",
+   "title",
+   "family"
+  ],
+  "chatlmp_markets.model.Market": [
+   "id",
+   "title",
+   "display_tz",
+   "areas",
+   "links",
+   "locations",
+   "weight_sets",
+   "products",
+   "requirements",
+   "penalty_classes",
+   "runs",
+   "da_passes",
+   "rt_chain",
+   "components",
+   "sources",
+   "ladder",
+   "docs",
+   "location_sets",
+   "injection_rows",
+   "clock",
+   "time_base",
+   "currency",
+   "currency_key"
+  ],
+  "chatlmp_markets.model.Param": [
+   "market",
+   "key",
+   "value",
+   "effective_from",
+   "effective_to",
+   "cite",
+   "confidence",
+   "note",
+   "unit"
+  ],
+  "chatlmp_markets.model.Pass": [
+   "id",
+   "demand",
+   "commitment",
+   "carry_from",
+   "runs",
+   "mitigation",
+   "sets_prices",
+   "process",
+   "carry_da",
+   "horizon"
+  ],
+  "chatlmp_markets.model.PenaltyClass": [
+   "id",
+   "bands",
+   "basis",
+   "collective",
+   "external",
+   "band_keys"
+  ],
+  "chatlmp_markets.model.PriceOutput": [
+   "market",
+   "run",
+   "interval_end",
+   "stamp",
+   "params_as_of",
+   "prices",
+   "duals"
+  ],
+  "chatlmp_markets.model.PriceSchema": [
+   "source",
+   "price",
+   "components",
+   "rounding",
+   "tolerance",
+   "worst_kept"
+  ],
+  "chatlmp_markets.model.Product": [
+   "id",
+   "direction",
+   "response_min",
+   "online",
+   "offline",
+   "duration_h",
+   "mileage",
+   "response_key",
+   "duration_key",
+   "durations",
+   "duration_keys"
+  ],
+  "chatlmp_markets.model.Reference": [
+   "kind",
+   "bus",
+   "weights"
+  ],
+  "chatlmp_markets.model.Requirement": [
+   "id",
+   "products",
+   "locations",
+   "sense",
+   "quantity",
+   "curve",
+   "kind"
+  ],
+  "chatlmp_markets.model.Rung": [
+   "id",
+   "metric",
+   "bar",
+   "needs",
+   "config"
+  ],
+  "chatlmp_markets.model.Run": [
+   "id",
+   "role",
+   "transforms",
+   "penalties",
+   "integers",
+   "from_run",
+   "publishes",
+   "horizon"
+  ],
+  "chatlmp_markets.model.WeightSet": [
+   "id",
+   "rule",
+   "members",
+   "lag"
+  ],
+  "chatlmp_markets.model.Horizon": [
+   "key",
+   "unit"
+  ],
+  "chatlmp_markets.model.InjectionRow": [
+   "id",
+   "kind",
+   "limit",
+   "reverse_limit",
+   "sets",
+   "links",
+   "members",
+   "delta",
+   "penalty",
+   "component",
+   "published",
+   "title",
+   "floor"
+  ],
+  "chatlmp_markets.model.Lag": [
+   "kind",
+   "days"
+  ],
+  "chatlmp_markets.model.ProcessClock": [
+   "process",
+   "interval",
+   "cadence",
+   "deadlines"
+  ],
+  "chatlmp_markets.model.Ref": [
+   "scheme",
+   "name"
+  ],
+  "chatlmp_markets.model.RefUse": [
+   "record",
+   "id",
+   "field",
+   "text"
+  ],
+  "chatlmp_markets.nodes.AreaRecord": [
+   "station",
+   "area",
+   "source",
+   "detail"
+  ],
+  "chatlmp_markets.nodes.Assignment": [
+   "station",
+   "area",
+   "tier",
+   "sources",
+   "conflict",
+   "weak"
+  ],
+  "chatlmp_markets.nodes.Branch": [
+   "id",
+   "a",
+   "b",
+   "kv",
+   "kind"
+  ],
+  "chatlmp_markets.nodes.Tie": [
+   "branch",
+   "a",
+   "b",
+   "area_a",
+   "area_b",
+   "kv",
+   "kind",
+   "weak"
+  ],
+  "chatlmp_markets.nodes.TieReport": [
+   "ties",
+   "internal",
+   "unresolved"
+  ],
+  "chatlmp_markets.nodes.SiteGraph": [
+   "node",
+   "kv",
+   "adj",
+   "bus_of",
+   "walk_km",
+   "default_walk_km"
+  ],
+  "chatlmp_markets.nodes.FilingNames": [
+   "record",
+   "from_code",
+   "to_code",
+   "from_name",
+   "to_name"
+  ],
+  "chatlmp_markets.nodes.Lexicon": [
+   "owner",
+   "drop",
+   "expand",
+   "suffixes",
+   "min_stem",
+   "stem",
+   "stem_strip",
+   "min_prefix",
+   "min_abbrev"
+  ],
+  "chatlmp_markets.nodes.Lexicons": [
+   "default",
+   "owners"
+  ],
+  "chatlmp_markets.nodes.Anchor": [
+   "target",
+   "kind",
+   "lon",
+   "lat",
+   "site",
+   "confidence",
+   "source",
+   "detail",
+   "radius_km",
+   "independent",
+   "row",
+   "basis"
+  ],
+  "chatlmp_markets.nodes.MatchConfig": [
+   "accept",
+   "precision",
+   "min_sample",
+   "ref_lat",
+   "site_km",
+   "right_km",
+   "pool_km",
+   "pool_n",
+   "zone_k",
+   "zone_ok",
+   "reach_km",
+   "locality_ok_km",
+   "position_km",
+   "position_scale_km",
+   "locality_scale_km",
+   "kv_rel",
+   "primary_sources",
+   "ungraded_sources",
+   "blind_sources",
+   "rounds",
+   "masked_patterns"
+  ],
+  "chatlmp_markets.nodes.Placement": [
+   "target",
+   "site",
+   "lon",
+   "lat",
+   "method",
+   "confidence",
+   "evidence",
+   "review",
+   "site_name"
+  ],
+  "chatlmp_markets.nodes.Site": [
+   "id",
+   "lon",
+   "lat",
+   "kvs",
+   "names",
+   "name",
+   "in_footprint",
+   "graph_key"
+  ],
+  "chatlmp_markets.nodes.Target": [
+   "id",
+   "names",
+   "kvs",
+   "zone",
+   "owner",
+   "origin"
+  ],
+  "chatlmp_markets.nodes.Aggregate": [
+   "id",
+   "kind",
+   "rule",
+   "effective_from",
+   "effective_to",
+   "title",
+   "source"
+  ],
+  "chatlmp_markets.nodes.Membership": [
+   "aggregate",
+   "node",
+   "effective_from",
+   "effective_to",
+   "weight",
+   "source"
+  ],
+  "chatlmp_markets.nodes.Node": [
+   "id",
+   "kind",
+   "effective_from",
+   "effective_to",
+   "name",
+   "station",
+   "kv",
+   "area",
+   "owner",
+   "lon",
+   "lat",
+   "source"
+  ],
+  "chatlmp_markets.params.Change": [
+   "key",
+   "kind",
+   "before",
+   "after"
+  ],
+  "chatlmp_markets.params.Issue": [
+   "level",
+   "path",
+   "line",
+   "key",
+   "message"
+  ],
+  "chatlmp_markets.timeline.TimeBase": [
+   "id",
+   "zone",
+   "title"
+  ],
+  "chatlmp_markets.timeline.Interval": [
+   "end",
+   "seconds"
+  ],
+  "chatlmp_markets.timeline.IntervalKind": [
+   "id",
+   "seconds"
+  ],
+  "chatlmp_markets.timeline.RollUp": [
+   "end",
+   "period",
+   "value",
+   "covered",
+   "count"
+  ],
+  "chatlmp_markets.timeline.SeriesIssue": [
+   "kind",
+   "at",
+   "detail"
+  ],
+  "chatlmp_markets.clearing.LookaheadChainResult": [
+   "chain",
+   "solutions",
+   "notes"
+  ],
+  "chatlmp_markets.clearing.LookaheadSolution": [
+   "status",
+   "steps",
+   "objective",
+   "ramp_mu",
+   "ramp_slack",
+   "soc",
+   "soc_value",
+   "terminal_mu",
+   "penalty_priced",
+   "info",
+   "lookahead",
+   "_disp",
+   "_pricing"
+  ],
+  "chatlmp_markets.clearing.Ramp": [
+   "resource",
+   "up",
+   "down",
+   "kind",
+   "penalty"
+  ],
+  "chatlmp_markets.clearing.Rolled": [
+   "index",
+   "state_in",
+   "state_out",
+   "solution",
+   "intervals"
+  ],
+  "chatlmp_markets.clearing.RollResult": [
+   "runs"
+  ],
+  "chatlmp_markets.clearing.Setter": [
+   "resource",
+   "node",
+   "price",
+   "lmp",
+   "rent"
+  ],
+  "chatlmp_markets.clearing.Stage": [
+   "pass_id",
+   "run",
+   "carries_from",
+   "plan"
+  ],
+  "chatlmp_markets.clearing.State": [
+   "dispatch",
+   "soc",
+   "flows",
+   "bids",
+   "commitment"
+  ],
+  "chatlmp_markets.clearing.Storage": [
+   "id",
+   "soc_min",
+   "soc_max",
+   "discharge",
+   "charge",
+   "eta_discharge",
+   "eta_charge",
+   "exclusive"
+  ],
+  "chatlmp_markets.clearing.Terminal": [
+   "resource",
+   "lo",
+   "hi",
+   "value",
+   "penalty",
+   "kind"
+  ],
+  "chatlmp_markets.clearing.WindowPlan": [
+   "run",
+   "minutes",
+   "advance_min"
+  ],
+  "chatlmp_markets.clearing.AddDemand": [
+   "bids",
+   "fixed"
+  ],
+  "chatlmp_markets.clearing.Adder": [
+   "basis",
+   "floor"
+  ],
+  "chatlmp_markets.clearing.Amortization": [
+   "rounding",
+   "interval_min",
+   "floor_min",
+   "fixed_min",
+   "no_load",
+   "no_load_after_run",
+   "startup_after_run"
+  ],
+  "chatlmp_markets.clearing.AreaPrices": [
+   "cap",
+   "floor",
+   "areas"
+  ],
+  "chatlmp_markets.clearing.AreaSpec": [
+   "id",
+   "offset",
+   "price_cap",
+   "price_floor"
+  ],
+  "chatlmp_markets.clearing.Bid": [
+   "id",
+   "node",
+   "curve",
+   "max_mw",
+   "min_mw"
+  ],
+  "chatlmp_markets.clearing.CapRegime": [
+   "soft",
+   "hard",
+   "threshold",
+   "offers",
+   "area_caps",
+   "basis"
+  ],
+  "chatlmp_markets.clearing.Carry": [
+   "mode",
+   "exclude",
+   "others"
+  ],
+  "chatlmp_markets.clearing.ChainResult": [
+   "chain",
+   "solutions",
+   "notes"
+  ],
+  "chatlmp_markets.clearing.Composite": [
+   "offer",
+   "startup",
+   "no_load",
+   "dropped",
+   "cut"
+  ],
+  "chatlmp_markets.clearing.Curve": [
+   "points",
+   "kind",
+   "side",
+   "eligibility"
+  ],
+  "chatlmp_markets.clearing.Cutter": [
+   "coarse_dp",
+   "max_coarse",
+   "window",
+   "step",
+   "max_fine",
+   "two_pass",
+   "one_pass_range"
+  ],
+  "chatlmp_markets.clearing.Demand": [
+   "fixed",
+   "bids",
+   "offers",
+   "reserve_offers"
+  ],
+  "chatlmp_markets.clearing.DemandCurve": [
+   "violation",
+   "beyond",
+   "basis"
+  ],
+  "chatlmp_markets.clearing.Eligibility": [
+   "max_start_min",
+   "max_min_run_min",
+   "with_notification",
+   "self_scheduled",
+   "market_committed_only",
+   "offline_max_start_min",
+   "offline_fuel_limited"
+  ],
+  "chatlmp_markets.clearing.EnergyLimit": [
+   "id",
+   "resource",
+   "mwh",
+   "direction",
+   "process"
+  ],
+  "chatlmp_markets.clearing.FastStartPricing": [
+   "units",
+   "eligibility",
+   "method",
+   "amortization",
+   "relax",
+   "offline",
+   "offline_rule",
+   "gsf",
+   "emergency",
+   "cap",
+   "cap_drop"
+  ],
+  "chatlmp_markets.clearing.FastStartUnit": [
+   "offer",
+   "start_min",
+   "min_run_min",
+   "notification_min",
+   "startup",
+   "no_load",
+   "eco_max",
+   "emergency_max",
+   "self_scheduled",
+   "market_committed",
+   "fuel_limited",
+   "excluded",
+   "elapsed_min"
+  ],
+  "chatlmp_markets.clearing.GraphResult": [
+   "process",
+   "setter",
+   "passes",
+   "mode"
+  ],
+  "chatlmp_markets.clearing.KvTiers": [
+   "tiers"
+  ],
+  "chatlmp_markets.clearing.LinkRamp": [
+   "prior",
+   "minutes",
+   "rates",
+   "turnaround"
+  ],
+  "chatlmp_markets.clearing.LinkSpec": [
+   "id",
+   "kind",
+   "a",
+   "b",
+   "limit_ab",
+   "limit_ba",
+   "loss",
+   "loss_rate",
+   "at_a",
+   "at_b",
+   "ramp",
+   "cost_ab",
+   "cost_ba",
+   "loss_at",
+   "exclusive"
+  ],
+  "chatlmp_markets.clearing.Mitigated": [
+   "offers",
+   "resolve",
+   "carry",
+   "notes"
+  ],
+  "chatlmp_markets.clearing.Node": [
+   "id",
+   "area",
+   "loss",
+   "load"
+  ],
+  "chatlmp_markets.clearing.Offer": [
+   "id",
+   "node",
+   "curve",
+   "max_mw",
+   "min_mw",
+   "three_part",
+   "segments",
+   "min_cost"
+  ],
+  "chatlmp_markets.clearing.PassContext": [
+   "pass_",
+   "problem",
+   "results",
+   "notes",
+   "result"
+  ],
+  "chatlmp_markets.clearing.PassResult": [
+   "pass_",
+   "result",
+   "unmitigated",
+   "commitments",
+   "notes",
+   "status"
+  ],
+  "chatlmp_markets.clearing.PenaltyRule": [
+   "cls",
+   "tier",
+   "penalty"
+  ],
+  "chatlmp_markets.clearing.PenaltyTable": [
+   "id",
+   "rules",
+   "tiers"
+  ],
+  "chatlmp_markets.clearing.ProxyOffers": [
+   "offers",
+   "floor",
+   "cap"
+  ],
+  "chatlmp_markets.clearing.RampShare": [
+   "id",
+   "resource",
+   "rate",
+   "products",
+   "share",
+   "direction",
+   "energy_minutes",
+   "prior"
+  ],
+  "chatlmp_markets.clearing.Relaxation": [
+   "strategy",
+   "classes",
+   "over",
+   "delta",
+   "also",
+   "over_of"
+  ],
+  "chatlmp_markets.clearing.ReleaseUnits": [
+   "offers",
+   "drop_reserves"
+  ],
+  "chatlmp_markets.clearing.RequirementCurves": [
+   "curves"
+  ],
+  "chatlmp_markets.clearing.ReserveOffer": [
+   "resource",
+   "product",
+   "mw",
+   "price",
+   "offline_mw",
+   "mileage_price",
+   "mileage_ratio"
+  ],
+  "chatlmp_markets.clearing.ReserveRequirement": [
+   "id",
+   "products",
+   "sense",
+   "quantity",
+   "curve",
+   "nodes",
+   "location",
+   "share_cap",
+   "kind"
+  ],
+  "chatlmp_markets.clearing.ResourceCap": [
+   "id",
+   "resource",
+   "products",
+   "mw"
+  ],
+  "chatlmp_markets.clearing.Row": [
+   "id",
+   "nodes",
+   "upper",
+   "lower",
+   "links",
+   "f0",
+   "kind",
+   "cls",
+   "kv",
+   "facility",
+   "penalty",
+   "hard",
+   "component",
+   "capacity"
+  ],
+  "chatlmp_markets.clearing.RunContext": [
+   "run",
+   "source",
+   "results",
+   "base",
+   "notes",
+   "replay"
+  ],
+  "chatlmp_markets.clearing.Scenario": [
+   "id",
+   "products",
+   "factor",
+   "rows",
+   "nodes",
+   "limits",
+   "cls",
+   "penalty"
+  ],
+  "chatlmp_markets.clearing.Segment": [
+   "width",
+   "price",
+   "slope",
+   "sets_price"
+  ],
+  "chatlmp_markets.clearing.SetLimits": [
+   "limits"
+  ],
+  "chatlmp_markets.clearing.Solution": [
+   "status",
+   "objective",
+   "lp_objective",
+   "dispatch",
+   "bids",
+   "commitment",
+   "flows",
+   "link_loss",
+   "injection",
+   "lam",
+   "mu",
+   "eta",
+   "link_mu",
+   "node_price",
+   "row_flow",
+   "violation",
+   "penalty_priced",
+   "shortage",
+   "relaxed",
+   "info",
+   "problem",
+   "reserve",
+   "sigma",
+   "procured",
+   "reserve_shortfall",
+   "commitment_level"
+  ],
+  "chatlmp_markets.clearing.SolveOptions": [
+   "penalties",
+   "pricing_penalties",
+   "classes",
+   "external",
+   "relaxation",
+   "cutter",
+   "apply_eligibility",
+   "presolve",
+   "warm",
+   "time_limit",
+   "mip_rel_gap"
+  ],
+  "chatlmp_markets.clearing.ThreePart": [
+   "startup",
+   "no_load",
+   "min_mw",
+   "min_energy",
+   "status",
+   "initially_on"
+  ],
+  "chatlmp_markets.clearing.mitigation.CCTParams": [
+   "eci_threshold",
+   "sf_share",
+   "sf_floor",
+   "relief_sf",
+   "dme_share",
+   "mitigate_sf",
+   "epsilon"
+  ],
+  "chatlmp_markets.clearing.mitigation.ConductImpact": [
+   "conduct",
+   "impact",
+   "groups",
+   "references",
+   "scope",
+   "mitigate_to",
+   "options"
+  ],
+  "chatlmp_markets.clearing.mitigation.DCPAParams": [
+   "n_pivotal",
+   "min_sf"
+  ],
+  "chatlmp_markets.clearing.mitigation.DynamicPathAssessment": [
+   "params",
+   "owners",
+   "debs",
+   "net_load",
+   "rows",
+   "options"
+  ],
+  "chatlmp_markets.clearing.mitigation.HourState": [
+   "noncompetitive",
+   "mitigated"
+  ],
+  "chatlmp_markets.clearing.mitigation.MitigatedOffer": [
+   "offer",
+   "rule",
+   "reasons"
+  ],
+  "chatlmp_markets.clearing.mitigation.MitigationResult": [
+   "shape",
+   "tests",
+   "mitigated",
+   "offers",
+   "problem",
+   "reference",
+   "reference_run",
+   "final",
+   "state",
+   "notice"
+  ],
+  "chatlmp_markets.clearing.mitigation.StepTest": [
+   "subject",
+   "kind",
+   "passed",
+   "reasons",
+   "metrics",
+   "side"
+  ],
+  "chatlmp_markets.clearing.mitigation.TPSParams": [
+   "n_pivotal",
+   "price_screen",
+   "min_sf",
+   "committed_hours"
+  ],
+  "chatlmp_markets.clearing.mitigation.ThreePivotalSupplier": [
+   "params",
+   "owners",
+   "cost_schedules",
+   "required",
+   "rows",
+   "options"
+  ],
+  "chatlmp_markets.clearing.mitigation.Threshold": [
+   "pct",
+   "adder",
+   "combine",
+   "exempt_below"
+  ],
+  "chatlmp_markets.clearing.mitigation.TwoStepSCED": [
+   "params",
+   "owners",
+   "moc",
+   "floors",
+   "available",
+   "keep_mw",
+   "rows",
+   "options"
+  ],
+  "chatlmp_markets.clearing.mitigation.WhatIfCase": [
+   "id",
+   "title",
+   "step",
+   "problem"
+  ],
+  "chatlmp_markets.backcast.fundamental.FundamentalResult": [
+   "status",
+   "price",
+   "marginal",
+   "dispatch",
+   "provenance",
+   "inferred",
+   "basis"
+  ],
+  "chatlmp_markets.backcast.fundamental.FundamentalStack": [
+   "pieces",
+   "fixed"
+  ],
+  "chatlmp_markets.backcast.fundamental.IntertieModel": [
+   "id",
+   "neighbour_price",
+   "hurdle",
+   "import_limit",
+   "export_limit",
+   "slope"
+  ],
+  "chatlmp_markets.backcast.fundamental.PublishedOutput": [
+   "id",
+   "kind",
+   "output",
+   "price"
+  ],
+  "chatlmp_markets.backcast.fundamental.Sourced": [
+   "value",
+   "basis",
+   "source"
+  ],
+  "chatlmp_markets.backcast.fundamental.StackPiece": [
+   "id",
+   "kind",
+   "side",
+   "mw",
+   "price",
+   "slope",
+   "inputs",
+   "modelled"
+  ],
+  "chatlmp_markets.backcast.fundamental.ThermalTranche": [
+   "id",
+   "fuel",
+   "capacity",
+   "heat_rate",
+   "vom",
+   "availability"
+  ],
+  "chatlmp_markets.losses.AreaLosses": [
+   "factors",
+   "offset"
+  ],
+  "chatlmp_markets.losses.LossFactors": [
+   "factors",
+   "reference",
+   "missing",
+   "default"
+  ],
+  "chatlmp_markets.externals.ExternalAsynchronousResource": [
+   "id",
+   "node",
+   "limit_import",
+   "limit_export",
+   "offer",
+   "bid",
+   "loss",
+   "ramp"
+  ],
+  "chatlmp_markets.externals.ExternalEquivalent": [
+   "id",
+   "injections"
+  ],
+  "chatlmp_markets.externals.LoopFlow": [
+   "id",
+   "injections",
+   "withdrawals"
+  ],
+  "chatlmp_markets.externals.ParallelFlow": [
+   "id",
+   "flows"
+  ],
+  "chatlmp_markets.externals.ProxyRule": [
+   "node",
+   "import_floor",
+   "export_cap"
+  ],
+  "chatlmp_markets.network.Calibration": [
+   "x",
+   "tier",
+   "calibrated",
+   "theta",
+   "info",
+   "group",
+   "cal_g",
+   "sig_g",
+   "objective",
+   "th",
+   "summary",
+   "pair_rows",
+   "sign_test"
+  ],
+  "chatlmp_markets.network.ConstraintMap": [
+   "branch",
+   "sign",
+   "outage",
+   "element",
+   "endpoints"
+  ],
+  "chatlmp_markets.network.LimitFlow": [
+   "key",
+   "branch",
+   "sign",
+   "limit_mw",
+   "flow_mw"
+  ],
+  "chatlmp_markets.network.MarketTargets": [
+   "market",
+   "published"
+  ],
+  "chatlmp_markets.network.Method": [
+   "sigma_line",
+   "sigma_transformer",
+   "sigma_sf",
+   "sigma_sourced",
+   "n_eff",
+   "id_ratio",
+   "theta_max",
+   "holdout",
+   "seed",
+   "min_buses",
+   "maxiter",
+   "maxcor"
+  ],
+  "chatlmp_markets.network.Pair": [
+   "key",
+   "element",
+   "branch",
+   "sign",
+   "outage",
+   "buses",
+   "y",
+   "endpoints",
+   "inferred",
+   "reference"
+  ],
+  "chatlmp_markets.network.Published": [
+   "kind",
+   "how",
+   "status",
+   "bars"
+  ],
+  "chatlmp_markets.network.Reference": [
+   "kind",
+   "weights"
+  ],
+  "chatlmp_markets.network.SignTest": [
+   "radius_km",
+   "max_candidates",
+   "moved",
+   "min_moved",
+   "threshold",
+   "min_events"
+  ],
+  "chatlmp_markets.network.TieFlow": [
+   "name",
+   "branches",
+   "mw"
+  ],
+  "chatlmp_markets.network.TopologyEvent": [
+   "key",
+   "day",
+   "buses",
+   "steps",
+   "why"
+  ],
+  "chatlmp_markets.network.Yardstick": [
+   "key",
+   "label",
+   "official",
+   "low",
+   "high",
+   "source"
+  ],
+  "chatlmp_markets.research.RankRule": [
+   "rank",
+   "label",
+   "kinds",
+   "element_types",
+   "statuses",
+   "confidences",
+   "basis"
+  ],
+  "chatlmp_markets.research.RecordRules": [
+   "market",
+   "excluded",
+   "restricted",
+   "echo",
+   "echo_reason",
+   "requote_kinds",
+   "floor_mva",
+   "floor_amps",
+   "rank",
+   "default_rank"
+  ],
+  "chatlmp_markets.backcast.FundamentalResult": [
+   "status",
+   "price",
+   "marginal",
+   "dispatch",
+   "provenance",
+   "inferred",
+   "basis"
+  ],
+  "chatlmp_markets.backcast.FundamentalStack": [
+   "pieces",
+   "fixed"
+  ],
+  "chatlmp_markets.backcast.IntertieModel": [
+   "id",
+   "neighbour_price",
+   "hurdle",
+   "import_limit",
+   "export_limit",
+   "slope"
+  ],
+  "chatlmp_markets.backcast.PublishedOutput": [
+   "id",
+   "kind",
+   "output",
+   "price"
+  ],
+  "chatlmp_markets.backcast.Sourced": [
+   "value",
+   "basis",
+   "source"
+  ],
+  "chatlmp_markets.backcast.StackPiece": [
+   "id",
+   "kind",
+   "side",
+   "mw",
+   "price",
+   "slope",
+   "inputs",
+   "modelled"
+  ],
+  "chatlmp_markets.backcast.ThermalTranche": [
+   "id",
+   "fuel",
+   "capacity",
+   "heat_rate",
+   "vom",
+   "availability"
+  ],
+  "chatlmp_markets.clearing.CCTParams": [
+   "eci_threshold",
+   "sf_share",
+   "sf_floor",
+   "relief_sf",
+   "dme_share",
+   "mitigate_sf",
+   "epsilon"
+  ],
+  "chatlmp_markets.clearing.ConductImpact": [
+   "conduct",
+   "impact",
+   "groups",
+   "references",
+   "scope",
+   "mitigate_to",
+   "options"
+  ],
+  "chatlmp_markets.clearing.DCPAParams": [
+   "n_pivotal",
+   "min_sf"
+  ],
+  "chatlmp_markets.clearing.DynamicPathAssessment": [
+   "params",
+   "owners",
+   "debs",
+   "net_load",
+   "rows",
+   "options"
+  ],
+  "chatlmp_markets.clearing.HourState": [
+   "noncompetitive",
+   "mitigated"
+  ],
+  "chatlmp_markets.clearing.MitigatedOffer": [
+   "offer",
+   "rule",
+   "reasons"
+  ],
+  "chatlmp_markets.clearing.MitigationResult": [
+   "shape",
+   "tests",
+   "mitigated",
+   "offers",
+   "problem",
+   "reference",
+   "reference_run",
+   "final",
+   "state",
+   "notice"
+  ],
+  "chatlmp_markets.clearing.StepTest": [
+   "subject",
+   "kind",
+   "passed",
+   "reasons",
+   "metrics",
+   "side"
+  ],
+  "chatlmp_markets.clearing.TPSParams": [
+   "n_pivotal",
+   "price_screen",
+   "min_sf",
+   "committed_hours"
+  ],
+  "chatlmp_markets.clearing.ThreePivotalSupplier": [
+   "params",
+   "owners",
+   "cost_schedules",
+   "required",
+   "rows",
+   "options"
+  ],
+  "chatlmp_markets.clearing.Threshold": [
+   "pct",
+   "adder",
+   "combine",
+   "exempt_below"
+  ],
+  "chatlmp_markets.clearing.TwoStepSCED": [
+   "params",
+   "owners",
+   "moc",
+   "floors",
+   "available",
+   "keep_mw",
+   "rows",
+   "options"
+  ],
+  "chatlmp_markets.clearing.WhatIfCase": [
+   "id",
+   "title",
+   "step",
+   "problem"
+  ],
+  "chatlmp_markets.data.Read": [
+   "frame",
+   "issues"
+  ],
+  "chatlmp_markets.network.assign.Decision": [
+   "station",
+   "area",
+   "tier",
+   "confidence",
+   "sources",
+   "sub",
+   "conflict",
+   "evidence"
+  ],
+  "chatlmp_markets.network.assign.Evidence": [
+   "station",
+   "area",
+   "source",
+   "tier",
+   "weight",
+   "detail",
+   "sub",
+   "confidence"
+  ],
+  "chatlmp_markets.network.assign.Policy": [
+   "sources",
+   "base",
+   "dominance",
+   "conflict_factor",
+   "agreement_bonus",
+   "graph_rounds",
+   "graph_decay",
+   "polygon_override",
+   "stop_on_conflict"
+  ],
+  "chatlmp_markets.network.east.DcTie": [
+   "name",
+   "kind",
+   "lon",
+   "lat",
+   "mw",
+   "between",
+   "ac_kv",
+   "note"
+  ],
+  "chatlmp_markets.network.slices.SliceReport": [
+   "name",
+   "buses",
+   "branches",
+   "retained_buses",
+   "detail_buses",
+   "eliminated_buses",
+   "frontier_buses",
+   "equivalent_branches",
+   "dropped_equivalent_share",
+   "flow_error_mw",
+   "islands",
+   "max_angle_deg",
+   "notes"
+  ],
+  "chatlmp_markets.network.slices.SliceSpec": [
+   "name",
+   "detail",
+   "ring",
+   "inject",
+   "note"
+  ],
+  "chatlmp_markets.network.west.DcLink": [
+   "name",
+   "kind",
+   "rating_mw",
+   "ends",
+   "east",
+   "note"
+  ],
+  "chatlmp_markets.network.west.Resolved": [
+   "assignment",
+   "records",
+   "counts"
+  ],
+  "chatlmp_markets.network.west.Ring": [
+   "max_hops",
+   "min_kv"
+  ],
+  "chatlmp_markets.network.west.SliceSpec": [
+   "name",
+   "detailed",
+   "rings",
+   "note"
+  ],
+  "chatlmp_markets.network.west.Sources": [
+   "gpkg",
+   "eia860",
+   "eia861",
+   "eia930",
+   "census_counties",
+   "footprints"
+  ],
+  "chatlmp_markets.network.west.Stations": [
+   "frame"
+  ]
+ },
+ "literals": {
+  "chatlmp_markets.backcast.AggregateResult.status": [
+   "'documented'",
+   "'fail'",
+   "'ok'",
+   "'unpublished'"
+  ],
+  "chatlmp_markets.backcast.E1Spec.method": [
+   "'projection'",
+   "'regress'"
+  ],
+  "chatlmp_markets.backcast.E2Options.commitment": [
+   "'all_on'",
+   "'inferred'"
+  ],
+  "chatlmp_markets.backcast.FleetUnit.source": [
+   "'eia860'",
+   "'market_list'"
+  ],
+  "chatlmp_markets.backcast.MaskedOffer.status": [
+   "'free'",
+   "'must_run'",
+   "'unavailable'"
+  ],
+  "chatlmp_markets.backcast.Placement.level": [
+   "'area'",
+   "'node'"
+  ],
+  "chatlmp_markets.model.Area.interconnection": [
+   "'east'",
+   "'ercot'",
+   "'quebec'",
+   "'west'"
+  ],
+  "chatlmp_markets.model.Dual.kind": [
+   "'aggregate'",
+   "'balance'",
+   "'constraint'",
+   "'link'",
+   "'requirement'",
+   "'unit_cap'"
+  ],
+  "chatlmp_markets.model.Link.kind": [
+   "'ac_transfer'",
+   "'dc'",
+   "'proxy'",
+   "'radial_intertie'"
+  ],
+  "chatlmp_markets.model.Location.kind": [
+   "'hub'",
+   "'interface'",
+   "'lap'",
+   "'node'",
+   "'proxy'",
+   "'virtual_hub'",
+   "'zone'"
+  ],
+  "chatlmp_markets.model.LocationSet.relation": [
+   "'add'",
+   "'nest'"
+  ],
+  "chatlmp_markets.model.Param.confidence": [
+   "'high'",
+   "'low'",
+   "'medium'"
+  ],
+  "chatlmp_markets.model.Pass.demand": [
+   "'bids'",
+   "'forecast_avg'",
+   "'forecast_peak'"
+  ],
+  "chatlmp_markets.model.Pass.commitment": [
+   "'carry'",
+   "'free'"
+  ],
+  "chatlmp_markets.model.PenaltyClass.basis": [
+   "'margin_mw'",
+   "'pct'"
+  ],
+  "chatlmp_markets.model.Product.direction": [
+   "'down'",
+   "'symmetric'",
+   "'up'"
+  ],
+  "chatlmp_markets.model.Reference.kind": [
+   "'bus'",
+   "'weights'"
+  ],
+  "chatlmp_markets.model.Requirement.sense": [
+   "'max'",
+   "'min'"
+  ],
+  "chatlmp_markets.model.Requirement.kind": [
+   "'cumulative'",
+   "'deliverability'",
+   "'mileage'",
+   "'scenario'",
+   "'zonal'"
+  ],
+  "chatlmp_markets.model.Rung.id": [
+   "'E0'",
+   "'E1'",
+   "'E2'",
+   "'E3'",
+   "'E4'"
+  ],
+  "chatlmp_markets.model.Run.role": [
+   "'adder'",
+   "'dispatch'",
+   "'pricing'"
+  ],
+  "chatlmp_markets.model.Run.integers": [
+   "'fixed'",
+   "'free'",
+   "'relaxed'"
+  ],
+  "chatlmp_markets.model.WeightSet.rule": [
+   "'equal'",
+   "'fixed'",
+   "'gen_prior_year'",
+   "'in_opt'",
+   "'input'",
+   "'load_lagged'",
+   "'load_same_interval'",
+   "'sensitivity'"
+  ],
+  "chatlmp_markets.model.Horizon.unit": [
+   "'h'",
+   "'intervals'",
+   "'min'",
+   "'steps'"
+  ],
+  "chatlmp_markets.model.InjectionRow.kind": [
+   "'capacity'",
+   "'interchange'",
+   "'nisl'",
+   "'other'",
+   "'transfer'"
+  ],
+  "chatlmp_markets.model.Lag.kind": [
+   "'latest'",
+   "'operating_day'",
+   "'same_interval'"
+  ],
+  "chatlmp_markets.model.Ref.scheme": [
+   "'builder'",
+   "'key'",
+   "'registry'",
+   "'series'"
+  ],
+  "chatlmp_markets.nodes.Assignment.tier": [
+   "'curated'",
+   "'none'",
+   "'operator'",
+   "'polygon'",
+   "'record'"
+  ],
+  "chatlmp_markets.nodes.Anchor.kind": [
+   "'locality'",
+   "'position'",
+   "'site'"
+  ],
+  "chatlmp_markets.nodes.Aggregate.kind": [
+   "'aggregate'",
+   "'hub'",
+   "'interface'",
+   "'load_zone'",
+   "'trading_hub'",
+   "'zone'"
+  ],
+  "chatlmp_markets.nodes.Aggregate.rule": [
+   "'equal'",
+   "'fixed'",
+   "'generation'",
+   "'load_weighted'",
+   "'sensitivity'"
+  ],
+  "chatlmp_markets.nodes.Node.kind": [
+   "'bus'",
+   "'external'",
+   "'gen'",
+   "'load'",
+   "'other'",
+   "'pnode'",
+   "'settlement'",
+   "'station'"
+  ],
+  "chatlmp_markets.clearing.mitigation.ConductImpact.scope": [
+   "'area'",
+   "'own_node'"
+  ],
+  "chatlmp_markets.clearing.mitigation.ConductImpact.mitigate_to": [
+   "'lower_of'",
+   "'reference'"
+  ],
+  "chatlmp_markets.clearing.mitigation.StepTest.kind": [
+   "'conduct'",
+   "'constraint'",
+   "'impact'"
+  ],
+  "chatlmp_markets.clearing.mitigation.Threshold.combine": [
+   "'higher'",
+   "'lower'"
+  ],
+  "chatlmp_markets.backcast.fundamental.FundamentalResult.basis": [
+   "'inferred'"
+  ],
+  "chatlmp_markets.backcast.fundamental.Sourced.basis": [
+   "'inferred'",
+   "'published'"
+  ],
+  "chatlmp_markets.backcast.fundamental.StackPiece.side": [
+   "'demand'",
+   "'supply'"
+  ],
+  "chatlmp_markets.params.Change.kind": [
+   "'added'",
+   "'changed'",
+   "'recited'",
+   "'removed'"
+  ],
+  "chatlmp_markets.params.Issue.level": [
+   "'error'",
+   "'warning'"
+  ],
+  "chatlmp_markets.timeline.IntervalKind.id": [
+   "'15min'",
+   "'5min'",
+   "'hourly'",
+   "'irregular'"
+  ],
+  "chatlmp_markets.timeline.SeriesIssue.kind": [
+   "'duplicate'",
+   "'gap'",
+   "'misaligned'",
+   "'overlap'"
+  ],
+  "chatlmp_markets.clearing.Ramp.kind": [
+   "'bid'",
+   "'link'",
+   "'offer'"
+  ],
+  "chatlmp_markets.clearing.Terminal.kind": [
+   "'offer'",
+   "'storage'"
+  ],
+  "chatlmp_markets.clearing.Adder.basis": [
+   "'lambda'",
+   "'lmp'"
+  ],
+  "chatlmp_markets.clearing.Amortization.rounding": [
+   "'hour'",
+   "'interval'",
+   "'none'",
+   "'twelfth_hour'"
+  ],
+  "chatlmp_markets.clearing.Amortization.no_load": [
+   "'per_mw'",
+   "'per_mw_run'"
+  ],
+  "chatlmp_markets.clearing.CapRegime.basis": [
+   "'accepted'",
+   "'submitted'"
+  ],
+  "chatlmp_markets.clearing.Carry.mode": [
+   "'fix'",
+   "'floor'",
+   "'inherit'"
+  ],
+  "chatlmp_markets.clearing.Curve.kind": [
+   "'block'",
+   "'slope'"
+  ],
+  "chatlmp_markets.clearing.Curve.side": [
+   "'bid'",
+   "'offer'"
+  ],
+  "chatlmp_markets.clearing.DemandCurve.basis": [
+   "'mw'",
+   "'share'"
+  ],
+  "chatlmp_markets.clearing.EnergyLimit.direction": [
+   "'down'",
+   "'up'"
+  ],
+  "chatlmp_markets.clearing.FastStartPricing.method": [
+   "'commitment'",
+   "'composite'"
+  ],
+  "chatlmp_markets.clearing.FastStartPricing.relax": [
+   "'integer'",
+   "'min_to_zero'"
+  ],
+  "chatlmp_markets.clearing.FastStartPricing.offline_rule": [
+   "'always'",
+   "'shortage_or_gsf'"
+  ],
+  "chatlmp_markets.clearing.LinkSpec.kind": [
+   "'ac_transfer'",
+   "'dc'",
+   "'proxy'",
+   "'radial_intertie'"
+  ],
+  "chatlmp_markets.clearing.LinkSpec.loss_at": [
+   "'receiving'",
+   "'sending'"
+  ],
+  "chatlmp_markets.clearing.RampShare.direction": [
+   "'down'",
+   "'up'"
+  ],
+  "chatlmp_markets.clearing.Relaxation.over_of": [
+   "'flow'",
+   "'violation'"
+  ],
+  "chatlmp_markets.clearing.Relaxation.strategy": [
+   "'bounded_slack'",
+   "'over_relax'",
+   "'raise_to_flow'"
+  ],
+  "chatlmp_markets.clearing.ReserveRequirement.sense": [
+   "'max'",
+   "'min'"
+  ],
+  "chatlmp_markets.clearing.ReserveRequirement.kind": [
+   "'cumulative'",
+   "'deliverability'",
+   "'scenario'",
+   "'zonal'"
+  ],
+  "chatlmp_markets.clearing.Row.kind": [
+   "'aggregate'",
+   "'constraint'"
+  ],
+  "chatlmp_markets.clearing.Segment.sets_price": [
+   "'no'",
+   "'up_to_schedule'",
+   "'yes'"
+  ],
+  "chatlmp_markets.clearing.ThreePart.status": [
+   "'free'",
+   "'off'",
+   "'on'",
+   "'relaxed'"
+  ],
+  "chatlmp_markets.network.Published.kind": [
+   "'limits_flows'",
+   "'loss_factors'",
+   "'shift_factors'",
+   "'tie_flows'",
+   "'topology'"
+  ],
+  "chatlmp_markets.network.Published.status": [
+   "'gated'",
+   "'none'",
+   "'published'"
+  ],
+  "chatlmp_markets.network.Reference.kind": [
+   "'offset'",
+   "'published'"
+  ],
+  "chatlmp_markets.backcast.FundamentalResult.basis": [
+   "'inferred'"
+  ],
+  "chatlmp_markets.backcast.Sourced.basis": [
+   "'inferred'",
+   "'published'"
+  ],
+  "chatlmp_markets.backcast.StackPiece.side": [
+   "'demand'",
+   "'supply'"
+  ],
+  "chatlmp_markets.clearing.ConductImpact.scope": [
+   "'area'",
+   "'own_node'"
+  ],
+  "chatlmp_markets.clearing.ConductImpact.mitigate_to": [
+   "'lower_of'",
+   "'reference'"
+  ],
+  "chatlmp_markets.clearing.StepTest.kind": [
+   "'conduct'",
+   "'constraint'",
+   "'impact'"
+  ],
+  "chatlmp_markets.clearing.Threshold.combine": [
+   "'higher'",
+   "'lower'"
+  ]
+ },
+ "interface_version": 5,
+ "v1": {
+  "exports": {
+   "chatlmp_markets.backcast": [
+    "ALL",
+    "Aggregate",
+    "AggregateResult",
+    "Bar",
+    "BarResult",
+    "E0Report",
+    "E0Spec",
+    "E1Report",
+    "E1Spec",
+    "HOUR_CLASSES",
+    "Harness",
+    "HarnessError",
+    "HourClassifier",
+    "HourModel",
+    "Plan",
+    "ResultStore",
+    "Scoreboard",
+    "StoreError",
+    "aggregates_from_params",
+    "bars_from_ladder",
+    "canonical",
+    "check_e0",
+    "check_e1",
+    "check_model",
+    "content_hash",
+    "decompose",
+    "e0_spec",
+    "e1_spec",
+    "error_stats",
+    "from_rows",
+    "full",
+    "ieso_clip_resplit",
+    "locked",
+    "merge",
+    "recompute",
+    "sample_days",
+    "score",
+    "select",
+    "source_hash",
+    "stamp",
+    "write_atomic",
+    "write_json"
+   ],
+   "chatlmp_markets.infer": [
+    "ConstraintLibrary",
+    "Entry",
+    "Fit",
+    "Identifiability",
+    "LossFit",
+    "Panel",
+    "Projection",
+    "Shadows",
+    "diagnose",
+    "fit_losses",
+    "holdout_mask",
+    "loss_factors",
+    "pivot",
+    "project",
+    "readoff",
+    "regress",
+    "shadows"
+   ],
+   "chatlmp_markets.model": [
+    "Area",
+    "CONGESTION",
+    "Citation",
+    "Component",
+    "Confidence",
+    "Dual",
+    "ENERGY",
+    "FrozenMap",
+    "GHG",
+    "IdentityReport",
+    "LOSS",
+    "Link",
+    "Location",
+    "LocationSet",
+    "Market",
+    "ModelError",
+    "Param",
+    "Pass",
+    "PenaltyClass",
+    "PriceOutput",
+    "PriceSchema",
+    "Product",
+    "Reference",
+    "Requirement",
+    "Run",
+    "Rung",
+    "STANDARD",
+    "WeightSet",
+    "check_market",
+    "schema",
+    "sources"
+   ],
+   "chatlmp_markets.nodes": [
+    "ACCEPT",
+    "Aggregate",
+    "Anchor",
+    "AreaRecord",
+    "Assignment",
+    "Branch",
+    "CurationStore",
+    "FilingNames",
+    "Lexicon",
+    "Lexicons",
+    "MIN_SAMPLE",
+    "MaskedCodeError",
+    "MatchConfig",
+    "Matcher",
+    "Membership",
+    "Node",
+    "NodeRegistry",
+    "PRECISION",
+    "Placement",
+    "RegistryError",
+    "Site",
+    "SiteGraph",
+    "StationGraph",
+    "Target",
+    "Tie",
+    "TieReport",
+    "areas",
+    "assign",
+    "auto_accept",
+    "code_side_names",
+    "compare_counts",
+    "curation",
+    "curation_root",
+    "effective",
+    "gate",
+    "grade",
+    "graph",
+    "guard",
+    "kv_class",
+    "lexicon",
+    "load",
+    "market_root",
+    "matcher",
+    "name_tier",
+    "orphans",
+    "place_anchored",
+    "policy_ok",
+    "queue",
+    "registry",
+    "tie_counts",
+    "ties"
+   ],
+   "chatlmp_markets.params": [
+    "COLUMNS",
+    "CONFIDENCE",
+    "Change",
+    "Issue",
+    "MissingParam",
+    "ParamError",
+    "ParamTable",
+    "load",
+    "parse_day",
+    "parse_value",
+    "read",
+    "read_file",
+    "validate"
+   ],
+   "chatlmp_markets.plugin": [
+    "FEATURES",
+    "GUIDE",
+    "PLUGIN",
+    "TERMS_ENV",
+    "terms_answers"
+   ],
+   "chatlmp_markets.registry": [
+    "ATTR",
+    "MarketRegistryError",
+    "NAME",
+    "get",
+    "ids",
+    "markets",
+    "owners",
+    "reset",
+    "without_market"
+   ],
+   "chatlmp_markets.timeline": [
+    "AmbiguousTime",
+    "BASES",
+    "CPT",
+    "EPT",
+    "EST",
+    "FIFTEEN_MIN",
+    "FIVE_MIN",
+    "HOURLY",
+    "IRREGULAR",
+    "Interval",
+    "IntervalKind",
+    "KINDS",
+    "NonexistentTime",
+    "PT",
+    "RollUp",
+    "SeriesIssue",
+    "TimeBase",
+    "TimeError",
+    "UTC",
+    "base",
+    "check_series",
+    "classify",
+    "day_start",
+    "epoch",
+    "fixed_divisor",
+    "flags_by_order",
+    "from_epoch",
+    "from_utc",
+    "grid",
+    "hour_ending_to_utc",
+    "hours_in_day",
+    "interval_end",
+    "kind",
+    "operating_day",
+    "repeated_from_abbrev",
+    "time_weighted",
+    "to_utc",
+    "to_utc_abbrev",
+    "to_utc_array",
+    "utc_to_hour_ending"
+   ],
+   "chatlmp_markets.clearing": [
+    "AreaSpec",
+    "Bid",
+    "ClearingError",
+    "ConstraintError",
+    "Curve",
+    "CurveError",
+    "Cutter",
+    "KV_TIERS_ERCOT",
+    "KvTiers",
+    "LMP",
+    "LinkRamp",
+    "LinkSpec",
+    "Node",
+    "Offer",
+    "PenaltyRule",
+    "PenaltyTable",
+    "PriceError",
+    "Problem",
+    "Relaxation",
+    "Row",
+    "Segment",
+    "Solution",
+    "SolveOptions",
+    "ThreePart",
+    "aggregate",
+    "assemble",
+    "average_blocks",
+    "bands",
+    "branch_rows",
+    "cap",
+    "clip_resplit",
+    "fill",
+    "from_quadratic",
+    "identity_residual",
+    "intertie_split",
+    "lag_day",
+    "links_from_market",
+    "nearest_energized",
+    "nisl_row",
+    "price_output",
+    "rows_from_matrix",
+    "steps",
+    "uniform",
+    "weights"
+   ],
+   "chatlmp_markets.losses": [
+    "AreaLosses",
+    "LossError",
+    "LossFactors",
+    "from_components",
+    "from_delivery_factors",
+    "from_loss_price",
+    "linear_losses",
+    "loss_offset",
+    "rereference"
+   ]
+  },
+  "fields": {
+   "chatlmp_markets.backcast.Aggregate": [
+    "id",
+    "members",
+    "drop_deenergized",
+    "residual",
+    "reason"
+   ],
+   "chatlmp_markets.backcast.AggregateResult": [
+    "id",
+    "members",
+    "intervals",
+    "max_abs",
+    "worst",
+    "status",
+    "reason"
+   ],
+   "chatlmp_markets.backcast.Bar": [
+    "rung",
+    "metric",
+    "stat",
+    "le",
+    "min_n",
+    "classes"
+   ],
+   "chatlmp_markets.backcast.BarResult": [
+    "bar",
+    "value",
+    "n",
+    "ok",
+    "reason"
+   ],
+   "chatlmp_markets.backcast.E0Report": [
+    "market",
+    "source",
+    "rows",
+    "identity",
+    "energy",
+    "unconstrained",
+    "bounds",
+    "aggregates",
+    "reasons",
+    "notes",
+    "canonical",
+    "energy_series",
+    "clipped",
+    "errors"
+   ],
+   "chatlmp_markets.backcast.E0Spec": [
+    "source",
+    "price",
+    "rounding",
+    "tolerance",
+    "implied",
+    "energy",
+    "bounds",
+    "aggregate_tolerance",
+    "interval",
+    "location",
+    "area"
+   ],
+   "chatlmp_markets.backcast.E1Report": [
+    "market",
+    "method",
+    "intervals",
+    "locations",
+    "constraints",
+    "congestion",
+    "loss",
+    "identifiability",
+    "readoff",
+    "fit",
+    "losses",
+    "coverage",
+    "reasons",
+    "notes",
+    "errors",
+    "canonical"
+   ],
+   "chatlmp_markets.backcast.E1Spec": [
+    "method",
+    "offset",
+    "anchor",
+    "holdout_every",
+    "shadow_sign",
+    "min_mu",
+    "min_energy",
+    "rounding",
+    "congestion_median",
+    "congestion_p99",
+    "losses",
+    "loss_median",
+    "loss_p99",
+    "allow_unidentified",
+    "coverage_min"
+   ],
+   "chatlmp_markets.backcast.HourClassifier": [
+    "base",
+    "peak_hours",
+    "peak_days",
+    "scarcity_price",
+    "flagged"
+   ],
+   "chatlmp_markets.backcast.Scoreboard": [
+    "market",
+    "table",
+    "bars",
+    "notes"
+   ],
+   "chatlmp_markets.infer.Entry": [
+    "key",
+    "monitored",
+    "contingency",
+    "first_seen",
+    "last_seen",
+    "bindings",
+    "mass",
+    "limits",
+    "sf",
+    "sf_as_of",
+    "sf_method"
+   ],
+   "chatlmp_markets.infer.Fit": [
+    "keys",
+    "locations",
+    "sf",
+    "offset",
+    "residual",
+    "train",
+    "identifiability",
+    "anchor"
+   ],
+   "chatlmp_markets.infer.Identifiability": [
+    "intervals",
+    "constraints",
+    "rank",
+    "condition",
+    "never_binding",
+    "unidentified",
+    "collinear"
+   ],
+   "chatlmp_markets.infer.LossFit": [
+    "locations",
+    "ell",
+    "spread",
+    "n",
+    "series",
+    "identified",
+    "residual",
+    "train"
+   ],
+   "chatlmp_markets.infer.Panel": [
+    "intervals",
+    "locations",
+    "values"
+   ],
+   "chatlmp_markets.infer.Projection": [
+    "keys",
+    "locations",
+    "sf",
+    "delta",
+    "residual",
+    "pinned",
+    "identifiability"
+   ],
+   "chatlmp_markets.infer.Shadows": [
+    "intervals",
+    "keys",
+    "values"
+   ],
+   "chatlmp_markets.model.Area": [
+    "id",
+    "interconnection",
+    "reference_da",
+    "reference_rt",
+    "energy_name"
+   ],
+   "chatlmp_markets.model.Citation": [
+    "doc",
+    "version",
+    "section",
+    "url"
+   ],
+   "chatlmp_markets.model.Component": [
+    "id",
+    "source_names",
+    "sign"
+   ],
+   "chatlmp_markets.model.Dual": [
+    "id",
+    "kind",
+    "value",
+    "penalty_priced"
+   ],
+   "chatlmp_markets.model.IdentityReport": [
+    "source",
+    "rows",
+    "failures",
+    "max_abs",
+    "tolerance",
+    "worst",
+    "skipped"
+   ],
+   "chatlmp_markets.model.Link": [
+    "id",
+    "kind",
+    "a",
+    "b",
+    "limit_ab",
+    "limit_ba",
+    "loss",
+    "ramp",
+    "nisl"
+   ],
+   "chatlmp_markets.model.Location": [
+    "id",
+    "kind",
+    "area",
+    "weights"
+   ],
+   "chatlmp_markets.model.LocationSet": [
+    "id",
+    "within",
+    "relation",
+    "members",
+    "title"
+   ],
+   "chatlmp_markets.model.Market": [
+    "id",
+    "title",
+    "display_tz",
+    "areas",
+    "links",
+    "locations",
+    "weight_sets",
+    "products",
+    "requirements",
+    "penalty_classes",
+    "runs",
+    "da_passes",
+    "rt_chain",
+    "components",
+    "sources",
+    "ladder",
+    "docs",
+    "location_sets"
+   ],
+   "chatlmp_markets.model.Param": [
+    "market",
+    "key",
+    "value",
+    "effective_from",
+    "effective_to",
+    "cite",
+    "confidence",
+    "note",
+    "unit"
+   ],
+   "chatlmp_markets.model.Pass": [
+    "id",
+    "demand",
+    "commitment",
+    "carry_from",
+    "runs",
+    "mitigation",
+    "sets_prices",
+    "process"
+   ],
+   "chatlmp_markets.model.PenaltyClass": [
+    "id",
+    "bands",
+    "basis",
+    "collective",
+    "external"
+   ],
+   "chatlmp_markets.model.PriceOutput": [
+    "market",
+    "run",
+    "interval_end",
+    "stamp",
+    "params_as_of",
+    "prices",
+    "duals"
+   ],
+   "chatlmp_markets.model.PriceSchema": [
+    "source",
+    "price",
+    "components",
+    "rounding",
+    "tolerance",
+    "worst_kept"
+   ],
+   "chatlmp_markets.model.Product": [
+    "id",
+    "direction",
+    "response_min",
+    "online",
+    "offline",
+    "duration_h",
+    "mileage"
+   ],
+   "chatlmp_markets.model.Reference": [
+    "kind",
+    "bus",
+    "weights"
+   ],
+   "chatlmp_markets.model.Requirement": [
+    "id",
+    "products",
+    "locations",
+    "sense",
+    "quantity",
+    "curve",
+    "kind"
+   ],
+   "chatlmp_markets.model.Rung": [
+    "id",
+    "metric",
+    "bar",
+    "needs",
+    "config"
+   ],
+   "chatlmp_markets.model.Run": [
+    "id",
+    "role",
+    "transforms",
+    "penalties",
+    "integers",
+    "from_run",
+    "publishes"
+   ],
+   "chatlmp_markets.model.WeightSet": [
+    "id",
+    "rule",
+    "members",
+    "lag"
+   ],
+   "chatlmp_markets.nodes.AreaRecord": [
+    "station",
+    "area",
+    "source",
+    "detail"
+   ],
+   "chatlmp_markets.nodes.Assignment": [
+    "station",
+    "area",
+    "tier",
+    "sources",
+    "conflict",
+    "weak"
+   ],
+   "chatlmp_markets.nodes.Branch": [
+    "id",
+    "a",
+    "b",
+    "kv",
+    "kind"
+   ],
+   "chatlmp_markets.nodes.Tie": [
+    "branch",
+    "a",
+    "b",
+    "area_a",
+    "area_b",
+    "kv",
+    "kind",
+    "weak"
+   ],
+   "chatlmp_markets.nodes.TieReport": [
+    "ties",
+    "internal",
+    "unresolved"
+   ],
+   "chatlmp_markets.nodes.SiteGraph": [
+    "node",
+    "kv",
+    "adj",
+    "bus_of",
+    "walk_km",
+    "default_walk_km"
+   ],
+   "chatlmp_markets.nodes.FilingNames": [
+    "record",
+    "from_code",
+    "to_code",
+    "from_name",
+    "to_name"
+   ],
+   "chatlmp_markets.nodes.Lexicon": [
+    "owner",
+    "drop",
+    "expand",
+    "suffixes",
+    "min_stem",
+    "stem",
+    "stem_strip",
+    "min_prefix",
+    "min_abbrev"
+   ],
+   "chatlmp_markets.nodes.Lexicons": [
+    "default",
+    "owners"
+   ],
+   "chatlmp_markets.nodes.Anchor": [
+    "target",
+    "kind",
+    "lon",
+    "lat",
+    "site",
+    "confidence",
+    "source",
+    "detail",
+    "radius_km",
+    "independent",
+    "row"
+   ],
+   "chatlmp_markets.nodes.MatchConfig": [
+    "accept",
+    "precision",
+    "min_sample",
+    "ref_lat",
+    "site_km",
+    "right_km",
+    "pool_km",
+    "pool_n",
+    "zone_k",
+    "zone_ok",
+    "reach_km",
+    "locality_ok_km",
+    "position_km",
+    "position_scale_km",
+    "locality_scale_km",
+    "kv_rel",
+    "primary_sources",
+    "ungraded_sources",
+    "blind_sources",
+    "rounds",
+    "masked_patterns"
+   ],
+   "chatlmp_markets.nodes.Placement": [
+    "target",
+    "site",
+    "lon",
+    "lat",
+    "method",
+    "confidence",
+    "evidence",
+    "review",
+    "site_name"
+   ],
+   "chatlmp_markets.nodes.Site": [
+    "id",
+    "lon",
+    "lat",
+    "kvs",
+    "names",
+    "name",
+    "in_footprint",
+    "graph_key"
+   ],
+   "chatlmp_markets.nodes.Target": [
+    "id",
+    "names",
+    "kvs",
+    "zone",
+    "owner",
+    "origin"
+   ],
+   "chatlmp_markets.nodes.Aggregate": [
+    "id",
+    "kind",
+    "rule",
+    "effective_from",
+    "effective_to",
+    "title",
+    "source"
+   ],
+   "chatlmp_markets.nodes.Membership": [
+    "aggregate",
+    "node",
+    "effective_from",
+    "effective_to",
+    "weight",
+    "source"
+   ],
+   "chatlmp_markets.nodes.Node": [
+    "id",
+    "kind",
+    "effective_from",
+    "effective_to",
+    "name",
+    "station",
+    "kv",
+    "area",
+    "owner",
+    "lon",
+    "lat",
+    "source"
+   ],
+   "chatlmp_markets.params.Change": [
+    "key",
+    "kind",
+    "before",
+    "after"
+   ],
+   "chatlmp_markets.params.Issue": [
+    "level",
+    "path",
+    "line",
+    "key",
+    "message"
+   ],
+   "chatlmp_markets.timeline.TimeBase": [
+    "id",
+    "zone",
+    "title"
+   ],
+   "chatlmp_markets.timeline.Interval": [
+    "end",
+    "seconds"
+   ],
+   "chatlmp_markets.timeline.IntervalKind": [
+    "id",
+    "seconds"
+   ],
+   "chatlmp_markets.timeline.RollUp": [
+    "end",
+    "period",
+    "value",
+    "covered",
+    "count"
+   ],
+   "chatlmp_markets.timeline.SeriesIssue": [
+    "kind",
+    "at",
+    "detail"
+   ],
+   "chatlmp_markets.clearing.AreaSpec": [
+    "id",
+    "offset",
+    "price_cap",
+    "price_floor"
+   ],
+   "chatlmp_markets.clearing.Bid": [
+    "id",
+    "node",
+    "curve",
+    "max_mw",
+    "min_mw"
+   ],
+   "chatlmp_markets.clearing.Curve": [
+    "points",
+    "kind",
+    "side",
+    "eligibility"
+   ],
+   "chatlmp_markets.clearing.Cutter": [
+    "coarse_dp",
+    "max_coarse",
+    "window",
+    "step",
+    "max_fine",
+    "two_pass",
+    "one_pass_range"
+   ],
+   "chatlmp_markets.clearing.KvTiers": [
+    "tiers"
+   ],
+   "chatlmp_markets.clearing.LinkRamp": [
+    "prior",
+    "minutes",
+    "rates",
+    "turnaround"
+   ],
+   "chatlmp_markets.clearing.LinkSpec": [
+    "id",
+    "kind",
+    "a",
+    "b",
+    "limit_ab",
+    "limit_ba",
+    "loss",
+    "loss_rate",
+    "at_a",
+    "at_b",
+    "ramp",
+    "cost_ab",
+    "cost_ba",
+    "loss_at",
+    "exclusive"
+   ],
+   "chatlmp_markets.clearing.Node": [
+    "id",
+    "area",
+    "loss",
+    "load"
+   ],
+   "chatlmp_markets.clearing.Offer": [
+    "id",
+    "node",
+    "curve",
+    "max_mw",
+    "min_mw",
+    "three_part",
+    "segments",
+    "min_cost"
+   ],
+   "chatlmp_markets.clearing.PenaltyRule": [
+    "cls",
+    "tier",
+    "penalty"
+   ],
+   "chatlmp_markets.clearing.PenaltyTable": [
+    "id",
+    "rules",
+    "tiers"
+   ],
+   "chatlmp_markets.clearing.Relaxation": [
+    "strategy",
+    "classes",
+    "over",
+    "delta"
+   ],
+   "chatlmp_markets.clearing.Row": [
+    "id",
+    "nodes",
+    "upper",
+    "lower",
+    "links",
+    "f0",
+    "kind",
+    "cls",
+    "kv",
+    "facility",
+    "penalty",
+    "hard",
+    "component"
+   ],
+   "chatlmp_markets.clearing.Segment": [
+    "width",
+    "price",
+    "slope",
+    "sets_price"
+   ],
+   "chatlmp_markets.clearing.Solution": [
+    "status",
+    "objective",
+    "lp_objective",
+    "dispatch",
+    "bids",
+    "commitment",
+    "flows",
+    "link_loss",
+    "injection",
+    "lam",
+    "mu",
+    "eta",
+    "link_mu",
+    "node_price",
+    "row_flow",
+    "violation",
+    "penalty_priced",
+    "shortage",
+    "relaxed",
+    "info",
+    "problem"
+   ],
+   "chatlmp_markets.clearing.SolveOptions": [
+    "penalties",
+    "pricing_penalties",
+    "classes",
+    "external",
+    "relaxation",
+    "cutter",
+    "apply_eligibility",
+    "presolve",
+    "warm",
+    "time_limit",
+    "mip_rel_gap"
+   ],
+   "chatlmp_markets.clearing.ThreePart": [
+    "startup",
+    "no_load",
+    "min_mw",
+    "min_energy",
+    "status",
+    "initially_on"
+   ],
+   "chatlmp_markets.losses.AreaLosses": [
+    "factors",
+    "offset"
+   ],
+   "chatlmp_markets.losses.LossFactors": [
+    "factors",
+    "reference",
+    "missing",
+    "default"
+   ]
+  },
+  "literals": {
+   "chatlmp_markets.backcast.AggregateResult.status": [
+    "'documented'",
+    "'fail'",
+    "'ok'",
+    "'unpublished'"
+   ],
+   "chatlmp_markets.backcast.E1Spec.method": [
+    "'projection'",
+    "'regress'"
+   ],
+   "chatlmp_markets.model.Area.interconnection": [
+    "'east'",
+    "'ercot'",
+    "'quebec'",
+    "'west'"
+   ],
+   "chatlmp_markets.model.Dual.kind": [
+    "'aggregate'",
+    "'balance'",
+    "'constraint'",
+    "'link'",
+    "'requirement'"
+   ],
+   "chatlmp_markets.model.Link.kind": [
+    "'ac_transfer'",
+    "'dc'",
+    "'proxy'",
+    "'radial_intertie'"
+   ],
+   "chatlmp_markets.model.Location.kind": [
+    "'hub'",
+    "'interface'",
+    "'lap'",
+    "'node'",
+    "'proxy'",
+    "'virtual_hub'",
+    "'zone'"
+   ],
+   "chatlmp_markets.model.LocationSet.relation": [
+    "'add'",
+    "'nest'"
+   ],
+   "chatlmp_markets.model.Param.confidence": [
+    "'high'",
+    "'low'",
+    "'medium'"
+   ],
+   "chatlmp_markets.model.Pass.demand": [
+    "'bids'",
+    "'forecast_avg'",
+    "'forecast_peak'"
+   ],
+   "chatlmp_markets.model.Pass.commitment": [
+    "'carry'",
+    "'free'"
+   ],
+   "chatlmp_markets.model.PenaltyClass.basis": [
+    "'margin_mw'",
+    "'pct'"
+   ],
+   "chatlmp_markets.model.Product.direction": [
+    "'down'",
+    "'up'"
+   ],
+   "chatlmp_markets.model.Reference.kind": [
+    "'bus'",
+    "'weights'"
+   ],
+   "chatlmp_markets.model.Requirement.sense": [
+    "'max'",
+    "'min'"
+   ],
+   "chatlmp_markets.model.Requirement.kind": [
+    "'cumulative'",
+    "'deliverability'",
+    "'scenario'",
+    "'zonal'"
+   ],
+   "chatlmp_markets.model.Rung.id": [
+    "'E0'",
+    "'E1'",
+    "'E2'",
+    "'E3'",
+    "'E4'"
+   ],
+   "chatlmp_markets.model.Run.role": [
+    "'adder'",
+    "'dispatch'",
+    "'pricing'"
+   ],
+   "chatlmp_markets.model.Run.integers": [
+    "'fixed'",
+    "'free'",
+    "'relaxed'"
+   ],
+   "chatlmp_markets.model.WeightSet.rule": [
+    "'equal'",
+    "'fixed'",
+    "'gen_prior_year'",
+    "'in_opt'",
+    "'load_lagged'",
+    "'sensitivity'"
+   ],
+   "chatlmp_markets.nodes.Assignment.tier": [
+    "'curated'",
+    "'none'",
+    "'operator'",
+    "'polygon'",
+    "'record'"
+   ],
+   "chatlmp_markets.nodes.Anchor.kind": [
+    "'locality'",
+    "'position'",
+    "'site'"
+   ],
+   "chatlmp_markets.nodes.Aggregate.kind": [
+    "'aggregate'",
+    "'hub'",
+    "'interface'",
+    "'load_zone'",
+    "'trading_hub'",
+    "'zone'"
+   ],
+   "chatlmp_markets.nodes.Aggregate.rule": [
+    "'equal'",
+    "'fixed'",
+    "'generation'",
+    "'load_weighted'",
+    "'sensitivity'"
+   ],
+   "chatlmp_markets.nodes.Node.kind": [
+    "'bus'",
+    "'external'",
+    "'gen'",
+    "'load'",
+    "'other'",
+    "'pnode'",
+    "'settlement'",
+    "'station'"
+   ],
+   "chatlmp_markets.params.Change.kind": [
+    "'added'",
+    "'changed'",
+    "'recited'",
+    "'removed'"
+   ],
+   "chatlmp_markets.params.Issue.level": [
+    "'error'",
+    "'warning'"
+   ],
+   "chatlmp_markets.timeline.IntervalKind.id": [
+    "'15min'",
+    "'5min'",
+    "'hourly'",
+    "'irregular'"
+   ],
+   "chatlmp_markets.timeline.SeriesIssue.kind": [
+    "'duplicate'",
+    "'gap'",
+    "'misaligned'",
+    "'overlap'"
+   ],
+   "chatlmp_markets.clearing.Curve.kind": [
+    "'block'",
+    "'slope'"
+   ],
+   "chatlmp_markets.clearing.Curve.side": [
+    "'bid'",
+    "'offer'"
+   ],
+   "chatlmp_markets.clearing.LinkSpec.kind": [
+    "'ac_transfer'",
+    "'dc'",
+    "'proxy'",
+    "'radial_intertie'"
+   ],
+   "chatlmp_markets.clearing.LinkSpec.loss_at": [
+    "'receiving'",
+    "'sending'"
+   ],
+   "chatlmp_markets.clearing.Relaxation.strategy": [
+    "'bounded_slack'",
+    "'over_relax'",
+    "'raise_to_flow'"
+   ],
+   "chatlmp_markets.clearing.Row.kind": [
+    "'aggregate'",
+    "'constraint'"
+   ],
+   "chatlmp_markets.clearing.Segment.sets_price": [
+    "'no'",
+    "'up_to_schedule'",
+    "'yes'"
+   ],
+   "chatlmp_markets.clearing.ThreePart.status": [
+    "'free'",
+    "'off'",
+    "'on'"
+   ]
+  }
+ }
+}

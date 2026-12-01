@@ -1,0 +1,132 @@
+# Builds docs/ into a static site (docs/docs-site.md has the local workflow and the GitHub Pages deploy).
+#
+# site_name is set at build time by docs/hooks.py from packages/solver/src/chatlmp/brand.py — the product name lives
+# there alone, so it is never hard-coded here. The placeholder below only satisfies MkDocs' schema.
+site_name: placeholder
+site_description: Local-first power-flow studio — AC/DC power flow, N-1, OPF/SCOPF, transfer capability and
+  hosting, and hourly time series, on public test cases and your own imported models.
+# The footer of every page: the code's licence is not the content's (map data in the screenshots is ODbL, IESO content
+# stays under IESO's terms, and so on; THIRD_PARTY.md, at the repository's root, has each).
+copyright: "Code: Apache-2.0. Map data in the screenshots © OpenStreetMap contributors, ODbL; other third-party
+  content under its own terms (the repository's THIRD_PARTY.md)."
+docs_dir: docs
+site_dir: site
+strict: true
+# docs/README.md is the docs component's README for readers of the repository, not a site page (beside index.md it
+# would also conflict with it, a warning the strict build fails on); the build hook is not a page either.
+exclude_docs: |
+  /README.md
+  /hooks.py
+  __pycache__/
+
+hooks:
+  - docs/hooks.py
+
+theme:
+  name: material
+  features:
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Guide:
+      - guide/getting-started.md
+      - guide/texas2k-tutorial.md
+      - Concepts:
+          - guide/concepts/index.md
+          - guide/concepts/cases.md
+          - guide/concepts/edits-and-snapshots.md
+          - guide/concepts/power-flow.md
+          - guide/concepts/contingencies.md
+          - guide/concepts/opf-and-scopf.md
+          - guide/concepts/sensitivities.md
+          - guide/concepts/sweeps-and-tune.md
+          - guide/concepts/data-and-provenance.md
+      - Tools and views:
+          - guide/tools/index.md
+          - guide/tools/network-view.md
+          - guide/tools/solve.md
+          - guide/tools/outage.md
+          - guide/tools/build.md
+          - guide/tools/transfer.md
+          - guide/tools/hosting.md
+          - guide/tools/contingency.md
+          - guide/tools/opf.md
+          - guide/tools/timeseries.md
+          - guide/tools/lab.md
+          - guide/tools/open-case.md
+          - guide/tools/runs.md
+      - guide/troubleshooting.md
+      - guide/faq.md
+      - guide/glossary.md
+  - Reference:
+      - reference/index.md
+      - reference/cli.md
+      - reference/mcp.md
+      - reference/http.md
+  - Markets:
+      - markets/index.md
+      - markets/data.md
+      - markets/ercot.md
+      - markets/pjm.md
+      - markets/miso.md
+      - markets/spp.md
+      - markets/nyiso.md
+      - markets/caiso.md
+      - markets/ieso.md
+  - architecture.md
+  - Deep dives:
+      - agents.md
+      - Agent prompts:
+          - examples/agent-prompts/outage-triage.md
+          - examples/agent-prompts/find-the-limit.md
+          - examples/agent-prompts/corridor-economics.md
+      - agent-bench.md
+      - runs.md
+      - compare.md
+      - flexibility.md
+      - pypsa.md
+      - why-not-plain-pypsa.md
+      - scopf.md
+      - n11.md
+      - design/n11-pypsa.md
+      - voltage-controls.md
+      - hosting.md
+      - timeseries.md
+      - import.md
+      - osm-region.md
+      - approximations.md
+      - data.md
+      - security.md
+      - testing.md
+      - ci.md
+      - api.md
+      - extending.md
+      - docs-site.md

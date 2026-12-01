@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://reports-public.ieso.ca/docrefs/stylesheet/TxLimitsAllInService0to34Days_HTML_t1-1.xsl" ?>
+<Document docID="TxLimitsAllInService0to34Days" xmlns="http://www.ieso.ca/schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ieso.ca/schema https://reports-public.ieso.ca/docrefs/schema/TxLimitsAllInService0to34Days_r1.xsd">
+<DocHeader>
+<DocTitle>Transmission Facility All in Service Limits Report (Days 0 to 34)</DocTitle>
+<DocRevision>1</DocRevision>
+<DocConfidentiality>
+<DocConfClass>PUB</DocConfClass>
+</DocConfidentiality>
+<CreatedAt>2026-11-06T00:05:00</CreatedAt>
+</DocHeader>
+<DocBody>
+<DateRangeStart>2026-11-06</DateRangeStart>
+<DateRangeEnd>2026-12-10</DateRangeEnd>
+<TransmissionFacilityData>
+<TransmissionFacility>Internal</TransmissionFacility>
+<InterfaceData>
+<InterfaceName>Alpha Bravo Flow [ABF]</InterfaceName>
+<IssueDate>2026-09-01T10:00:00</IssueDate>
+<StartDate>2001-01-01T00:00:00</StartDate>
+<EndDate>2026-12-31T23:59:00</EndDate>
+<OperatingLimit>1800</OperatingLimit>
+<Comments>All In Service</Comments>
+</InterfaceData>
+</TransmissionFacilityData>
+<TransmissionFacilityData>
+<TransmissionFacility>Intertie</TransmissionFacility>
+<InterfaceData>
+<InterfaceName>XA Import [XAI]</InterfaceName>
+<IssueDate>2026-09-01T10:00:00</IssueDate>
+<StartDate>2001-01-01T00:00:00</StartDate>
+<EndDate>2026-12-31T23:59:00</EndDate>
+<OperatingLimit>1250</OperatingLimit>
+<Comments>All In Service</Comments>
+</InterfaceData>
+<InterfaceData>
+<InterfaceName>Fixture Lamination Volume Limit</InterfaceName>
+<IssueDate>2026-09-01T10:00:00</IssueDate>
+<StartDate>2001-01-01T00:00:00</StartDate>
+<EndDate>2026-12-31T23:59:00</EndDate>
+<OperatingLimit>900</OperatingLimit>
+<Comments>Fixture Lamination Volume Limit</Comments>
+</InterfaceData>
+</TransmissionFacilityData>
+</DocBody>
+</Document>

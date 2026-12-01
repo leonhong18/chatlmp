@@ -1,0 +1,19 @@
+{
+  "name": "chatlmp",
+  "owner": {
+    "name": "Leon Hong"
+  },
+  "metadata": {
+    "description": "Chat LMP: a local-first power-flow studio, driven by an agent through its CLI and MCP server.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "chatlmp",
+      "source": "./",
+      "description": "Power-flow, contingency, sensitivity, sweep and tuning analysis on Texas2k, IEEE test cases and imported models (market cases come from plug-in packages), over the chatlmp CLI and MCP server.",
+      "category": "other",
+      "tags": ["power-flow", "power-systems", "pypsa", "grid", "mcp"]
+    }
+  ]
+}

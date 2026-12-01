@@ -1,0 +1,65 @@
+# MISO tasks for the agent benchmark (the core's scripts/agent_bench.py and bench/tasks.yaml; its header gives the format).
+# Kept with this package, not in the core's task list: they need a filed archive, and the synthetic world (`uv run python bench/seed.py <data dir>`) gives one, the
+# subject's `$CHATLMP_DATA` holding it under miso/. Ground truth is computed at run time from `truth`, never
+# written here. `tests/test_docs.py` loads this file with the core's loader and runs each truth step on the world.
+version: 1
+
+system: >-
+  You are an autonomous agent with only a shell. A command-line tool named `chatlmp` is on your PATH and you have never
+  used it. Learn it from its own help (`chatlmp --help`, `chatlmp commands`, `chatlmp <command> --help`, `chatlmp schema
+  <command>`) and use it to answer the question. Use only what the tool prints. Your working directory is empty and you
+  may write files there. Work until you have the answer, then end your final message with the requested ANSWER line.
+
+tasks:
+  - id: M1
+    tier: basic
+    title: RDT binding hours
+    prompt: >-
+      On MISO's latest day with prices, in the day-ahead market, in how many hours did the Regional Directional Transfer
+      bind, and what was the largest shadow price (as a positive $/MWh)?
+    answer: hours=<count> mu=<value>
+    truth:
+      - {name: rdt, argv: [miso, rdt, --limit, "1000"]}
+    expect:
+      hours: {path: rdt.summary.binding_intervals, type: int}
+      mu: {path: rdt.summary.max_mu, tol: 0.05}
+
+  - id: M2
+    tier: basic
+    title: which hours moved under ELMP
+    prompt: >-
+      On MISO's latest day with prices, in how many hours did the ex-post energy price differ from the ex-ante one by
+      more than $1, and which price settles?
+    answer: hours=<count> settles=<ex_ante or ex_post>
+    truth:
+      - {name: elmp, argv: [miso, elmp-effect]}
+    expect:
+      hours: {path: elmp.summary.flagged_intervals, type: int}
+      settles: {path: elmp.settles, type: str}
+
+  - id: M3
+    tier: workflow
+    title: a penalty-priced constraint on the day
+    prompt: >-
+      On MISO's latest day with prices, how many binding day-ahead constraint-intervals were priced by a penalty rather
+      than by redispatch, and what was the RDT's largest shadow price that day?
+    answer: penalty=<count> rdt_mu=<value>
+    truth:
+      - {name: cons, argv: [markets, constraints, --market, miso]}
+      - {name: rdt, argv: [miso, rdt, --limit, "1000"]}
+    expect:
+      penalty: {path: cons.penalty_priced_rows, type: int}
+      rdt_mu: {path: rdt.summary.max_mu, tol: 0.05}
+
+  - id: M4
+    tier: workflow
+    title: the shortage parameter switch
+    prompt: >-
+      What was MISO's Pricing VOLL on 2025-09-29 and on 2025-10-01, in $/MWh?
+    answer: before=<value> after=<value>
+    truth:
+      - {name: before, argv: [markets, params, --market, miso, --prefix, voll.pricing, --at, "2025-09-29"]}
+      - {name: after, argv: [markets, params, --market, miso, --prefix, voll.pricing, --at, "2025-10-01"]}
+    expect:
+      before: {path: before.params.0.value, tol: 0.5}
+      after: {path: after.params.0.value, tol: 0.5}

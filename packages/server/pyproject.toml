@@ -1,0 +1,49 @@
+[project]
+name = "chatlmp-server"
+version = "0.1.0"
+description = "Chat LMP's server: the HTTP and WebSocket API the UI talks to, its tools' routes and the basemap tiles"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "chatlmp-agent==0.1.0",
+  "chatlmp-solver==0.1.0",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "pydantic>=2.7",
+  "fastapi>=0.115",
+  "starlette>=0.40",  # FastAPI's own; the guard and the frontend mount use it directly
+  "uvicorn[standard]>=0.30",
+  "orjson>=3.10",
+]
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+[project.optional-dependencies]
+# the built UI, served at `/` (config.ui_dist); without it the server is the API alone
+ui = ["chatlmp-ui==0.1.0"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "httpx>=0.27",  # FastAPI's TestClient
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# one portion of the `chatlmp` namespace (PEP 420): no chatlmp/__init__.py
+packages = ["src/chatlmp"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }]  # rebuild on a code change (the solver's says why)
+
+[tool.uv.sources]
+chatlmp-solver = { workspace = true }
+chatlmp-agent = { workspace = true }
+chatlmp-ui = { workspace = true }

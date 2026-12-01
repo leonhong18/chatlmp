@@ -1,0 +1,50 @@
+[project]
+name = "chatlmp-spp"
+version = "0.1.0"
+description = "Chat LMP market package for SPP (Southwest Power Pool, Integrated Marketplace): dated, cited parameters and the Market definition"
+readme = "docs/guide/spp.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]  # the Apache-2.0 text and this package's own notice
+dependencies = [
+  "chatlmp==0.1.0",
+  "chatlmp-markets==0.1.0",
+  "numpy>=2.0",   # the node matcher (nodes/anchors.py, nodes/sites.py)
+  "pandas>=2.2",  # the back-cast frames (backcast/)
+  "scipy>=1.11",  # the node matcher's spatial index
+  "pyyaml>=6",    # the node run's inputs file (nodes/run.py)
+]
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+# The core finds the plug-in through this group (chatlmp-markets docs/interfaces.md, "Plug-in and registry").
+[project.entry-points."chatlmp.plugins"]
+spp = "chatlmp_spp.plugin"
+
+[dependency-groups]
+dev = ["pytest>=8", "jsonschema>=4.20"]
+
+[tool.uv.sources]
+# Both are members of this repository's uv workspace (`markets/*` beside the core's packages).
+chatlmp = { workspace = true }
+chatlmp-markets = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chatlmp_spp"]
+
+# So `markets guide --market spp` can print the guide from an installed wheel, not only from a checkout.
+[tool.hatch.build.targets.wheel.force-include]
+"docs/guide/spp.md" = "chatlmp_spp/docs/guide/spp.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "hardening: real CLI and MCP processes, crashes at named points and seeded fuzz (tests/test_hardening_*.py; docs/hardening.md)",
+]

@@ -1,0 +1,5 @@
+Every file in this folder is invented: written by tests/fixtures/miso_synth.py (the .xls ones through
+tests/fixtures/biff.py) with made-up names and values from simple formulas. Each is in the layout a
+MISO Readers' Guide shows for its report, or in an invented layout read through the invented example
+column mapping (chatlmp_miso/data/mapping.example.toml). None is a MISO file or derived from one, and
+each carries the invented-data mark CHATLMP-INVENTED-DATA. Regenerate with: python tests/fixtures/miso_synth.py

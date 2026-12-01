@@ -1,0 +1,195 @@
+{
+ "command": "ac",
+ "converged": true,
+ "diagnostics": {
+  "message": "converged",
+  "q_limited": 10,
+  "ref_q": [
+   {
+    "bus": 7049,
+    "excess_mvar": 28.8,
+    "gen": 55,
+    "key": "7049-1",
+    "limit": "qmax",
+    "q": 38.8,
+    "qmax": 10.0,
+    "qmin": 0.0
+   }
+  ]
+ },
+ "mode": "ac",
+ "notes": [
+  "reference unit 7049-1 (bus 7049) gives 38.8 MVAr, 28.8 MVAr above its Qmax of 10.0: a reference (slack) unit's reactive limit is not enforced (as in pandapower; MATPOWER would make its bus PQ and move the slack)"
+ ],
+ "overloads": {
+  "count": 0,
+  "worst": []
+ },
+ "schema_version": 2,
+ "summary": {
+  "dead_buses": 0,
+  "engine": "kernel",
+  "gen_mw": 23935.4,
+  "islands": 1,
+  "iterations": 7,
+  "load_mw": 23525.8,
+  "losses_mw": 408.3,
+  "max_loading": null,
+  "max_loading_branch": null,
+  "max_loading_key": null,
+  "method": "newton",
+  "rated_branches": 0,
+  "violations": {
+   "overloads": 0,
+   "voltage": 13
+  }
+ },
+ "top_loaded": [
+  {
+   "branch": 399,
+   "ckt": "1",
+   "from": 7130,
+   "key": "7130-130-1",
+   "kv": 230.0,
+   "label": "Bus 7130 \u2013 Bus 130 #1",
+   "loading": null,
+   "p": 1292.0,
+   "rating": 0.0,
+   "to": 130
+  },
+  {
+   "branch": 393,
+   "ckt": "1",
+   "from": 7003,
+   "key": "7003-3-1",
+   "kv": 230.0,
+   "label": "Bus 7003 \u2013 Bus 3 #1",
+   "loading": null,
+   "p": 1210.0,
+   "rating": 0.0,
+   "to": 3
+  },
+  {
+   "branch": 267,
+   "ckt": "1",
+   "from": 191,
+   "key": "191-192-1",
+   "kv": 230.0,
+   "label": "Bus 191 \u2013 Bus 192 #1",
+   "loading": null,
+   "p": 832.0,
+   "rating": 0.0,
+   "to": 192
+  },
+  {
+   "branch": 207,
+   "ckt": "1",
+   "from": 133,
+   "key": "133-171-1",
+   "kv": 230.0,
+   "label": "Bus 133 \u2013 Bus 171 #1",
+   "loading": null,
+   "p": 764.8,
+   "rating": 0.0,
+   "to": 171
+  },
+  {
+   "branch": 44,
+   "ckt": "1",
+   "from": 4,
+   "key": "4-16-1",
+   "kv": 345.0,
+   "label": "Bus 4 \u2013 Bus 16 #1",
+   "loading": null,
+   "p": 712.5,
+   "rating": 0.0,
+   "to": 16
+  }
+ ],
+ "voltage": {
+  "max": [
+   {
+    "bus": 149,
+    "key": "149",
+    "kv": 230.0,
+    "name": "Bus 149",
+    "va": 5.26,
+    "vm": 1.0735
+   },
+   {
+    "bus": 186,
+    "key": "186",
+    "kv": 230.0,
+    "name": "Bus 186",
+    "va": 2.19,
+    "vm": 1.065
+   },
+   {
+    "bus": 187,
+    "key": "187",
+    "kv": 230.0,
+    "name": "Bus 187",
+    "va": 1.42,
+    "vm": 1.065
+   },
+   {
+    "bus": 17,
+    "key": "17",
+    "kv": 115.0,
+    "name": "Bus 17",
+    "va": -13.09,
+    "vm": 1.0649
+   },
+   {
+    "bus": 174,
+    "key": "174",
+    "kv": 115.0,
+    "name": "Bus 174",
+    "va": -2.67,
+    "vm": 1.0622
+   }
+  ],
+  "min": [
+   {
+    "bus": 9033,
+    "key": "9033",
+    "kv": 0.6,
+    "name": "Bus 9033",
+    "va": -25.33,
+    "vm": 0.9288
+   },
+   {
+    "bus": 170,
+    "key": "170",
+    "kv": 115.0,
+    "name": "Bus 170",
+    "va": 0.11,
+    "vm": 0.9289
+   },
+   {
+    "bus": 118,
+    "key": "118",
+    "kv": 115.0,
+    "name": "Bus 118",
+    "va": -4.1,
+    "vm": 0.9299
+   },
+   {
+    "bus": 9031,
+    "key": "9031",
+    "kv": 0.6,
+    "name": "Bus 9031",
+    "va": -25.02,
+    "vm": 0.9317
+   },
+   {
+    "bus": 117,
+    "key": "117",
+    "kv": 115.0,
+    "name": "Bus 117",
+    "va": -4.7,
+    "vm": 0.9348
+   }
+  ]
+ }
+}

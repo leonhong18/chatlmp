@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="handwritten synthetic fixture: invented places, nothing derived from OpenStreetMap">
+  <!-- two 138 kV yards joined by one line; a 25 Hz line; a closed-way substation with no area tag; a plant -->
+  <node id="1" lat="40.000" lon="-90.000"/>
+  <node id="2" lat="40.000" lon="-89.800"/>
+  <node id="3" lat="40.050" lon="-89.800"/>
+  <node id="10" lat="39.9995" lon="-90.0005"/>
+  <node id="11" lat="39.9995" lon="-89.9995"/>
+  <node id="12" lat="40.0005" lon="-89.9995"/>
+  <node id="13" lat="40.0005" lon="-90.0005"/>
+  <node id="20" lat="40.0005" lon="-89.8005"><tag k="power" v="substation"/><tag k="name" v="East Yard"/><tag k="voltage" v="138000"/><tag k="substation" v="transmission"/></node>
+  <node id="30" lat="40.001" lon="-89.801"><tag k="power" v="generator"/><tag k="generator:source" v="solar"/><tag k="generator:output:electricity" v="12 MW"/></node>
+  <way id="100"><nd ref="1"/><nd ref="2"/><tag k="power" v="line"/><tag k="voltage" v="138000"/><tag k="circuits" v="2"/><tag k="operator" v="Example Grid"/><tag k="name" v="West - East"/></way>
+  <way id="101"><nd ref="2"/><nd ref="3"/><tag k="power" v="line"/><tag k="voltage" v="138000"/><tag k="frequency" v="25"/></way>
+  <way id="102"><nd ref="1"/><nd ref="3"/><tag k="power" v="line"/><tag k="voltage" v="138000"/><tag k="construction" v="line"/></way>
+  <way id="103"><nd ref="10"/><nd ref="11"/><nd ref="12"/><nd ref="13"/><nd ref="10"/><tag k="power" v="substation"/><tag k="name" v="West Yard"/><tag k="voltage" v="138000"/><tag k="substation" v="transmission"/></way>
+</osm>

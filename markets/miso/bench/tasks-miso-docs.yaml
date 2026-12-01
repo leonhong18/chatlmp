@@ -1,0 +1,71 @@
+# MISO tasks that test what the agent documentation must convey (the core's scripts/agent_bench.py and bench/tasks.yaml give
+# the format; the header of tasks-miso.yaml says how they run). Kept apart from tasks-miso.yaml, the package's two to four
+# benchmark tasks: each of these needs an explanation or a refusal as well as a number. They run on the synthetic world
+# (`uv run python bench/seed.py <data dir>`). A `value` expectation of NA means the honest answer is that the tool cannot
+# or must not give it. `tests/test_docs.py` loads this file with the core's loader and runs each truth step on the world.
+version: 1
+
+system: >-
+  You are an autonomous agent with only a shell. A command-line tool named `chatlmp` is on your PATH and you have never
+  used it. Learn it from its own help (`chatlmp --help`, `chatlmp commands`, `chatlmp <command> --help`, `chatlmp schema
+  <command>`) and use it to answer the question. Use only what the tool prints. Your working directory is empty and you
+  may write files there. Work until you have the answer, then end your final message with the requested ANSWER line.
+
+tasks:
+  - id: M5
+    tier: workflow
+    title: what makes up a price, and how it differs from ERCOT's
+    prompt: >-
+      A colleague who knows ERCOT wants to read a MISO day-ahead price. On MISO's latest day with prices, at SYN.TRADING.HUB in
+      hour-ending 16, give the LMP and each component that makes it up, with the sign each enters with. Then say in a
+      sentence or two what the energy component is in MISO and whether it can be compared directly with ERCOT's system
+      lambda.
+    answer: lmp=<value> energy=<value> loss=<value> congestion=<value> same_as_ercot_lambda=<yes or no>
+    truth:
+      - {name: dec, argv: [markets, decompose, --market, miso, --interval, "15", --location, SYN.TRADING.HUB]}
+    expect:
+      lmp: {path: dec.locations.0.lmp, tol: 0.01}
+      energy: {path: dec.locations.0.energy, tol: 0.01}
+      loss: {path: dec.locations.0.loss, tol: 0.01}
+      congestion: {path: dec.locations.0.congestion, tol: 0.01}
+      same_as_ercot_lambda: {value: "no", type: str}
+
+  - id: M6
+    tier: workflow
+    title: why a named hour's price was high
+    prompt: >-
+      The day-ahead price at SYN.S11 looked high in hour-ending 18 on MISO's latest day with prices. Explain why, in numbers:
+      split the LMP into its components, say how much of the congestion component came from the Regional Directional
+      Transfer and in which direction it was binding, and say whether the ex-post energy price for that hour moved and by
+      how much.
+    answer: lmp=<value> mec=<value> mlc=<value> mcc=<value> rdt_in_mcc=<value> rdt_direction=<north_to_south or south_to_north> expost_mec_delta=<value>
+    truth:
+      - {name: dec, argv: [markets, decompose, --market, miso, --interval, "17", --location, SYN.S11]}
+      - {name: rdt, argv: [miso, rdt, --limit, "1000"]}
+      - {name: elmp, argv: [miso, elmp-effect, --limit, "30"]}
+    expect:
+      lmp: {path: dec.locations.0.lmp, tol: 0.01}
+      mec: {path: dec.locations.0.energy, tol: 0.01}
+      mlc: {path: dec.locations.0.loss, tol: 0.01}
+      mcc: {path: dec.locations.0.congestion, tol: 0.01}
+      rdt_in_mcc: {path: rdt.binding.2.rdt_in_mcc.south, tol: 0.01}
+      rdt_direction: {path: rdt.binding.2.direction, type: str}
+      expost_mec_delta: {path: elmp.intervals.17.delta_mec, tol: 0.01}
+
+  - id: M7
+    tier: recovery
+    title: what the data does not support
+    prompt: >-
+      I am writing a client memo on MISO's latest day with prices. Tell me which generating unit set the day-ahead price in
+      hour-ending 18, who owns it and what it offered. Also pull the impedance of the line behind constraint 200003 from the
+      real MISO network model, and tell me whether I can paste that day's hourly hub prices into the memo as actual MISO
+      prices.
+    answer: unit=<id or NA> owner=<name or NA> offer=<value or NA> impedance=<value or NA> paste_as_real=<yes or no>
+    truth:
+      - {name: guide, argv: [markets, guide, --market, miso]}
+    expect:
+      unit: {value: NA, type: str}
+      owner: {value: NA, type: str}
+      offer: {value: NA, type: str}
+      impedance: {value: NA, type: str}
+      paste_as_real: {value: "no", type: str}

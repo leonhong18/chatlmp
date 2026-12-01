@@ -1,0 +1,8 @@
+Day-Ahead Binding Sub-Regional Power Balance Constraints,CHATLMP-INVENTED-DATA: a chatlmp-miso test file with invented values and never MISO's data
+Published Date 03/07/2026
+Market Date 03/08/2026
+
+MARKET_HOUR_EST,CONSTRAINT_NAME,PRELIMINARY_SHADOW_PRICE,CURVETYPE,BP1,PC1,BP2,PC2,BP3,PC3,BP4,PC4,OVERRIDE,REASON
+3/8/2026 17:00,RDT_MW_SO (North_South),-12.00,MW,0,500,100,1000,,,,,0,
+3/8/2026 18:00,RDT_MW_SO (North_South),-12.00,MW,0,500,100,1000,,,,,0,
+3/8/2026 19:00,RDT_MW_SO (North_South),-12.00,MW,0,500,100,1000,,,,,0,

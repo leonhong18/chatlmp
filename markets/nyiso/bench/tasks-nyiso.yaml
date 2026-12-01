@@ -1,0 +1,45 @@
+# NYISO tasks for the agent benchmark (the core's scripts/agent_bench.py; format in its bench/tasks.yaml header).
+#
+# Each is a question an agent answers with only a shell and `chatlmp` on PATH, with this market's plug-in loaded and
+# `$CHATLMP_NYISO_ARCHIVE` pointing at a synthetic archive (tests/fixtures/agent_world.py) or your filed files. Ground
+# truth is computed at run time from the `truth` runs. The core's runner (scripts/agent_bench.py) reads only its own
+# bench/tasks.yaml, so a scripted round needs an option to name another file first; tests/test_agent_docs.py runs each
+# truth step on the synthetic archive and checks every `expect` resolves.
+
+version: 1
+tasks:
+  - id: NY1
+    tier: basic
+    title: which sign a posted congestion column has
+    prompt: >-
+      On NYISO's day-ahead prices for 2026-07-14, take the proxy bus PJM_GEN_KEYSTONE. What is its mean posted congestion, and
+      what is its mean congestion component under the tariff's sign, in $/MWh?
+    answer: posted=<value> tariff=<value>
+    truth:
+      - {name: proxy, argv: [nyiso, proxy, --start, "2026-07-14", --proxy, KEYSTONE]}
+    expect:
+      posted: {path: proxy.proxies.0.posted_congestion, tol: 0.01}
+      tariff: {path: proxy.proxies.0.congestion, tol: 0.01}
+  - id: NY2
+    tier: basic
+    title: the external zone copy
+    prompt: >-
+      Does NYISO's external zone NPX equal the proxy bus it copies on 2026-07-14 (real-time), and how many intervals did you
+      compare?
+    answer: ok=<true|false> intervals=<int>
+    truth:
+      - {name: proxy, argv: [nyiso, proxy, --start, "2026-07-14", --process, rt]}
+    expect:
+      ok: {path: proxy.external_zones.1.ok, type: bool}
+      intervals: {path: proxy.external_zones.1.intervals, type: int}
+  - id: NY3
+    tier: workflow
+    title: would CTS schedule
+    prompt: >-
+      A CTS import at the PJM interface with a bid of $5 and an assumed PJM price of $30 flat: over 2026-07-14 and 2026-07-15,
+      what share of real-time seconds would pass the CTS scheduling rule? Use NYISO's posted real-time price at the bus.
+    answer: share=<value>
+    truth:
+      - {name: cts, argv: [nyiso, cts, --area, PJM, --bid, "5", --external-price, "30", --start, "2026-07-14", --days, "2"]}
+    expect:
+      share: {path: cts.counterparties.0.test.scheduled_share, tol: 0.001}

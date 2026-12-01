@@ -1,0 +1,54 @@
+[project]
+name = "chatlmp-ieso"
+version = "0.1.0"
+description = "Chat LMP market package for IESO (Ontario): dated, cited parameter tables, the IESO Market definition and readers for IESO's public reports, which you download yourself."
+readme = "docs/guide/ieso.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+# The code is Apache-2.0; the IESO content it restates and quotes stays under IESO's Terms of Use, which do not let it
+# be sublicensed (NOTICE says where that content sits and carries IESO's notice).
+license = "Apache-2.0 AND LicenseRef-IESO-Terms-of-Use"
+license-files = ["LICENSE", "NOTICE"]  # the Apache-2.0 text, and this package's NOTICE (with IESO's carve-out)
+dependencies = [
+  "chatlmp==0.1.0",
+  "chatlmp-markets==0.1.0",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "pydantic>=2.7",
+  "fastapi>=0.115",
+  "scipy>=1.13",
+  "pyproj>=3.6",
+]
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+# The core finds the plug-in through this group (chatlmp/plugins.py; chatlmp-markets docs/interfaces.md
+# "Plug-in and registry").
+[project.entry-points."chatlmp.plugins"]
+ieso = "chatlmp_ieso.plugin"
+
+[dependency-groups]
+dev = ["pytest>=8", "jsonschema>=4"]
+
+[tool.uv.sources]
+# Both are members of this repository's uv workspace (`markets/*`).
+chatlmp = { workspace = true }
+chatlmp-markets = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chatlmp_ieso"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/guide/ieso.md" = "chatlmp_ieso/docs/guide/ieso.md"  # `markets guide --market ieso` and `python -m chatlmp_ieso.guide` read it where no checkout exists
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "hardening: the agent hardening suites over this market's ops (real CLI and MCP processes; AGENTS.md, \"Hardening\"); `-m 'not hardening'` leaves them out of a quick loop",
+]

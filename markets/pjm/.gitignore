@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.cache/
+/sandbox/
+/build/
+/dist/
+*.egg-info/
+# Real market files never go in this repository
+*.xlsx
+*.xls
+*.xml
+*.parquet
+*.zip
+*.gpkg
+downloads/
+/data/
+# The invented fixtures (PJM's layouts, invented values; tests/fixtures/pjm/SYNTHETIC, and tests/test_adapters.py checks
+# they are exactly tests/fixtures/make_fixtures.py's output) are the one exception.
+!tests/fixtures/pjm/*.xlsx
+!tests/fixtures/pjm/*.xml

@@ -1,0 +1,24 @@
+# Rate one 345 kV corridor from 50% to 150% and see where prices move (docs/agents.md, "Sweeps").
+# Branch 2947, Houston 2 345 – Houston 12 345 #1 (rate A 681.22 MVA), is the constraint the base-case
+# Texas2k OPF binds on (`chatlmp opf --case texas2k`). Area 5 is WEST (`chatlmp cases show texas2k`).
+#   uv run chatlmp sweep run examples/sweeps/corridor.yaml
+#   uv run chatlmp sweep summarize <run>
+name: corridor-rating
+case: texas2k
+command: opf
+inputs: {}
+edits:
+  - {op: branch_rating, branch: 2947, mva: $rating}
+  - {op: load_scale, area: 5, factor: $west}
+parameters:
+  rating: {range: [340, 1020], steps: 5}     # 50% .. 150% of 681 MVA
+  west: {range: [0.95, 1.10], steps: 4}
+design: grid
+metrics:                      # a block list: `[` inside a YAML flow list [a, b[1]] is a syntax error
+  - opf.lambda
+  - summary.binding
+  - summary.congestion_rent
+  - branch.loading[2947]
+  - bus.lmp[1891]
+  - max(bus.lmp)
+record: [bus.lmp, branch.loading]

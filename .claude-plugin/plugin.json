@@ -1,0 +1,20 @@
+{
+  "name": "chatlmp",
+  "version": "0.1.0",
+  "description": "Power-flow, contingency, sensitivity, sweep and tuning analysis on Texas2k, IEEE test cases and imported PSS/E, CIM/CGMES, MATPOWER, PowerWorld AUX or PyPSA models (market cases come from plug-in packages), over the chatlmp CLI and MCP server.",
+  "author": {
+    "name": "Leon Hong"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["power-flow", "power-systems", "pypsa", "grid", "mcp"],
+  "mcpServers": {
+    "chatlmp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--no-dev", "--directory", "${CLAUDE_PLUGIN_ROOT}", "chatlmp", "mcp"],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv"
+      }
+    }
+  }
+}

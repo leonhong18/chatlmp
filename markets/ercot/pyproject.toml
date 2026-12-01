@@ -1,0 +1,44 @@
+[project]
+name = "chatlmp-market-ercot"
+version = "0.1.0"
+description = "Chat LMP's public ERCOT case: an approximate reconstruction of the ERCOT transmission network from OpenStreetMap, with EIA-860 generators and EIA-930 load; not ERCOT's model"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "chatlmp==0.1.0",
+  "chatlmp-markets[network]==0.1.0",  # the shared markets layer: EIA-860 fleet (its workbooks need the extra), the
+                                      # verification schema, the data release
+  "numpy",
+  "pandas",
+  "pyproj",
+  "python-calamine>=0.3",  # pandas' Excel engine for the EIA workbooks
+  "scipy",
+  "shapely>=2",
+]
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+[project.entry-points."chatlmp.plugins"]
+ercot-osm = "chatlmp_market_ercot.plugin"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chatlmp_market_ercot"]
+
+[tool.uv.sources]
+chatlmp = { workspace = true }  # a member of the repository's workspace (markets/*)
+chatlmp-markets = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

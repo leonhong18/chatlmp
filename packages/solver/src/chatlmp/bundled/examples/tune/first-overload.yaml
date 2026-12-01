@@ -1,0 +1,15 @@
+# The transfer from area 7 (Coast) to area 8 (South) that first loads Houston 2 345 – Houston 12 345 #1
+# (branch 2947) to its rating, found by bracketing and bisection with real DC solves. `chatlmp ptdf --case
+# texas2k --source area:7 --sink area:8` gives the same number analytically (DC is linear); switch `command`
+# to `ac` for the AC answer, which no PTDF gives.
+#   uv run chatlmp tune run examples/tune/first-overload.yaml
+name: first-overload-coast-south
+case: texas2k
+command: dc
+edits:
+  - {op: transfer, source: {kind: area, id: 7}, sink: {kind: area, id: 8}, mw: $mw}
+parameters:
+  mw: {bounds: [0, 5000]}
+objective:
+  root: {metric: "branch.loading[2947]", target: 100}
+method: auto            # brentq for a root objective

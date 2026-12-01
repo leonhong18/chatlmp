@@ -1,0 +1,282 @@
+# The checks every change must pass (docs/ci.md): the test suite on Linux and macOS, the frontend typecheck, the
+# generated reference's staleness test and the components' installs on their own. They need no secrets and download
+# only the public test cases, never an ERCOT report (docs/ci.md, "Data").
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  UV_VERSION: "0.12.9"
+
+jobs:
+  pytest:
+    name: pytest (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Block ERCOT's hosts
+        # ERCOT allows each report only a few downloads a year: nothing in CI may spend them, by accident or not.
+        run: printf '0.0.0.0 %s\n' ercot.com www.ercot.com mis.ercot.com api.ercot.com apiexplorer.ercot.com sa.ercot.com | sudo tee -a /etc/hosts
+
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          cache-python: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Point the data directory at the runner
+        run: |
+          echo "CHATLMP_DATA=$RUNNER_TEMP/gs-data" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/gs-data"
+
+      - name: Restore the public test cases
+        id: cases
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/gs-data/cases
+          # the fetch scripts hold every URL and checksum, so a new case or version changes the key
+          key: cases-${{ runner.os }}-${{ hashFiles('scripts/fetch_cases.py', 'scripts/fetch_test_models.py') }}
+
+      - name: Fetch the public test cases
+        if: steps.cases.outputs.cache-hit != 'true'
+        # Texas2k comes from a Google Drive link, which can throttle: retry before failing. The CGMES models are left
+        # out (165 MB, non-commercial share-alike); their tests skip.
+        run: |
+          for i in 1 2 3; do
+            uv run python scripts/fetch_cases.py && break
+            [ "$i" = 3 ] && exit 1
+            sleep 60
+          done
+          uv run python scripts/fetch_test_models.py psse pypsa
+
+      - name: Save the public test cases
+        # saved here rather than in a post step, which runs only when the job succeeds: a red run's re-run would
+        # fetch from Drive again
+        if: steps.cases.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/gs-data/cases
+          key: ${{ steps.cases.outputs.cache-primary-key }}
+
+      - name: pytest
+        # the reference staleness test and the agent hardening suites run in their own jobs, so each is its own red check
+        run: uv run pytest -m "not e2e and not hardening" -rfEs --durations=25 --junitxml=junit.xml --ignore=tests/test_docs_reference.py
+
+      - name: Keep the test report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-${{ matrix.os }}
+          path: junit.xml
+          retention-days: 14
+
+  agent-hardening:
+    # the agent pipeline's stress, crash, identity, MCP-load and CLI-fuzz suites (docs/testing.md, "The agent hardening
+    # suites"): real CLI and MCP processes on IEEE 118; about 2 minutes on an idle development machine, roughly 3 to 4
+    # expected here (nearly serial, so slower cores add straight to it)
+    name: agent hardening (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Block ERCOT's hosts
+        run: printf '0.0.0.0 %s\n' ercot.com www.ercot.com mis.ercot.com api.ercot.com apiexplorer.ercot.com sa.ercot.com | sudo tee -a /etc/hosts
+
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          cache-python: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Point the data directory at the runner
+        run: |
+          echo "CHATLMP_DATA=$RUNNER_TEMP/gs-data" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/gs-data"
+
+      - name: Restore the public test cases
+        id: cases
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/gs-data/cases
+          key: cases-${{ runner.os }}-${{ hashFiles('scripts/fetch_cases.py', 'scripts/fetch_test_models.py') }}
+
+      - name: Fetch IEEE 118
+        # the pytest job saves the cache (every case); only IEEE 118 is needed here, so a cold cache never fetches
+        # Texas2k from here too
+        if: steps.cases.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3; do
+            uv run python scripts/fetch_cases.py ieee118 && break
+            [ "$i" = 3 ] && exit 1
+            sleep 60
+          done
+
+      - name: agent hardening suites
+        timeout-minutes: 8
+        run: uv run pytest -m hardening -rfEsxX --durations=15 --junitxml=junit-hardening.xml
+
+      - name: Keep the test report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-hardening-${{ matrix.os }}
+          path: junit-hardening.xml
+          retention-days: 14
+
+  docs-reference:
+    name: docs reference is current
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Block ERCOT's hosts
+        # it imports the app, so it gets the same block as the pytest jobs
+        run: printf '0.0.0.0 %s\n' ercot.com www.ercot.com mis.ercot.com api.ercot.com apiexplorer.ercot.com sa.ercot.com | sudo tee -a /etc/hosts
+
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          cache-python: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: docs/reference matches the code
+        # on failure: run `uv run python scripts/gen_reference.py` and commit what it writes
+        run: |
+          mkdir -p "$RUNNER_TEMP/gs-data"
+          CHATLMP_DATA="$RUNNER_TEMP/gs-data" uv run pytest -rfEs tests/test_docs_reference.py
+
+  components:
+    # each Python distribution (docs/architecture.md "Components") built from its sdist, then installed from those
+    # wheels alone, outside the checkout: the solver must run without the agent layer and the server, and the four
+    # together must give the `chatlmp` command. No data needed. The UI's wheel needs a built bundle and is left out.
+    name: components install on their own
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Block ERCOT's hosts
+        # it installs and runs the app, so it gets the same block as the pytest jobs
+        run: printf '0.0.0.0 %s\n' ercot.com www.ercot.com mis.ercot.com api.ercot.com apiexplorer.ercot.com sa.ercot.com | sudo tee -a /etc/hosts
+
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          cache-python: true
+
+      - name: Build
+        # `uv build` makes the sdist, then the wheel from it, so a file the sdist leaves out breaks the wheel here
+        run: |
+          for p in chatlmp-solver chatlmp-agent chatlmp-server chatlmp; do
+            uv build --package "$p" --out-dir "$RUNNER_TEMP/dist"
+          done
+
+      - name: The solver alone
+        working-directory: ${{ runner.temp }}
+        run: |
+          uv venv --python "$(cat "$GITHUB_WORKSPACE/.python-version")" solver-only
+          uv pip install --python solver-only --no-sources dist/chatlmp_solver-*.whl
+          solver-only/bin/python -c '
+          import importlib.util
+          import chatlmp.engine, chatlmp.session
+          bad = [m for m in ("chatlmp.agent", "chatlmp.api", "fastapi") if importlib.util.find_spec(m)]
+          assert not bad, f"importable with only the solver installed: {bad}"'
+
+      - name: The product from its wheels
+        # every component it depends on named in the one command: none is on PyPI yet
+        working-directory: ${{ runner.temp }}
+        run: |
+          uv venv --python "$(cat "$GITHUB_WORKSPACE/.python-version")" product
+          uv pip install --python product --no-sources dist/chatlmp_solver-*.whl dist/chatlmp_agent-*.whl \
+            dist/chatlmp_server-*.whl dist/chatlmp-*.whl
+          product/bin/chatlmp version | product/bin/python -c "import json,sys; json.load(sys.stdin)"
+          product/bin/python -m chatlmp.agent version | product/bin/python -c "import json,sys; json.load(sys.stdin)"
+
+  frontend:
+    name: frontend typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # the UI extension mechanism (docs/extending.md "UI extensions"): the core with two test extensions; then two
+      # loading in order and a shared id refused, naming both
+      - name: Typecheck with extensions
+        run: CHATLMP_UI_EXT="test-ext/alpha:test-ext/beta" npm run typecheck
+
+      - name: Extension self-test
+        run: npm run test:ext
+
+      # the frontend's own unit tests: frontend/unit/*.test.ts(x) over a minimal DOM, no browser (tests/test_ui_unit.py)
+      - name: Unit tests
+        run: npm run test:unit
+
+      # the production bundle with the core alone, as the UI's wheel ships it: it must build, and carry no path of the
+      # machine that built it and no development server's address
+      - name: Production build
+        run: |
+          CHATLMP_UI_EXT= npx --no-install vite build --outDir "$RUNNER_TEMP/ui-dist" --emptyOutDir
+          if grep -rlE '/(home|Users)/|127\.0\.0\.1:(8770|5180)|localhost:(8770|5180)' "$RUNNER_TEMP/ui-dist"; then
+            echo "the built bundle names a local path or a development server" >&2
+            exit 1
+          fi

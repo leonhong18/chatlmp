@@ -1,0 +1,31 @@
+Chat LMP: chatlmp-markets, the shared market layer of the Chat LMP market packages
+Copyright 2026 Leon Hong
+
+Licensed under the Apache License, Version 2.0 (LICENSE, beside this file). Third-party material of the Chat LMP
+repository as a whole is listed with its own terms in THIRD_PARTY.md at the root of the Chat LMP source repository;
+that file is not part of this package.
+
+What this package holds from others:
+
+- OpenStreetMap values. Its network builders (src/chatlmp_markets/network/) name a few OpenStreetMap values, a small
+  extract kept with the code that uses it: converter-station names as OpenStreetMap spells them, the positions of DC
+  ties and DC-link ends taken from OpenStreetMap stations (rounded), operator-tag rules written against the operator
+  tags OpenStreetMap carries (regions/operator_rules.csv), and a few region-outline vertices placed against
+  OpenStreetMap's substations (regions/footprints.yaml, regions/ercot.yaml). © OpenStreetMap contributors, available
+  under the Open Database License (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). The Chat LMP
+  repository's docs/osm-region.md lists every place.
+- Public names and figures. Balancing-authority and market codes as the U.S. Energy Information Administration
+  publishes them, and DC-tie ratings restated from public sources, each with its source in the code or marked
+  unverified.
+
+What it does not hold: no grid operator's data file and nothing read from one, and no EIA, Census, PUDL or
+OpenStreetMap data file. Those are read only from paths the user gives.
+
+The market network cases are released separately, as the data release 2026.12.01
+(https://github.com/leonhong18/chatlmp/releases/tag/2026.12.01), and are not covered by this package's licence. They
+contain data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0, and
+public-domain data from the U.S. Energy Information Administration and the U.S. Census Bureau; each release carries
+its own terms. The market checks this package runs (markets verify) read, from the user's own copies, EIA-860, EIA-861
+and EIA-930 (public domain; credit: "Source: U.S. Energy Information Administration", with the publication date of the
+release used) and FERC Form 1 line statistics via Catalyst Cooperative's Public Utility Data Liberation project
+(PUDL), licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/), from which they derive line ratings.

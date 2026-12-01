@@ -1,0 +1,529 @@
+{
+ "schema_version": 2,
+ "market": "ercot",
+ "name": "ERCOT",
+ "built": "2026-12-01T07:40:07+00:00",
+ "case": {
+  "id": "ercot-osm",
+  "folder": "core",
+  "fingerprint": "6d4c578617e622171f2b974ff476bfa4a3cfdacdc4aaf56441c2075110d4f0c2",
+  "buses": 8756,
+  "branches": 14692,
+  "generators": 2180
+ },
+ "hour": "2026-10-10T22:00:00Z",
+ "inputs": {
+  "eia861": {
+   "file": "f8612025.zip",
+   "sha256": "f59f6c732bf685fe0a1591b32227f5ce572dc0dfd26bb5caaeed128ac4e3a396",
+   "licence": "public domain",
+   "credit": "Source: U.S. Energy Information Administration, Form EIA-861, Annual Electric Power Industry Report (2025 data)",
+   "url": "https://www.eia.gov/electricity/data/eia861/"
+  },
+  "gazetteer": {
+   "file": "2024_Gaz_counties_national.zip",
+   "sha256": "3c337402b5c6e8d5aa26b4278ccf4edc8989f2683765b3ffbf22296cdb2df3a0",
+   "licence": "public domain",
+   "credit": "Source: U.S. Census Bureau, Gazetteer Files (counties) (2024 data)",
+   "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+  },
+  "texas_outline": {
+   "file": "texas.wkb",
+   "sha256": "d62e8bf04dc40bf1f21e8d3aa3f7fa225e2f31ecdf3f16bdf85bc7852ca9e749",
+   "licence": "public domain",
+   "credit": "Source: U.S. Census Bureau, cartographic boundary files (states, 1:500,000), the Texas outline cut from them by `python -m chatlmp_market_ercot outline`",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html"
+  },
+  "substations": {
+   "file": "substations.parquet",
+   "content_sha256": "b01be6ecd9179b3c78da7f9a90c1762b11b072724b577a21645b1efa2e22af3c",
+   "rows": 9863,
+   "licence": "ODbL-1.0",
+   "credit": "\u00a9 OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "population": {
+   "file": "co-est2024-alldata.csv",
+   "sha256": "abcc8720d669e793bbfdcd440eeec37a78db3b452adbe4ccd1eadf7c72b522b9",
+   "licence": "public domain",
+   "credit": "Source: U.S. Census Bureau, county population estimates (2024 data)",
+   "url": "https://www.census.gov/programs-surveys/popest.html"
+  },
+  "lines": {
+   "file": "lines.parquet",
+   "content_sha256": "2dc9d22f0a0b58204b2336afc1d2f1c7300f88c9f970c16681a44b155729cc06",
+   "rows": 31442,
+   "licence": "ODbL-1.0",
+   "credit": "\u00a9 OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/copyright"
+  },
+  "eia930_balance": {
+   "file": "EIA930_BALANCE_2026_Jul_Dec.csv",
+   "sha256": "46706afe98b9ccd3d658a48aff24ee849450e616c890a7538eea06c6f9f4a8ae",
+   "licence": "public domain",
+   "credit": "Source: U.S. Energy Information Administration, Form EIA-930, Hourly Electric Grid Monitor (balance) (2026 data)",
+   "url": "https://www.eia.gov/electricity/gridmonitor/"
+  },
+  "eia930_interchange": {
+   "file": "EIA930_INTERCHANGE_2026_Jul_Dec.csv",
+   "sha256": "5dbe6ff4ab1afc7efbdc7239f80234903722e152d83568085b4322c585460f82",
+   "licence": "public domain",
+   "credit": "Source: U.S. Energy Information Administration, Form EIA-930, Hourly Electric Grid Monitor (interchange) (2026 data)",
+   "url": "https://www.eia.gov/electricity/gridmonitor/"
+  },
+  "eia860": {
+   "file": "eia8602025.zip",
+   "sha256": "2b27929d26cc1da9ad6a530da1cac6718cd8496098ee560c4d47cfffd96d08ba",
+   "licence": "public domain",
+   "credit": "Source: U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report (2025 data)",
+   "url": "https://www.eia.gov/electricity/data/eia860/"
+  },
+  "pudl": {
+   "file": "out_ferc1__yearly_transmission_lines_sched422.parquet",
+   "licence": "CC-BY-4.0",
+   "credit": "FERC Form 1 data via Catalyst Cooperative's Public Utility Data Liberation project (PUDL), CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
+   "url": "https://catalyst.coop/pudl/",
+   "used_by": "the build's line ratings",
+   "vintage": "report years 1994-2025",
+   "sha256": "a076d231d0b91a80a846d31775180029840a117986f95b4c011bf51d329fc0f5"
+  }
+ },
+ "checks": {
+  "N1": {
+   "id": "N1",
+   "name": "Topology against OpenStreetMap",
+   "status": "pass",
+   "bar": "circuit-km per kV class within the footprint >= 0.90 of raw OpenStreetMap",
+   "value": 0.959,
+   "figures": {
+    "ratio": {
+     "345": 0.961,
+     "138": 0.959,
+     "69": 0.968
+    },
+    "classes_without_osm_lines": [
+     "115"
+    ],
+    "bar_note": "a floor only: a ratio above 1 is not judged",
+    "measured": "circuit-km per kV class inside the footprint (+3 km), against the raw OSM ways inside it",
+    "differs_from_shared_verifier": "both sides clipped to the footprint plus 3 km by the branch's or way's midpoint; every class with OSM lines in it judged"
+   },
+   "bar_detail": "the case's lines and OpenStreetMap's raw ways are both clipped to the footprint widened 3 km, each by its midpoint; every class with OpenStreetMap lines in it is judged, and the value is the lowest class's ratio"
+  },
+  "N2": {
+   "id": "N2",
+   "name": "Against an official circuit-km total",
+   "status": "pass",
+   "bar": "circuit-km >= 0.85 of the published figure, where one exists",
+   "value": 0.951,
+   "figures": {
+    "ratio": 0.951,
+    "yardstick": {
+     "figure": "over 54,100 miles of transmission lines",
+     "source": "ERCOT, 2024 Long-Term System Assessment for the ERCOT Region, December 2024",
+     "url": "https://www.ercot.com/files/docs/2024/12/20/2024_ltsa_report.zip",
+     "terms": "ERCOT's website Terms of Use (https://www.ercot.com/help/terms): one figure, quoted with its source"
+    },
+    "yardstick_note": "the published figure is a floor and does not say circuit or route miles, so the ratio is an upper bound",
+    "measured": "circuit-miles against ERCOT's published 'over 54,100 miles' (2024 Long-Term System Assessment, December 2024)"
+   }
+  },
+  "N3": {
+   "id": "N3",
+   "name": "EIA-930 neighbour pairs present",
+   "status": "pass",
+   "bar": "EIA-930 neighbour pairs present >= 90% (US); every published pair accounted for",
+   "value": 1.0,
+   "figures": {
+    "published": [
+     "CEN",
+     "SWPP"
+    ],
+    "modelled": [
+     "CEN",
+     "SWPP"
+    ],
+    "share": 1.0,
+    "ties": 4,
+    "tie_kinds": {
+     "dc_back_to_back": 3,
+     "variable_frequency_transformer": 1
+    },
+    "unaccounted_pairs": [],
+    "converters_left_out": 3,
+    "measured": "EIA-930 neighbour pairs with a modelled tie"
+   },
+   "by_construction": "partly: each converter's neighbour is set by its latitude (south of 30.5\u00b0 N faces Mexico's CEN, north of it SPP), so a pair counts as modelled whenever OpenStreetMap has a converter on that side"
+  },
+  "N4": {
+   "id": "N4",
+   "name": "Area evidence",
+   "status": "reported",
+   "bar": "reported, no bar",
+   "value": 188.0,
+   "figures": {
+    "method": "EIA-861 sales by balancing authority over each utility's service-territory counties, in proportion to each county's population (Census Bureau estimates); county cells from Census Gazetteer internal points (Voronoi, clipped to the Texas outline, widened 5 km on the Gulf side)",
+    "weight": "population",
+    "ercot_counties": 188,
+    "texas_counties": 254,
+    "measured": "area evidence",
+    "differs_from_shared_verifier": "ERCOT counties by population-weighted EIA-861 sales (the shared verifier counts stations by evidence)"
+   }
+  },
+  "G1": {
+   "id": "G1",
+   "name": "EIA-860 generators placed on buses",
+   "status": "pass",
+   "bar": "operable EIA-860 nameplate in the footprint placed on buses >= 95% by MW, and per fuel >= 90%",
+   "value": 0.9921,
+   "figures": {
+    "placed_share_mw": 0.9921,
+    "footprint_mw": 173576.9,
+    "placed_mw": 172205.7,
+    "units": 2185,
+    "placed_units": 2176,
+    "by_fuel": {
+     "biomass": {
+      "footprint_mw": 137.0,
+      "placed_mw": 137.0,
+      "share": 1.0
+     },
+     "coal": {
+      "footprint_mw": 14329.7,
+      "placed_mw": 14329.7,
+      "share": 1.0
+     },
+     "gas": {
+      "footprint_mw": 68080.9,
+      "placed_mw": 66709.7,
+      "share": 0.9799
+     },
+     "hydro": {
+      "footprint_mw": 567.5,
+      "placed_mw": 567.5,
+      "share": 1.0
+     },
+     "nuclear": {
+      "footprint_mw": 5138.6,
+      "placed_mw": 5138.6,
+      "share": 1.0
+     },
+     "oil": {
+      "footprint_mw": 874.1,
+      "placed_mw": 874.1,
+      "share": 1.0
+     },
+     "other": {
+      "footprint_mw": 283.3,
+      "placed_mw": 283.3,
+      "share": 1.0
+     },
+     "solar": {
+      "footprint_mw": 30017.7,
+      "placed_mw": 30017.7,
+      "share": 1.0
+     },
+     "storage": {
+      "footprint_mw": 13914.3,
+      "placed_mw": 13914.3,
+      "share": 1.0
+     },
+     "wind": {
+      "footprint_mw": 40233.8,
+      "placed_mw": 40233.8,
+      "share": 1.0
+     }
+    },
+    "by_status_mw": {
+     "OA": 552.8,
+     "OP": 170733.1,
+     "OS": 2201.1,
+     "SB": 89.9
+    },
+    "in_service_note": "operable counts standby (SB) and out-of-service (OS, OA) units; the case places them all and keeps the out-of-service ones switched off",
+    "placement_note": "a unit counts as placed on the nearest station bus within 25 km at its grid voltage, else at any voltage",
+    "measured": "EIA-860 operable ERCO nameplate on a station bus of the case within 25 km"
+   }
+  },
+  "L1": {
+   "id": "L1",
+   "name": "Load equals EIA-930 demand",
+   "status": "pass",
+   "bar": "hourly load equals EIA-930 demand, allocated to buses by EIA-861 sales (method reported)",
+   "value": 71638.0,
+   "figures": {
+    "hour": "2026-10-10 HE17",
+    "eia930_demand_mw": 71638.0,
+    "model_load_mw": 71638.0,
+    "method": "EIA-930 demand spread over ERCOT counties by EIA-861 sales, then over each county's station buses at 138 kV and below in proportion to the rating of the branches at each bus, at most 40% of it, the excess at the nearest buses with room",
+    "measured": "bus load equals EIA-930 ERCO demand for the hour"
+   },
+   "by_construction": "yes: the build spreads exactly EIA-930's demand over the buses, so the check only confirms the case kept it",
+   "bar_detail": "the build spreads exactly EIA-930's demand over the buses, so the total matches by construction; the value is the case's load in MW"
+  },
+  "L2": {
+   "id": "L2",
+   "name": "Net interchange against EIA-930 (fixed tie schedules)",
+   "status": "pass",
+   "bar": "net interchange within 10% of EIA-930's for the chosen hour, or within 1% of ERCOT's EIA-930 demand where that is larger; ERCOT's ties are fixed schedules, so no DC-OPF is involved and the check holds by construction",
+   "value": 456.0,
+   "figures": {
+    "eia930_interchange_mw": 456.0,
+    "model_export_mw": 456.0,
+    "gap_mw": 0.0,
+    "tolerance_mw": 716.4,
+    "tolerance_rule": "1% of the area's demand",
+    "demand_mw": 71638.0,
+    "gap_share_of_demand": 0.0,
+    "measured": "net interchange of the case's tie schedules against EIA-930's total interchange for the hour (no DC-OPF: the ties are fixed schedules)",
+    "differs_from_shared_verifier": "the case's fixed tie schedules against EIA-930's total interchange (no DC-OPF)"
+   },
+   "by_construction": "yes: the tie schedules are EIA-930's pair interchange for the same hour, so this checks only that the pair and total files agree",
+   "bar_detail": "the gap is also given as a share of ERCOT's EIA-930 demand (gap_share_of_demand), the figure that compares across markets; the value is the case's net export in MW"
+  },
+  "S1": {
+   "id": "S1",
+   "name": "DC power flow (solves)",
+   "status": "pass",
+   "bar": "one island over all buses; generation equals load within 1 MW before the reference bus absorbs anything; no branch angle difference above 30\u00b0",
+   "value": 26.4,
+   "figures": {
+    "islands": 1,
+    "generation_mw": 71638.0,
+    "load_mw": 71638.0,
+    "balance_before_reference_mw": -0.0,
+    "max_branch_angle_deg": 26.4,
+    "angle_spread_deg": 111.8,
+    "overloads": 35,
+    "max_loading_pct": 137.3,
+    "solve_ms": 20.4,
+    "measured": "DC power flow at the dispatch",
+    "differs_from_shared_verifier": "generation minus load before the reference bus, islands over all buses, and the largest branch angle difference"
+   },
+   "by_construction": "partly: the balance holds by construction (the dispatch is the build's own DC-OPF, which balances generation and load) and so does one island (the build keeps only the network connected to ERCOT's seed stations); the 30\u00b0 angle part can fail"
+  },
+  "S2": {
+   "id": "S2",
+   "name": "AC power flow",
+   "status": "converges_with_compensation",
+   "bar": "converges at the matched injections, voltages 0.9-1.1 p.u.",
+   "value": 0.9536,
+   "figures": {
+    "without_compensation": {
+     "converged": true,
+     "iterations": 19,
+     "message": "converged",
+     "vm_min": 0.8539,
+     "vm_max": 1.0484,
+     "buses_below_0_9": 159,
+     "buses_above_1_1": 0,
+     "losses_mw": 3018.9,
+     "q_limited_generators": 1282,
+     "in_band": false,
+     "solve_ms": 190.0
+    },
+    "with_synthetic_compensation": {
+     "converged": true,
+     "iterations": 16,
+     "message": "converged",
+     "vm_min": 0.9536,
+     "vm_max": 1.0484,
+     "buses_below_0_9": 0,
+     "buses_above_1_1": 0,
+     "losses_mw": 2893.5,
+     "q_limited_generators": 1025,
+     "in_band": true,
+     "solve_ms": 149.8,
+     "mvar": 14846.0,
+     "buses": 2945
+    },
+    "status": "AC converges with synthetic reactive compensation",
+    "compensation": {
+     "mvar": 14846.0,
+     "buses": 2945,
+     "moved_mw": 0.0,
+     "rule": "the build's own (reactive.py): a switched shunt at every load bus up to its load's reactive demand, then steps where the AC solve along a load ramp leaves a bus below 0.95 pu; a modelling assumption, not real equipment"
+    },
+    "by_construction": "partly: the build sizes the shunts with its own AC solve at the same dispatch, so the case converges with them by design",
+    "measured": "AC power flow (Newton, flat start, reactive limits) at the dispatch",
+    "differs_from_shared_verifier": "Newton from a flat start at the build's dispatch, with and without the synthetic shunts"
+   },
+   "reason": "AC converges with synthetic reactive compensation: without it, 159 buses are below 0.9 pu (lowest 0.8539); with 14,846 MVAr of synthetic shunts at 2,945 buses every bus is within 0.9536-1.0484 pu. The bar is the matched injections with no added equipment, so this is never a pass",
+   "source": "AC converges with synthetic reactive compensation (a modelling assumption, not real equipment)"
+  },
+  "S3": {
+   "id": "S3",
+   "name": "DC-OPF on fuel-based costs",
+   "status": "fail",
+   "bar": "optimal on fuel-based costs with no branch limit relaxed; binding constraints reported",
+   "value": 35.0,
+   "figures": {
+    "status": "Optimal only with 35 branch limits relaxed at their penalty",
+    "binding_branches": 67,
+    "violated_branches": 35,
+    "relaxed_by_kv": {
+     "138": 35
+    },
+    "relaxed_by_rating_source": {
+     "form1:oncor": 26,
+     "typical: county's largest utility files no Form 1": 2,
+     "typical: operator files no Form 1": 7
+    },
+    "solve_ms": 863.4,
+    "measured": "DC-OPF at studio fuel-based costs",
+    "differs_from_shared_verifier": "value: limits relaxed (the shared verifier's value: binding limits)"
+   },
+   "bar_detail": "the DC-OPF prices every branch limit as soft (a penalty per MW over); a solve that relaxes any limit fails, and the value is the number of limits relaxed",
+   "reason": "optimal only with 35 branch limits relaxed at their penalty"
+  },
+  "P1": {
+   "id": "P1",
+   "name": "Model prices against published prices (local only)",
+   "status": "not_measured",
+   "bar": "at least 24 hours compared, on your machine from ERCOT price reports you downloaded: the correlation of model and published hub prices >= 0.70, and each hub's spread to HB_NORTH with the published sign in >= 70% of hub-hours (the shared bar); this verifier compares one hour, so P1 is never judged here",
+   "value": null,
+   "figures": {},
+   "reason": "not measured: no ERCOT price report given (verify --prices FILE reads one you downloaded; nothing is fetched)"
+  }
+ },
+ "labels": {
+  "label": "matched",
+  "matched": true,
+  "verified": false,
+  "blocking": [
+   "S2",
+   "S3",
+   "P1"
+  ],
+  "counted_unmeasured": [],
+  "failing": [
+   "S3"
+  ],
+  "not_measured": [
+   "P1"
+  ],
+  "qualified": [
+   "S2: AC converges with synthetic reactive compensation"
+  ],
+  "by_construction": [
+   "N3",
+   "L1",
+   "L2",
+   "S1"
+  ]
+ },
+ "label_meaning": "Matched means the case is consistent with the public data it was built from (OpenStreetMap's lines, EIA's generators, EIA-930's load and interchange). It does not mean its topology, impedances, ratings, flows or prices match ERCOT's. Verified would add a solved case and prices compared over at least 24 hours, with a hub price correlation of at least 0.70 and the published sign on at least 70% of hub spreads; it is a label for your own machine only, since published prices never go into a shared file, and this verifier compares one hour, so it cannot give it.",
+ "notice": "Approximate public reconstruction of the ERCOT transmission network (OpenStreetMap, ODbL; EIA and the U.S. Census Bureau, public domain; FERC Form 1 line ratings via PUDL, CC-BY-4.0; series-capacitor sites from ERCOT's revision requests PGRR120 and NPRR1280). Not ERCOT's model, not endorsed by ERCOT, and not for operational, planning, investment or trading decisions.",
+ "publishable": true,
+ "local_only": false,
+ "caveats": [
+  "Matched means the case is consistent with the public data it was built from (OpenStreetMap's lines, EIA's generators, EIA-930's load and interchange). It does not mean its topology, impedances, ratings, flows or prices match ERCOT's. Verified would add a solved case and prices compared over at least 24 hours, with a hub price correlation of at least 0.70 and the published sign on at least 70% of hub spreads; it is a label for your own machine only, since published prices never go into a shared file, and this verifier compares one hour, so it cannot give it.",
+  "An approximate public reconstruction of ERCOT from OpenStreetMap, EIA, Census and FERC Form 1 data; not ERCOT's model.",
+  "Line ratings by owner and voltage class: 81% of circuit-km from its owner's FERC Form 1 (via PUDL), the rest typical by class where the owner files no Form 1; impedances typical by class.",
+  "Every shunt is synthetic: 14,846 MVAr at 2,945 buses by a stated rule, not real equipment.",
+  "0.0 MW of load moved off radials the OpenStreetMap network cannot carry (0 buses).",
+  "Checks that pass by construction: L1, L2 wholly; N3, S1 in part (each entry's by_construction says why).",
+  "Measured by ERCOT's own verifier, which differs from the shared one on N1, N4, S1, S2, L2 and S3's value (each entry's figures.differs_from_shared_verifier).",
+  "The extract's tables (lines, substations) are pinned by content_sha256, a hash of their rows (`chatlmp_market_ercot.verify.content_sha256`): a parquet file's bytes change with the writer, its rows do not. EIA revises its EIA-930 files, so a later download of the same half-year can give other figures; the sha256 of the one read is under inputs.",
+  "Each input is credited under inputs (credit, licence, url). EIA asks that a credit of its data include the publication date: the credits give the data year, and EIA's page for each form (its url) gives the date."
+ ],
+ "summary": "circuit-miles at most 0.951 of ERCOT's 'over 54,100'; circuit-km 345 kV 0.96, 138 kV 0.96, 69 kV 0.97 of OSM; 99.2% of EIA-860 MW placed; load 71,638 MW = EIA-930 (by construction); ties to CEN, SWPP; DC solves: one island, balanced (both by construction), branch angles within 30\u00b0; AC converges with synthetic reactive compensation; DC-OPF Optimal only with 35 branch limits relaxed at their penalty; prices not measured",
+ "local_hour": "2026-10-10 HE17",
+ "reproduce": {
+  "command": "python -m chatlmp_market_ercot verify --out <case> --extract <extract> --write <file>",
+  "folders": {
+   "<case>": "the case folder measured (case.npz and case.json)",
+   "<extract>": "the OpenStreetMap extract the case was built from (lines.parquet, substations.parquet, texas.wkb)",
+   "<file>": "where to write the document"
+  },
+  "inputs": "the EIA, Census and PUDL files named under inputs, in $CHATLMP_DATA where `python -m chatlmp_market_ercot inputs` lists them; each is pinned there by sha256, the extract's tables by content_sha256 (`chatlmp_market_ercot.verify.content_sha256`)"
+ },
+ "build": {
+  "source": "the case's build report (case.json), recorded here so the page's figures come from one file",
+  "line_ratings": {
+   "mva_by_owner_and_kv": {
+    "oncor": {
+     "345.0": 1084.0,
+     "138.0": 217.0,
+     "69.0": 49.0
+    },
+    "centerpoint": {
+     "345.0": 1540.0,
+     "138.0": 434.0
+    },
+    "aep_texas": {
+     "345.0": 1084.0,
+     "138.0": 217.0,
+     "69.0": 108.0
+    }
+   },
+   "report_years": {
+    "oncor": [
+     2025
+    ],
+    "centerpoint": [
+     2025
+    ],
+    "aep_texas": [
+     2025
+    ]
+   },
+   "bundle_assumed": {
+    "oncor": [
+     "345"
+    ],
+    "centerpoint": [],
+    "aep_texas": []
+   },
+   "form1_km_share": 0.8088,
+   "by_source_km_share": {
+    "form1:aep_texas": 0.3372,
+    "form1:centerpoint": 0.0792,
+    "form1:oncor": 0.3924,
+    "typical: county unknown": 0.0062,
+    "typical: county's largest utility files no Form 1": 0.0693,
+    "typical: operator files no Form 1": 0.1034,
+    "typical: owner has no Form 1 lines of this class": 0.0124
+   },
+   "ownership_by_evidence_km_share": {
+    "operator": 0.2691,
+    "county": 0.7309
+   }
+  },
+  "transformer_banks": {
+   "banks_before": 780,
+   "banks_after": 944,
+   "raised": 150,
+   "pairs": 536
+  },
+  "synthetic_reactive": {
+   "by_kv_mvar": {
+    "69": 84.2,
+    "138": 14411.8,
+    "345": 350.0
+   },
+   "moved_mw": 0.0
+  },
+  "generators": {
+   "statuses_on": [
+    "OP",
+    "SB"
+   ],
+   "units_on": 2151,
+   "units_off": 25,
+   "pmax_off_mw": 2408.5,
+   "off_by_status_mw": {
+    "OA": 546.3,
+    "OS": 1862.2
+   }
+  },
+  "ties": {
+   "sites": 4,
+   "placed": 4,
+   "kinds": {
+    "dc_back_to_back": 3,
+    "variable_frequency_transformer": 1
+   }
+  }
+ }
+}

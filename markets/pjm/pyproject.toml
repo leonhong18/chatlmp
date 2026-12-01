@@ -1,0 +1,56 @@
+[project]
+name = "chatlmp-pjm"
+version = "0.1.0"
+description = "Chat LMP for PJM: dated, cited market parameters and the PJM market definition, as a Chat LMP plug-in"
+readme = "docs/guide/pjm.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "chatlmp==0.1.0",
+  "chatlmp-markets==0.1.0",
+  "fastapi>=0.115",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "pydantic>=2.7",
+  "pyyaml>=6",
+  "scipy>=1.13",
+  "shapely>=2.0",
+]
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+# The core finds the plug-in through this group; chatlmp-markets' registry then reads its MARKET.
+[project.entry-points."chatlmp.plugins"]
+pjm = "chatlmp_pjm.plugin"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.15",
+    "jsonschema>=4.18",
+    "pytest>=8",
+]
+
+[tool.uv.sources]
+chatlmp = { workspace = true }
+chatlmp-markets = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chatlmp_pjm"]
+
+# The guide sits beside `src/` in a checkout; `markets guide --market pjm` finds it here in a wheel.
+[tool.hatch.build.targets.wheel.force-include]
+"docs/guide/pjm.md" = "chatlmp_pjm/docs/guide/pjm.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "hardening: the agent hardening suites (real CLI and MCP processes; tests/core_suite.py names what is reused from the core); `-m 'not hardening'` leaves them out of a quick loop",
+]

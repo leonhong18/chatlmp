@@ -1,0 +1,32 @@
+[project]
+name = "chatlmp-ui"
+version = "0.1.0"
+description = "Chat LMP's browser UI, built: the static bundle the server serves at /"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+# The bundle talks to the server's API over HTTP and imports nothing; install it beside chatlmp-server (`chatlmp[ui]`
+# or `chatlmp-server[ui]`), which finds it by its `chatlmp_ui` package (config.ui_dist).
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["py/chatlmp_ui"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "hatch_build.py"  # adds the built dist/ as chatlmp_ui/dist, and refuses to build a wheel without it
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "py/**/*.py" }, { file = "dist/index.html" }]  # a new build is a new index.html
+
+[tool.hatch.build.targets.sdist]
+only-include = ["py", "hatch_build.py", "README.md", "LICENSE", "NOTICE", "THIRD_PARTY.md", "dist"]
+artifacts = ["dist/**"]  # the build is git-ignored: named here so the sdist carries it

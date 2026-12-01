@@ -1,0 +1,66 @@
+/* The Build tool (tools/build.tsx) and the inspectors' Remove (ui/edit-forms.tsx). */
+
+/* ---- where the panel is working: a station, a point on the map, two ends ---- */
+.build-at { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 10px; padding: 10px 10px 8px; border-radius: var(--m-radius);
+  background: color-mix(in srgb, var(--m-fg) 4%, transparent); border-left: 3px solid var(--g-user); }
+.build-at-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.build-at-h .insp-kind { flex-basis: 100%; }
+.build-at-t { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.build-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.build-steps li { display: flex; gap: 8px; align-items: baseline; color: var(--m-muted); }
+.build-steps li span { width: 34px; flex: none; font: 10.5px var(--m-data); text-transform: uppercase; letter-spacing: 0.06em; }
+.build-steps li.done b { color: var(--m-fg); }
+.build-steps li.now b { color: var(--x-user); }
+.build-one { margin: 0; }
+
+/* ---- the forms: three fields, "More" for the rest, Enter applies ---- */
+.build-form { display: flex; flex-direction: column; gap: 6px; }
+.bf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; align-items: end; }
+.bf { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 11.5px; }
+.bf-wide { grid-column: 1 / -1; }
+.bf-l { color: var(--m-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bf-in { display: flex; align-items: baseline; gap: 4px; }
+.bf-in input { width: 100%; min-width: 0; font: 600 12px var(--m-data); color: var(--m-fg); padding: 4px 6px; border-radius: var(--m-radius);
+  background: color-mix(in srgb, var(--m-fg) 5%, transparent); border: 1px solid var(--m-rule); }
+.bf-in input[inputmode='decimal'] { text-align: right; font-variant-numeric: tabular-nums; }
+.bf-in input:focus { border-color: var(--m-accent); }
+.bf-in input:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 1px; }
+.bf-in small { color: var(--m-muted); font-size: 10.5px; white-space: nowrap; }
+.bf select { width: 100%; min-width: 0; padding: 4px 6px; font-size: 12px; text-overflow: ellipsis; }
+.bf-kind { grid-column: 1 / -1; margin: 2px 0 0; font-size: 12px; }
+.bf-note { margin: 0; line-height: 1.4; }
+.bf-src { color: var(--m-muted-ink); }
+.bf-more summary { margin-top: 2px; }
+.bf-more[open] summary { margin-bottom: 6px; }
+.bf-error { margin: 0; padding: 6px 8px; border-radius: var(--m-radius); font-size: 12px; color: var(--x-hot);
+  background: color-mix(in srgb, var(--g-hot) 10%, transparent); }
+.bf-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bf-actions .small { margin: 0; }
+
+/* ---- what the last change did; a station not yet connected ---- */
+/* a tone of its own: the shell's .warn colours all text */
+.status.build-warn { background: color-mix(in srgb, var(--g-warn) 12%, transparent); border-left-color: var(--g-warn); }
+.build-out .build-delta { color: var(--m-fg); font: 11.5px/1.4 var(--m-data); }
+.build-isl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: var(--x-warn) !important; font-weight: 600; }
+.build-isl svg { flex: none; }
+.build-isl .link { font-weight: 400; }
+.build-note { margin: 0; }
+.build-price { margin-top: 4px; }
+
+/* ---- your changes: the edit list, its added and removed elements first ---- */
+.build-changes .edit-structural .edit-n { color: var(--x-user); font-weight: 600; }
+.build-f { border-top: 0; padding: 8px 0 2px; }
+
+/* ---- the inspectors: Remove bus…, Remove on a unit or a load ---- */
+.rm-buses { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; padding: 8px 10px; border-radius: var(--m-radius);
+  background: color-mix(in srgb, var(--g-warn) 8%, transparent); }
+.rm-buses h3 { margin: 0 0 2px; }
+.rm-bus { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+.rm-bus span { min-width: 0; }
+.rm-bus small { display: block; color: var(--m-muted); font: 10.5px/1.3 var(--m-data); }
+.ed-load .rm { margin-left: auto; }
+.build-note .t { font: inherit; font-size: 11.5px; }
+
+/* the legend's marks for added elements (map/map.ts draws them in --g-user) */
+.lg-user { display: inline-block; width: 18px; height: 6px; border-top: 1.5px dashed var(--g-user); border-bottom: 1.5px dashed var(--g-user); flex: none; }
+.lg-user-ring { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.6px solid var(--g-user); margin-left: 5px; flex: none; }

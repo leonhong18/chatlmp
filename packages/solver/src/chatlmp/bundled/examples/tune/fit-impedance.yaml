@@ -1,0 +1,17 @@
+# Calibrate one line's reactance to an observed flow.
+# Branch 2755 is Eastland 345 – Gordon 345 #1 on texas2k (636 MW in the base DC case). Suppose a measurement
+# says it carries 551 MW: which reactance scale makes the solved network agree? Every evaluation is a DC solve
+# of the edited network (the shift factors follow from the new impedance; nothing is fitted to them).
+#   uv run chatlmp tune run examples/tune/fit-impedance.yaml
+name: fit-eastland-gordon
+case: texas2k
+command: dc
+edits:
+  - {op: branch_impedance, branch: 2755, x_scale: $xs}
+parameters:
+  xs: {bounds: [0.5, 2.5], x0: 1.0}
+objective:
+  match:
+    - {metric: "branch.p[2755]", target: 551.0, weight: 1}
+method: auto            # least_squares (trf, bounded) for a match objective
+max_evals: 60

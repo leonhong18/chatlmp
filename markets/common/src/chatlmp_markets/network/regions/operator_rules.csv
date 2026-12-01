@@ -1,0 +1,136 @@
+# OSM operator tag -> area. Unverified heuristics, written from general knowledge and against the operator tags OpenStreetMap carries: a few patterns match those tags' own spellings, misspellings included (docs/osm-region.md names this use of OpenStreetMap). `source` says how a rule was checked: "eia861" where a utility in EIA-861's 2025 Sales to Ultimate Customers, in the rule's states, matches the pattern (a name check, not a confirmation of the area), "manual" where none does (Canada among them). `sub` is a PJM transmission zone, a MISO local balancing area or a Florida utility, written from general knowledge of the markets' public zone and area names; unverified. SPP's rows leave `sub` empty: no SPP area code is in this table, and the codes in SPP's own files are a user's map (`enrich.load_spp_codes`). Read in order; the first rule whose pattern matches the tag and whose states include the station's state wins.
+pattern,states,area,sub,source,note
+duke energy (progress|carolinas? west)|progress energy,NC;SC,CPLE,,eia861,Duke Energy Progress: EIA-861 BA CPLE (Duke's western NC side is CPLW)
+duke energy carolinas,NC;SC,DUK,,eia861,
+duke energy florida,FL,FRCC,FPC,eia861,
+duke energy (indiana|progress indiana)|\bDEI\b,IN,MISO,CIN,eia861,
+duke energy (ohio|kentucky),OH;KY,PJM,DEOK,eia861,
+\bduke\b,IN,MISO,CIN,eia861,Duke Energy in Indiana is MISO (LBA CIN)
+\bduke\b,OH;KY,PJM,DEOK,eia861,Duke Energy Ohio/Kentucky is PJM (DEOK)
+\bduke\b,NC;SC,DUK,,eia861,Duke Energy Carolinas unless named Progress
+\bduke\b,FL,FRCC,FPC,eia861,
+duke energy,TN;VA;GA,DUK,,manual,edge of the Carolinas footprint
+american electric power|\baep\b,OK;AR;LA;TX,SPP,,manual,"AEP West (PSO/SWEPCO), SPP"
+american electric power|\baep\b|appalachian power|indiana michigan power|(?<!east )kentucky power|wheeling power|kingsport power|ohio power,,PJM,AEP,eia861,
+public service company of oklahoma|\bpso\b,,SPP,,manual,
+southwestern electric power|swepco,,SPP,,eia861,
+\bitc\b.*great plains,,SPP,,manual,ITC Great Plains
+\bitc\b,KS;OK;NE,SPP,,manual,ITC Great Plains
+\bitc\b.*midwest|itc midwest,,MISO,ALTW,manual,
+\bitc\b,IA;MN;MO;IL,MISO,ALTW,manual,ITC Midwest
+\bitc\b|michigan electric transmission|metc,MI,MISO,METC,manual,ITC Transmission and METC
+\bitc\b,,MISO,,manual,"ITC, state not resolved"
+xcel energy|northern states power,MN;WI;ND;SD;MI,MISO,NSP,eia861,
+xcel energy|southwestern public service,TX;NM;OK,SPP,,eia861,
+national grid|niagara mohawk|niagra mohawk,NY,NYISO,,eia861,
+national grid,MA;NH;RI;VT;CT;ME,ISONE,,manual,
+emera,NS,NSPI,,manual,Emera Nova Scotia
+emera,ME,ISONE,,manual,"Emera Maine, now Versant"
+western area power,SD;ND;NE;MN;IA;MT,SPP,,eia861,WAPA Upper Great Plains East joined SPP in 2015
+basin electric,SD;ND;MT;NE;IA;MN,SPP,,eia861,Basin Electric East of the DC ties (Integrated System)
+northwestern (energy|public service),SD;NE,SPP,,eia861,NorthWestern's South Dakota and Nebraska system
+alliant,IA;MN,MISO,ALTW,manual,
+alliant,WI,MISO,ALTE,manual,
+\bameren\b,,MISO,AMRN,eia861,
+entergy,AR;LA;MS;TX;MO;TN,MISO,EES,eia861,Entergy's operating companies; Entergy Nuclear plants elsewhere are not MISO
+cleco,,MISO,CLEC,eia861,
+midamerican|mid-american energy,,MISO,MEC,eia861,
+great river energy,,MISO,GRE,manual,
+dairyland,,MISO,DPC,manual,
+otter tail,,MISO,OTP,eia861,
+montana-dakota|\bmdu\b,MT;ND;SD;MN,MISO,MDU,eia861,
+minnesota power,,MISO,MP,manual,
+minnkota,,MISO,MP,manual,Minnkota operates inside the MISO north footprint (joint system with Otter Tail)
+american transmission co|\batc\b,,MISO,,manual,
+consumers energy,,MISO,CONS,eia861,
+dte energy|detroit edison,,MISO,DECO,manual,
+wolverine,,MISO,CONS,eia861,
+nipsco|northern indiana public,,MISO,NIPS,manual,
+indianapolis power|\baes indiana\b,,MISO,IPL,eia861,
+hoosier energy,,MISO,HE,manual,
+southern indiana gas|vectren|centerpoint energy indiana,IN,MISO,SIGE,eia861,
+big rivers,,MISO,BREC,manual,
+southern illinois power,,MISO,SIPC,manual,
+"city water,? light",IL,MISO,CWLP,manual,
+central iowa power|\bcipco\b,,MISO,,manual,
+corn belt power,,MISO,,manual,
+cooperative energy|south mississippi electric,,MISO,SMEP,manual,
+arkansas electric cooperative,,MISO,EES,manual,"AECC, MISO/EES (partly SPP)"
+\blafayette utilities\b|\blus\b,LA,MISO,LAFA,manual,
+louisiana energy and power|\blepa\b,,MISO,LEPA,manual,
+commonwealth edison|\bcomed\b,,PJM,COMED,eia861,
+\bexelon\b,IL,PJM,COMED,manual,
+\bexelon\b,,PJM,,manual,
+public service (electric|enterprise)|pse&?g|\bpseg\b,,PJM,PSEG,manual,
+jersey central|jcp&?l,,PJM,JCPL,eia861,
+atlantic city electric,,PJM,AECO,eia861,
+delmarva,,PJM,DPL,eia861,
+\bpepco\b|potomac electric,,PJM,PEPCO,eia861,
+baltimore gas,,PJM,BGE,eia861,
+\bpeco\b,,PJM,PECO,eia861,
+\bppl\b|pennsylvania power & light|lehigh valley power,,PJM,PPL,eia861,
+\bugi\b,PA,PJM,PPL,eia861,
+met-?ed|metropolitan edison,,PJM,METED,manual,
+penelec|pennsylvania electric,,PJM,PENELEC,eia861,
+west penn|allegheny|potomac edison|mon(ongahela)? power|trans-?allegheny,,PJM,APS,eia861,
+duquesne,,PJM,DUQ,eia861,
+\batsi\b|american transmission systems|ohio edison|toledo edison|(?<!united )illuminating co|toldeo|penn power|cleveland electric,,PJM,ATSI,eia861,
+firstenergy,OH;PA;WV;MD,PJM,ATSI,eia861,FirstEnergy: ATSI unless a zone is named
+firstenergy,NJ,PJM,JCPL,manual,
+firstenergy,,PJM,,eia861,
+dominion,VA;NC,PJM,DOM,manual,Dominion Energy Virginia (North Carolina is DOM too)
+virginia electric,,PJM,DOM,eia861,
+dominion energy south carolina|south carolina (electric|gas)|\bscana\b,SC,SCEG,,eia861,
+dominion,SC,SCEG,,eia861,
+dayton power|\baes ohio\b,,PJM,DAY,eia861,
+east kentucky,,PJM,EKPC,manual,
+mid-atlantic interstate,,PJM,PPL,manual,MAIT
+old dominion electric|\bodec\b,,PJM,DOM,manual,
+southern maryland electric,,PJM,PEPCO,manual,
+delaware electric,,PJM,DPL,eia861,
+transource,MO;KS;OK,SPP,,manual,Transource Missouri is in SPP
+transource,PA;MD;WV;VA;OH,PJM,,manual,
+evergy|kansas city power|westar,,SPP,,eia861,
+oklahoma gas|\bog&?e\b,,SPP,,eia861,
+nebraska public power,,SPP,,eia861,
+omaha public power,,SPP,,eia861,
+lincoln electric system,,SPP,,eia861,
+sunflower electric,,SPP,,manual,
+midwest energy,KS,SPP,,eia861,
+western farmers,,SPP,,manual,
+grand river dam,,SPP,,eia861,
+empire district|liberty utilities,MO;KS;OK;AR,SPP,,eia861,
+kansas city board,,SPP,,manual,
+golden spread,TX;OK,SPP,,manual,
+tenaska,OK,SPP,,manual,
+east river electric,,SPP,,manual,
+mckenzie electric|mountrail-williams|burke-divide|grand electric coop|moreau-grand|mor-gran-sou,,SPP,,eia861,Basin Electric members
+associated electric|kamo power|sho-me power|nw electric power|n\.?w\.? electric power,,AECI,,manual,
+central electric power,MO,AECI,,manual,
+northeast missouri electric,,AECI,,manual,
+southwestern power administration,,SPA,,manual,
+sikeston,,SIKE,,eia861,
+kentucky utilities|louisville gas|lg&e,,LGEE,,eia861,
+tennessee valley|\btva\b|nashville electric|memphis light|knoxville utilities|huntsville utilities|chattanooga|bristol tennessee|paris board of public utilities,,TVA,,eia861,TVA and its local power companies
+alabama power|georgia power|mississippi power|georgia transmission|\bmeag\b,,SOCO,,eia861,
+powersouth,,AEC,,manual,
+santee cooper|south carolina public service,,SC,,eia861,
+florida power|\bfpl\b|\bteco\b|tampa electric|jacksonville electric|\bjea\b|seminole electric|orlando utilities|lee county electric|clay electric|city of lakeland|gainesville regional|city of tallahassee|kissimmee utility|florida municipal|reedy creek,FL,FRCC,,eia861,
+eversource|connecticut light|nstar|western massachusetts|public service company of new hampshire,,ISONE,,eia861,
+central maine power|versant|bangor hydro|emera maine,,ISONE,,eia861,
+vermont electric|green mountain power|velco,,ISONE,,eia861,
+rhode island energy|narragansett|united illuminating|unitil|fitchburg gas|new hampshire electric,,ISONE,,eia861,
+consolidated edison|con ?edison|coned,,NYISO,,eia861,
+orange & rockland|orange and rockland|rockland electric,NY,NYISO,,eia861,
+rockland electric,NJ,PJM,RECO,eia861,
+nyseg|new york state electric,,NYISO,,manual,
+rochester gas,,NYISO,,eia861,
+central hudson|chg&e,,NYISO,,eia861,
+new york power authority|\bnypa\b,,NYISO,,eia861,
+long island power|\blipa\b|pseg long island,,NYISO,,eia861,
+hydro one|ontario power generation|five nations|hydro ottawa|toronto hydro|elexicon|alectra,,IESO,,manual,
+manitoba hydro,,MHEB,,manual,
+saskpower|saskatoon light,,SPC,,manual,
+nb power|new brunswick power,,NBSO,,manual,
+nova scotia power,,NSPI,,manual,
+maritime electric,,NBSO,,manual,"PEI, in the Maritimes area"

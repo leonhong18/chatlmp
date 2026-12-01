@@ -1,0 +1,60 @@
+[project]
+name = "chatlmp-solver"
+version = "0.1.0"
+description = "Chat LMP's solver: the case model, power flow, OPF, SCOPF, N-1, sensitivities, transfer and hosting, importers and the OpenStreetMap region builder, as a Python library"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "pandas>=2.2",
+  "xarray>=2024.6",
+  "pydantic>=2.7",
+  "pyarrow>=17",  # result frames' tables (base/frame.py)
+  "highspy>=1.7",
+  "linopy>=0.4",
+  "pypsa>=1.2,<1.3",  # the Network is the case model (docs/pypsa.md); 1.3 needs pandas 3: a bump is its own change
+  "networkx>=3.0",
+  "pyyaml>=6",
+  "platformdirs>=4",  # the default data and settings directories (config.py)
+  "python-dotenv>=1.0",  # the per-user settings file (config.py)
+  # the OpenStreetMap region builder (osm_region/, docs/osm-region.md); PyPSA already brings them in
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "pyogrio>=0.7",
+]
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+[project.optional-dependencies]
+# `chatlmp.testing`: the test sandbox and the pytest plug-in a plug-in package's suite loads (docs/testing.md)
+testing = ["pytest>=8"]
+
+# Plug-ins (chatlmp/plugins.py; docs/extending.md "Plug-ins") are packages installed beside this one, which declare
+# themselves in the `chatlmp.plugins` entry-point group; CHATLMP_PLUGINS overrides it (empty: the core alone).
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "pandapower>=3.0",  # the AC cross-checks (tests/test_powerflow.py and others)
+  "pypower>=5.1.21",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]  # PEP 639 license expression and license-files
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# one portion of the `chatlmp` namespace (PEP 420): no chatlmp/__init__.py, in this or any other component
+packages = ["src/chatlmp"]
+
+[tool.uv]
+# rebuild a non-editable install from a checkout (`uv tool install --from <checkout>`) whenever the code or the
+# bundled data changes, not only when this file does: every component keeps one version between releases
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }, { file = "src/chatlmp/bundled/**/*.json" },
+              { file = "src/chatlmp/bundled/**/*.csv" }, { file = "src/chatlmp/bundled/**/*.yaml" },
+              { file = "src/chatlmp/bundled/**/*.md" }]

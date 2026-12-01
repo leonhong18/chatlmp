@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written CGMES 2.4.15 GL profile for tiny_EQ.xml. References use urn:uuid: and #_ forms on purpose. -->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cim="http://iec.ch/TC57/2013/CIM-schema-cim16#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#">
+  <md:FullModel rdf:about="urn:uuid:7f0e0000-0000-4000-8000-00000000e004">
+    <md:Model.profile>http://entsoe.eu/CIM/GeographicalLocation/2/1</md:Model.profile>
+  </md:FullModel>
+  <cim:CoordinateSystem rdf:ID="_crs">
+    <cim:CoordinateSystem.crsUrn>urn:ogc:def:crs:EPSG::4326</cim:CoordinateSystem.crsUrn>
+  </cim:CoordinateSystem>
+  <cim:Location rdf:ID="_locA">
+    <cim:Location.CoordinateSystem rdf:resource="#_crs"/>
+    <cim:Location.PowerSystemResources rdf:resource="#_subA"/>
+  </cim:Location>
+  <cim:PositionPoint rdf:ID="_ppA">
+    <cim:PositionPoint.sequenceNumber>1</cim:PositionPoint.sequenceNumber>
+    <cim:PositionPoint.xPosition>4.35</cim:PositionPoint.xPosition>
+    <cim:PositionPoint.yPosition>50.85</cim:PositionPoint.yPosition>
+    <cim:PositionPoint.Location rdf:resource="urn:uuid:locA"/>
+  </cim:PositionPoint>
+  <cim:Location rdf:ID="_locB">
+    <cim:Location.CoordinateSystem rdf:resource="#_crs"/>
+    <cim:Location.PowerSystemResources rdf:resource="#_subB"/>
+  </cim:Location>
+  <cim:PositionPoint rdf:ID="_ppB">
+    <cim:PositionPoint.sequenceNumber>1</cim:PositionPoint.sequenceNumber>
+    <cim:PositionPoint.xPosition>4.40</cim:PositionPoint.xPosition>
+    <cim:PositionPoint.yPosition>51.20</cim:PositionPoint.yPosition>
+    <cim:PositionPoint.Location rdf:resource="#_locB"/>
+  </cim:PositionPoint>
+</rdf:RDF>

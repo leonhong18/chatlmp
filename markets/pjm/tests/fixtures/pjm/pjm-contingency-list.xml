@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- PJM Contingency list as of 2026-01-01 00:00:00.000000 -->
+
+<Contingencies Timestamp="2026-01-01T00:00:00">
+  <Contingency>
+    <SeqNum>10</SeqNum>
+    <Name>L230.Alderton-Birchvale.0001</Name>
+    <LastEdit Timestamp="2025-04-01T00:00:00" />
+    <ActiveFlag>Y</ActiveFlag>
+    <DefaultFlag>Y</DefaultFlag>
+    <Equipment>
+      <ContingencyEquipment Action="OP" Type="CB" b1="ALDERTON" b2="230 KV" b3="CB 21" />
+      <ContingencyEquipment Action="L" Type="LN" b1="ALDERTON" b2="230 KV" b3="ALD-BIR" />
+      <ContingencyEquipment Action="OP" Type="CB" b1="BIRCHVAL" b2="230 KV" b3="CB 7" />
+    </Equipment>
+  </Contingency>
+  <Contingency>
+    <SeqNum>20</SeqNum>
+    <Name>L500.Cedarholm-Dunmore.0002</Name>
+    <LastEdit Timestamp="2025-03-01T00:00:00" />
+    <ActiveFlag>Y</ActiveFlag>
+    <DefaultFlag>Y</DefaultFlag>
+    <Equipment>
+      <ContingencyEquipment Action="L" Type="LN" b1="CEDARHOL" b2="500 KV" b3="CED-DUN" />
+      <ContingencyEquipment Action="OP" Type="CB" b1="CEDARHOL" b2="500 KV" b3="GCB A" />
+      <ContingencyEquipment Action="OP" Type="CB" b1="DUNMORE" b2="500 KV" b3="GCB B" />
+    </Equipment>
+  </Contingency>
+  <Contingency>
+    <SeqNum>30</SeqNum>
+    <Name>XF.Cedarholm.500-230.0003</Name>
+    <LastEdit Timestamp="2025-02-01T00:00:00" />
+    <ActiveFlag>Y</ActiveFlag>
+    <DefaultFlag>N</DefaultFlag>
+    <Equipment>
+      <ContingencyEquipment Action="X" Type="XF" b1="CEDARHOL" b2="500 KV" b3="XFMR 1" />
+      <ContingencyEquipment Action="OP" Type="CB" b1="CEDARHOL" b2="230 KV" b3="CB 3" />
+    </Equipment>
+  </Contingency>
+  <Contingency>
+    <SeqNum>40</SeqNum>
+    <Name>L138.Elmwick-Fenway.0004 (retired)</Name>
+    <LastEdit Timestamp="2024-01-01T00:00:00" />
+    <ActiveFlag>N</ActiveFlag>
+    <DefaultFlag>N</DefaultFlag>
+    <Equipment>
+      <ContingencyEquipment Action="L" Type="LN" b1="ELMWICK" b2="138 KV" b3="ELM-FEN" />
+      <ContingencyEquipment Action="OP" Type="CB" b1="FENWAY" b2="138 KV" b3="B1" />
+    </Equipment>
+  </Contingency>
+</Contingencies>

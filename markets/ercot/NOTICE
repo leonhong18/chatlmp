@@ -1,0 +1,32 @@
+Chat LMP: chatlmp-market-ercot, the public ERCOT case and its tools
+Copyright 2026 Leon Hong
+
+Licensed under the Apache License, Version 2.0 (LICENSE, beside this file). Third-party material of the Chat LMP
+repository as a whole is listed with its own terms in THIRD_PARTY.md at the root of the Chat LMP source repository;
+that file is not part of this package.
+
+What this package holds from others:
+
+- OpenStreetMap values. Its network module (src/chatlmp_market_ercot/network.py) names the OpenStreetMap object ids of
+  ERCOT's DC-tie yards and series-capacitor sites. © OpenStreetMap contributors, available under the Open Database
+  License (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). The Chat LMP repository's docs/osm-region.md
+  lists them.
+- ERCOT facts, restated under ERCOT's Terms of Use (https://www.ercot.com/help/terms): the list of transmission-owner
+  series-capacitor sites in Planning Guide Revision Request 120 (PGRR120) and the count of 345 kV series capacitors
+  that Nodal Protocol Revision Request 1280 (NPRR1280) states (how many banks sit at each site is this project's own
+  inference), and, in its verification file (verification.json, in the source distribution), ERCOT's published
+  circuit-mile total from its 2024 Long-Term System Assessment, used as a yardstick.
+- File layouts. Its day-ahead readers know the names and column layouts of the ERCOT reports they read, so that they
+  can read the user's own downloads; they carry no values from them.
+
+What it does not hold: no ERCOT data file and nothing read from one. ERCOT's reports are downloaded by the user under
+ERCOT's terms and read on the user's machine.
+
+The ERCOT network case (ercot-osm) is built on the user's machine or released separately from this package (the data
+release 2026.12.01, https://github.com/leonhong18/chatlmp/releases/tag/2026.12.01), and is not covered by its licence. It contains data © OpenStreetMap contributors, available under the
+Open Database License (ODbL) 1.0; data from the U.S. Energy Information Administration (EIA-860 generators, EIA-861
+sales, EIA-930 load and interchange; credit: "Source: U.S. Energy Information Administration", with the publication
+date of the release used) and the U.S. Census Bureau (county data), both public domain; and, when the build is given
+PUDL's table, line ratings derived from FERC Form 1 data via Catalyst Cooperative's Public Utility Data Liberation
+project (PUDL), licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Its verification file records
+figures measured with the same sources.

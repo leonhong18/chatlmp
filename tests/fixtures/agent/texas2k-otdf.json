@@ -1,0 +1,88 @@
+{
+ "command": "otdf",
+ "limit": {
+  "branch": 2947,
+  "key": "1968-1891-1",
+  "label": "Houston 2 345 \u2013 Houston 12 345 #1",
+  "mw": 3244.3,
+  "skipped_overloaded": 0
+ },
+ "outage": {
+  "branch": 1834,
+  "key": "1038-1051-1",
+  "label": "Mathis 115 \u2013 Sandia 115 #1"
+ },
+ "schema_version": 2,
+ "sink": {
+  "id": "4",
+  "kind": "area",
+  "label": "SCENT"
+ },
+ "source": {
+  "id": "7",
+  "kind": "area",
+  "label": "COAST"
+ },
+ "top": [
+  {
+   "branch": 2947,
+   "ckt": "1",
+   "from": 1968,
+   "key": "1968-1891-1",
+   "label": "Houston 2 345 \u2013 Houston 12 345 #1",
+   "otdf": 0.2766,
+   "post_flow": -216.1,
+   "ptdf": 0.2768,
+   "rating": 681.22,
+   "to": 1891
+  },
+  {
+   "branch": 2884,
+   "ckt": "1",
+   "from": 1958,
+   "key": "1958-1856-1",
+   "label": "Paige 345 \u2013 Bastrop 2 345 #1",
+   "otdf": 0.2544,
+   "post_flow": -370.1,
+   "ptdf": 0.254,
+   "rating": 1326.58,
+   "to": 1856
+  },
+  {
+   "branch": 2979,
+   "ckt": "1",
+   "from": 1939,
+   "key": "1939-1915-1",
+   "label": "Houston 43 345 \u2013 Houston 45 345 #1",
+   "otdf": 0.2162,
+   "post_flow": -173.6,
+   "ptdf": 0.2163,
+   "rating": 919.64,
+   "to": 1915
+  },
+  {
+   "branch": 2996,
+   "ckt": "1",
+   "from": 1929,
+   "key": "1929-1958-1",
+   "label": "Brenham 345 \u2013 Paige 345 #1",
+   "otdf": 0.1747,
+   "post_flow": -316.3,
+   "ptdf": 0.1744,
+   "rating": 1326.58,
+   "to": 1958
+  },
+  {
+   "branch": 2997,
+   "ckt": "1",
+   "from": 1969,
+   "key": "1969-1929-1",
+   "label": "Hempstead 1 345 \u2013 Brenham 345 #1",
+   "otdf": 0.173,
+   "post_flow": -421.8,
+   "ptdf": 0.1727,
+   "rating": 1326.58,
+   "to": 1929
+  }
+ ]
+}

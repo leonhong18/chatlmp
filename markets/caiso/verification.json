@@ -1,0 +1,1099 @@
+{
+ "schema_version": 2,
+ "market": "caiso",
+ "name": "California ISO",
+ "built": "2026-12-01T07:40:55Z",
+ "case": {
+  "id": "osm-west",
+  "folder": "core",
+  "fingerprint": "a6508b88be6d6e434d2bb1c5274def72f01559623717e806667fd5f6162d8725",
+  "kind": "network",
+  "boundary": "none (a whole network)",
+  "buses": 22492,
+  "branches": 36897,
+  "generators": 7172,
+  "area": "CISO",
+  "area_buses": 4834
+ },
+ "hour": "2026-10-10T20:00Z",
+ "inputs": {
+  "eia860": {
+   "file": "eia8602025.zip",
+   "sha256": "2b27929d26cc1da9ad6a530da1cac6718cd8496098ee560c4d47cfffd96d08ba",
+   "licence": "public domain",
+   "credit": "Source: U.S. Energy Information Administration, Form EIA-860, data for 2025",
+   "cite": "EIA's copyright and reuse page asks that its data be cited with the publication date of the release used: \"Source: U.S. Energy Information Administration (<publication date>)\"; the files do not carry that date, so give the date eia.gov shows for the release you downloaded",
+   "data_period": "2025"
+  },
+  "eia861": {
+   "file": "f8612025.zip",
+   "sha256": "f59f6c732bf685fe0a1591b32227f5ce572dc0dfd26bb5caaeed128ac4e3a396",
+   "licence": "public domain",
+   "credit": "Source: U.S. Energy Information Administration, Form EIA-861, data for 2025",
+   "cite": "EIA's copyright and reuse page asks that its data be cited with the publication date of the release used: \"Source: U.S. Energy Information Administration (<publication date>)\"; the files do not carry that date, so give the date eia.gov shows for the release you downloaded",
+   "data_period": "2025"
+  },
+  "counties": {
+   "file": "2024_Gaz_counties_national.zip",
+   "sha256": "3c337402b5c6e8d5aa26b4278ccf4edc8989f2683765b3ffbf22296cdb2df3a0",
+   "licence": "public domain",
+   "credit": "U.S. Census Bureau"
+  },
+  "population": {
+   "file": "co-est2024-alldata.csv",
+   "sha256": "abcc8720d669e793bbfdcd440eeec37a78db3b452adbe4ccd1eadf7c72b522b9",
+   "licence": "public domain",
+   "credit": "U.S. Census Bureau"
+  },
+  "pudl_form1": {
+   "file": "out_ferc1__yearly_transmission_lines_sched422.parquet",
+   "sha256": "a076d231d0b91a80a846d31775180029840a117986f95b4c011bf51d329fc0f5",
+   "licence": "CC-BY-4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "credit": "FERC Form 1 data via the Public Utility Data Liberation project (PUDL), Catalyst Cooperative, licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  },
+  "eia930": {
+   "file": "EIA930_BALANCE_2025_Jan_Jun.csv, EIA930_BALANCE_2025_Jul_Dec.csv, EIA930_BALANCE_2026_Jan_Jun.csv, EIA930_BALANCE_2026_Jul_Dec.csv",
+   "sha256": [
+    "fac4bb991dfa1dab3b4b35300ccab54ac99be13a40ce91954db8ddafb2816242",
+    "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1",
+    "1b3eaf7b0af08393f4d1593125b0c0f502f93e036d961b7dd6d50fc8e618582f",
+    "46706afe98b9ccd3d658a48aff24ee849450e616c890a7538eea06c6f9f4a8ae"
+   ],
+   "licence": "public domain",
+   "credit": "Source: U.S. Energy Information Administration, Form EIA-930, data for 2025 Jan-Jun to 2026 Jul-Dec",
+   "cite": "EIA's copyright and reuse page asks that its data be cited with the publication date of the release used: \"Source: U.S. Energy Information Administration (<publication date>)\"; the files do not carry that date, so give the date eia.gov shows for the release you downloaded",
+   "data_period": "2025 Jan-Jun to 2026 Jul-Dec"
+  },
+  "network_checks": {
+   "file": "caiso.json",
+   "sha256": "f8b6fa795644ae74482fd9bfab445246f83204030db66b8920a5e69280b063f4",
+   "licence": "ODbL-1.0",
+   "credit": "the network build's N1-N4 checks (chatlmp_markets.network.checks), from OpenStreetMap data (\u00a9 OpenStreetMap contributors) and EIA-930's pairs",
+   "found": "given (--network-checks)"
+  }
+ },
+ "injections": {
+  "scope": "all",
+  "areas_applied": [
+   "AVA",
+   "AZPS",
+   "BANC",
+   "BPAT",
+   "CHPD",
+   "CISO",
+   "DOPD",
+   "EPE",
+   "GCPD",
+   "IID",
+   "IPCO",
+   "LDWP",
+   "NEVP",
+   "NWMT",
+   "PACE",
+   "PACW",
+   "PGE",
+   "PNM",
+   "PSCO",
+   "PSEI",
+   "SCL",
+   "SRP",
+   "TEPC",
+   "TIDC",
+   "TPWR",
+   "WALC"
+  ],
+  "areas_kept": [
+   "(unassigned)",
+   "AESO",
+   "BCHA",
+   "BHBA",
+   "CEN",
+   "WACM",
+   "WAUW"
+  ],
+  "applied_demand_mw": 87898.0,
+  "kept_load_mw": 44409.922,
+  "kept_pmax_mw": 66952.136,
+  "kept_note": "the kept areas' load is the network's placeholder (a share of its plants' capacity), not a measured demand; kept_pmax_mw is their in-service units' Pmax",
+  "fleet": {
+   "removed_gens": 1110,
+   "removed_pmax_mw": 88846.811,
+   "added_gens": 2682,
+   "added_pmax_mw": 64563.63024646663,
+   "added_out_of_service": 99,
+   "added_out_of_service_mw": 959.8581415621334,
+   "variable_scaling": {
+    "wind": 0.5031684479334153,
+    "solar": 0.3830628189350726,
+    "hydro": 0.2059255522751213
+   },
+   "q_ratio": [
+    0.5,
+    -0.3
+   ],
+   "costs": "fuel-based (chatlmp.model.costs.studio_gencost)"
+  },
+  "load": {
+   "areas": [
+    10
+   ],
+   "demand_mw": 28509.0,
+   "replaced_mw": 35555.46427847682,
+   "power_factor": 0.95,
+   "buses_with_load": 1372
+  }
+ },
+ "ratings": {
+  "method": "each in-service overhead line with both ends in an area EIA-930 reports as a balancing authority (US areas only: no Canadian or Mexican area is one) takes a FERC Form 1 class rating: the circuit-mile median of its voltage class, from the latest Form 1 report since 2020, of the utility with the largest EIA-861 retail sales (each utility's sales spread by county population) in the US county whose centroid is nearest the line's midpoint, where that utility files Form 1 under a matching name and reports lines of that class; every other line, and every line in any other area, keeps the case's own rating (for a built network, the typical rating of its voltage class)",
+  "source": "FERC Form 1 transmission-line statistics (schedule 422) via Catalyst Cooperative's Public Utility Data Liberation project (PUDL), licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "form1_km_share_network": 0.3029,
+  "form1_km_share_market": 0.436,
+  "outside_us_areas_km_share": 0.2077,
+  "outside_us_areas": [
+   "(unassigned)",
+   "AESO",
+   "BCHA",
+   "CEN"
+  ],
+  "owners_with_ratings": 72,
+  "min_report_year": 2020,
+  "report_years": [
+   2020,
+   2021,
+   2025
+  ]
+ },
+ "checks": {
+  "N1": {
+   "id": "N1",
+   "name": "Topology against OpenStreetMap",
+   "status": "pass",
+   "bar": "circuit-km per kV class within the footprint >= 0.90 of raw OpenStreetMap",
+   "value": 0.966,
+   "figures": {
+    "measure": "route_km",
+    "small_class_share": 0.01,
+    "note": "the Western build reports route-km per class only, so the ratios are route-km against raw OpenStreetMap AC lines on the same footprint, standing in for circuit-km",
+    "classes": [
+     {
+      "class": "500",
+      "network_km": 4977.6,
+      "raw_osm_km": 5005.5,
+      "ratio": 0.994,
+      "share_of_raw": 0.1621,
+      "judged": true
+     },
+     {
+      "class": "345",
+      "network_km": 233.4,
+      "raw_osm_km": 233.6,
+      "ratio": 0.999,
+      "share_of_raw": 0.0076,
+      "judged": false
+     },
+     {
+      "class": "287",
+      "network_km": 249.3,
+      "raw_osm_km": 249.3,
+      "ratio": 1.0,
+      "share_of_raw": 0.0081,
+      "judged": false
+     },
+     {
+      "class": "230",
+      "network_km": 10037.5,
+      "raw_osm_km": 10223.4,
+      "ratio": 0.982,
+      "share_of_raw": 0.331,
+      "judged": true
+     },
+     {
+      "class": "161",
+      "network_km": 629.9,
+      "raw_osm_km": 633.2,
+      "ratio": 0.995,
+      "share_of_raw": 0.0205,
+      "judged": true
+     },
+     {
+      "class": "138",
+      "network_km": 226.6,
+      "raw_osm_km": 235.6,
+      "ratio": 0.962,
+      "share_of_raw": 0.0076,
+      "judged": false
+     },
+     {
+      "class": "115",
+      "network_km": 6481.4,
+      "raw_osm_km": 6785.8,
+      "ratio": 0.955,
+      "share_of_raw": 0.2197,
+      "judged": true
+     },
+     {
+      "class": "100",
+      "network_km": 885.8,
+      "raw_osm_km": 904.7,
+      "ratio": 0.979,
+      "share_of_raw": 0.0293,
+      "judged": true
+     },
+     {
+      "class": "69",
+      "network_km": 3975.8,
+      "raw_osm_km": 4319.2,
+      "ratio": 0.92,
+      "share_of_raw": 0.1399,
+      "judged": true
+     },
+     {
+      "class": "60",
+      "network_km": 2130.1,
+      "raw_osm_km": 2294.2,
+      "ratio": 0.928,
+      "share_of_raw": 0.0743,
+      "judged": true
+     }
+    ],
+    "failing": [],
+    "ignored_small_classes": [
+     "345",
+     "287",
+     "138"
+    ],
+    "network_km": 29827.4,
+    "raw_osm_km": 30884.5,
+    "ratio": 0.966,
+    "by_construction": false,
+    "limits": "compares the network with the OpenStreetMap it was built from: it fails when the build loses lines, but cannot see what OpenStreetMap itself lacks (a floor, not an outside yardstick); classes under 1% of the raw length are listed, not judged",
+    "case_tie": "case.npz checksum matches the report's west-osm"
+   },
+   "bar_detail": "the network's lines and OpenStreetMap's raw lines are both clipped to the market's footprint; the headline is the ratio over all classes, and a class under 1% of the raw length is listed but not judged; the West's builds give route-km, not circuit-km",
+   "source": "coverage.json"
+  },
+  "N2": {
+   "id": "N2",
+   "name": "Against an official circuit-km total",
+   "status": "not_measured",
+   "bar": "circuit-km >= 0.85 of the published figure, where one exists",
+   "value": null,
+   "figures": {
+    "official_rows": 0,
+    "by_construction": false,
+    "limits": "one published total per class against the network's length: says nothing of where the lines run or their parameters",
+    "case_tie": "case.npz checksum matches the report's west-osm"
+   },
+   "reason": "no official circuit-km figure is on hand for this market: the check is not measured (not 'not applicable': such a figure exists, and with none the network's size is not checked against anything outside OpenStreetMap)",
+   "source": "caiso.json"
+  },
+  "N3": {
+   "id": "N3",
+   "name": "EIA-930 neighbour pairs present",
+   "status": "fail",
+   "bar": "EIA-930 neighbour pairs present >= 90% (US); every published pair accounted for",
+   "value": 0.8182,
+   "figures": {
+    "published": [
+     {
+      "pair": "AZPS/CISO",
+      "neighbour": "AZPS",
+      "status": "match",
+      "ties": 11,
+      "note": ""
+     },
+     {
+      "pair": "BANC/CISO",
+      "neighbour": "BANC",
+      "status": "match",
+      "ties": 63,
+      "note": ""
+     },
+     {
+      "pair": "BPAT/CISO",
+      "neighbour": "BPAT",
+      "status": "missing_in_network",
+      "ties": 0,
+      "note": "published interchange with no tie found: a scheduled path over a third BA, a tie line on the wrong side of the assignment, or a line the map lacks"
+     },
+     {
+      "pair": "CEN/CISO",
+      "neighbour": "CEN",
+      "status": "match",
+      "ties": 10,
+      "note": ""
+     },
+     {
+      "pair": "CISO/IID",
+      "neighbour": "IID",
+      "status": "match",
+      "ties": 43,
+      "note": ""
+     },
+     {
+      "pair": "CISO/LDWP",
+      "neighbour": "LDWP",
+      "status": "match",
+      "ties": 69,
+      "note": ""
+     },
+     {
+      "pair": "CISO/NEVP",
+      "neighbour": "NEVP",
+      "status": "match",
+      "ties": 22,
+      "note": ""
+     },
+     {
+      "pair": "CISO/PACW",
+      "neighbour": "PACW",
+      "status": "match",
+      "ties": 6,
+      "note": ""
+     },
+     {
+      "pair": "CISO/SRP",
+      "neighbour": "SRP",
+      "status": "missing_in_network",
+      "ties": 0,
+      "note": "published interchange with no tie found: a scheduled path over a third BA, a tie line on the wrong side of the assignment, or a line the map lacks"
+     },
+     {
+      "pair": "CISO/TIDC",
+      "neighbour": "TIDC",
+      "status": "short",
+      "ties": 2,
+      "note": "ties carry 362 MW of ratings against a p99 flow of 804 MW: interchange scheduled over a third BA's wires counts against this pair, or a tie is missing"
+     },
+     {
+      "pair": "CISO/WALC",
+      "neighbour": "WALC",
+      "status": "match",
+      "ties": 8,
+      "note": ""
+     }
+    ],
+    "eia930_pairs": 11,
+    "present": 9,
+    "share_present": 0.8181818181818182,
+    "unexplained": [
+     "BPAT/CISO",
+     "CISO/SRP"
+    ],
+    "explained_misses": [],
+    "misses": [
+     {
+      "pair": "BPAT/CISO",
+      "explanation": ""
+     },
+     {
+      "pair": "CISO/SRP",
+      "explanation": ""
+     }
+    ],
+    "published_inactive": [],
+    "model_only": [],
+    "by_construction": false,
+    "limits": "counts which published neighbour pairs the network joins: says nothing of the ties' number, ratings or flows",
+    "case_tie": "case.npz checksum matches the report's west-osm"
+   },
+   "reason": "9 of 11 EIA-930 pairs present (0.82), below 0.90; published pairs missing without an explanation: BPAT/CISO, CISO/SRP; missing: BPAT/CISO (no explanation); CISO/SRP (no explanation)",
+   "source": "tie_check.csv"
+  },
+  "N4": {
+   "id": "N4",
+   "name": "Area evidence",
+   "status": "reported",
+   "bar": "reported, no bar",
+   "value": 0.2381,
+   "figures": {
+    "stations": 4443,
+    "by_tier": {
+     "curated": 0,
+     "record": 875,
+     "operator": 183,
+     "polygon": 329,
+     "graph": 3028,
+     "plant-prior": 28
+    },
+    "share_by_tier": {
+     "curated": 0.0,
+     "record": 0.1969,
+     "operator": 0.0412,
+     "polygon": 0.074,
+     "graph": 0.6815,
+     "plant-prior": 0.0063
+    },
+    "placed_by_records": 1058,
+    "share_placed_by_records": 0.2381,
+    "records_tiers": [
+     "curated",
+     "record",
+     "operator"
+    ],
+    "by_construction": false,
+    "limits": "the share of stations each kind of evidence placed: reported, never judged",
+    "case_tie": "case.npz checksum matches the report's west-osm"
+   },
+   "source": "assignment.csv"
+  },
+  "G1": {
+   "id": "G1",
+   "name": "EIA-860 generators placed on buses",
+   "status": "pass",
+   "bar": "operable EIA-860 nameplate in the footprint placed on buses >= 95% by MW, and per fuel >= 90%",
+   "value": 0.9652388537225616,
+   "figures": {
+    "footprint_mw": 94361.09999999999,
+    "placed_mw": 91081.0,
+    "share": 0.9652388537225616,
+    "units": 2786,
+    "placed_units": 2682,
+    "by_fuel": {
+     "nuclear": {
+      "footprint_mw": 2323.0,
+      "placed_mw": 2323.0,
+      "share": 1.0,
+      "pass": true
+     },
+     "coal": {
+      "footprint_mw": 62.5,
+      "placed_mw": 62.5,
+      "share": 1.0,
+      "pass": true
+     },
+     "gas": {
+      "footprint_mw": 32255.9,
+      "placed_mw": 32175.600000000006,
+      "share": 0.9975105329567615,
+      "pass": true
+     },
+     "oil": {
+      "footprint_mw": 441.59999999999997,
+      "placed_mw": 429.9,
+      "share": 0.9735054347826088,
+      "pass": true
+     },
+     "hydro": {
+      "footprint_mw": 6740.299999999999,
+      "placed_mw": 6577.3,
+      "share": 0.9758171001290745,
+      "pass": true
+     },
+     "wind": {
+      "footprint_mw": 6343.799999999999,
+      "placed_mw": 6343.799999999999,
+      "share": 1.0,
+      "pass": true
+     },
+     "solar": {
+      "footprint_mw": 24946.299999999996,
+      "placed_mw": 22865.9,
+      "share": 0.9166048672548637,
+      "pass": true
+     },
+     "storage": {
+      "footprint_mw": 17837.399999999998,
+      "placed_mw": 16925.2,
+      "share": 0.9488602599033493,
+      "pass": true
+     },
+     "biomass": {
+      "footprint_mw": 1006.5999999999999,
+      "placed_mw": 974.1,
+      "share": 0.9677130935823566,
+      "pass": true
+     },
+     "geothermal": {
+      "footprint_mw": 2217.9,
+      "placed_mw": 2217.9,
+      "share": 1.0,
+      "pass": true
+     },
+     "other": {
+      "footprint_mw": 185.8,
+      "placed_mw": 185.8,
+      "share": 1.0,
+      "pass": true
+     }
+    },
+    "by_tier_mw": {
+     "kv": 82267.2,
+     "nearest": 8813.8,
+     "unplaced": 3280.1
+    },
+    "median_km": 1.605985708549743,
+    "p95_km": 16.241700561374014,
+    "bar": 0.95,
+    "fuel_bar": 0.9,
+    "pass": true,
+    "what_it_measures": "a unit counts as placed when any bus of the market lies within 25 km of its plant (a bus of the plant's grid voltage first, else any voltage): G1 measures that the fleet sits near the network, not which bus each unit is connected to"
+   },
+   "source": "eia8602025.zip"
+  },
+  "L1": {
+   "id": "L1",
+   "name": "Load equals EIA-930 demand",
+   "status": "pass",
+   "bar": "hourly load equals EIA-930 demand, allocated to buses by EIA-861 sales (method reported)",
+   "value": 1.0,
+   "figures": {
+    "demand_mw": 28509.0,
+    "model_mw": 28509.0,
+    "ratio": 1.0,
+    "tolerance": 0.001,
+    "method": "EIA-861 2025 retail sales of CISO (bundled and delivery) over each utility's service-territory counties, in proportion to each county's population (Census estimates; its OpenStreetMap substations plus one where it has none); within a county over its substation buses at 138 kV and below, in proportion to the rating of the branches at each bus, at most 40% of it, the excess at the nearest buses with room",
+    "sales_mapped_share": 0.954298159125889,
+    "pass": true,
+    "allocation": {
+     "ba": "CISO",
+     "candidates": 4834,
+     "candidates_located": 1833,
+     "max_load_kv": 138.0,
+     "county_weights": "Census county population estimates",
+     "counties_without_population": 0,
+     "year": 2025,
+     "utilities": 34,
+     "utility_states": 36,
+     "counties": 57,
+     "counties_matched": 57,
+     "sales_mwh": 191945988.0,
+     "sales_mapped_mwh": 183173702.99999997,
+     "sales_mapped_share": 0.954298159125889,
+     "unmapped_no_territory_mwh": 8772285.0,
+     "unmapped_unmatched_county_mwh": 0.0,
+     "no_territory": [
+      {
+       "utility_id": 99999,
+       "utility_name": "Adjustment 2025",
+       "state": "CA",
+       "mwh": 3997792.0
+      },
+      {
+       "utility_id": 59647,
+       "utility_name": "Sunrun Inc.",
+       "state": "CA",
+       "mwh": 2482696.0
+      },
+      {
+       "utility_id": 57313,
+       "utility_name": "Tesla Inc.",
+       "state": "CA",
+       "mwh": 1145016.0
+      },
+      {
+       "utility_id": 59580,
+       "utility_name": "SunPower Capital, LLC",
+       "state": "CA",
+       "mwh": 423895.0
+      },
+      {
+       "utility_id": 66036,
+       "utility_name": "EverBright, LLC",
+       "state": "CA",
+       "mwh": 199998.0
+      },
+      {
+       "utility_id": 59943,
+       "utility_name": "Spruce Finance",
+       "state": "CA",
+       "mwh": 197686.0
+      },
+      {
+       "utility_id": 59086,
+       "utility_name": "Constellation Solar Holding, LLC",
+       "state": "CA",
+       "mwh": 88221.0
+      },
+      {
+       "utility_id": 66026,
+       "utility_name": "Palmetto Solar, LLC",
+       "state": "CA",
+       "mwh": 83046.0
+      },
+      {
+       "utility_id": 61823,
+       "utility_name": "Greenskies Renewable Energy, LLC",
+       "state": "CA",
+       "mwh": 55230.0
+      },
+      {
+       "utility_id": 59622,
+       "utility_name": "Ahana Renewables, LLC",
+       "state": "CA",
+       "mwh": 47895.0
+      },
+      {
+       "utility_id": 60981,
+       "utility_name": "TerraForm US Energy Services, LLC",
+       "state": "CA",
+       "mwh": 31483.0
+      },
+      {
+       "utility_id": 60025,
+       "utility_name": "Greenbacker Renewable Energy Corporation",
+       "state": "CA",
+       "mwh": 10596.0
+      },
+      {
+       "utility_id": 99999,
+       "utility_name": "Adjustment 2025",
+       "state": "NV",
+       "mwh": 4826.0
+      },
+      {
+       "utility_id": 59580,
+       "utility_name": "SunPower Capital, LLC",
+       "state": "AZ",
+       "mwh": 1992.0
+      },
+      {
+       "utility_id": 65242,
+       "utility_name": "Scale Sustainable I, LLC",
+       "state": "CA",
+       "mwh": 1913.0
+      }
+     ],
+     "unmatched_counties": [],
+     "counties_with_buses": 56,
+     "counties_without_bus": 1,
+     "mw_moved_to_nearest_bus": 482.6,
+     "mw_spilled_to_neighbours": 550.6,
+     "buses_with_load": 1372
+    },
+    "hour": "2026-10-10T20:00Z",
+    "eia930_file": "EIA930_BALANCE_2026_Jul_Dec.csv",
+    "adjusted": true
+   },
+   "bar_detail": "the area's load is scaled to EIA-930's demand, so the ratio is 1 by construction; the allocation's share of EIA-861 sales placed is the figure that can fall short",
+   "source": "EIA930_BALANCE_2026_Jul_Dec.csv",
+   "by_construction": "the area's load is set to EIA-930's demand for the hour, so the total matches by construction; the figure that can fail is how much of EIA-861's sales the allocation placed (sales_mapped_share)"
+  },
+  "L2": {
+   "id": "L2",
+   "name": "Net interchange against EIA-930",
+   "status": "fail",
+   "bar": "net interchange within 10% of EIA-930's for the chosen hour, or within 1% of the area's EIA-930 demand where that is larger, after DC-OPF",
+   "value": -0.9599518066308225,
+   "figures": {
+    "hour": "2026-10-10T20:00Z",
+    "eia930_mw": -4738.0,
+    "model_mw": 4548.252,
+    "error_mw": 9286.252,
+    "tolerance_mw": 473.8,
+    "tolerance_rule": "10% of the net interchange",
+    "demand_mw": 28509.0,
+    "gap_share_of_demand": 0.3257
+   },
+   "bar_detail": "the gap is also given as a share of the area's EIA-930 demand (gap_share_of_demand), the figure that compares across markets",
+   "reason": "the model's net export 4,548 MW against EIA-930's -4,738 MW (a 9,286 MW gap, 32.6% of the area's demand; the bar allows 474 MW, 10% of the net interchange)",
+   "source": "EIA930_BALANCE_2026_Jul_Dec.csv"
+  },
+  "S1": {
+   "id": "S1",
+   "name": "DC power flow",
+   "status": "fail",
+   "bar": "the case solves: one island over all buses; generation minus load before the reference absorbs anything within 1 MW at the DC-OPF dispatch; every in-service branch's DC angle difference at most 30 degrees",
+   "value": 69.43,
+   "figures": {
+    "islands": 1,
+    "load_mw": 132307.922,
+    "capacity_mw": 223054.326,
+    "dispatch": "the DC-OPF's (S3)",
+    "imbalance_before_reference_mw": -0.0,
+    "reference_absorbs_mw": 0.0,
+    "max_branch_angle_deg": 69.43,
+    "worst_branch": "branch row 12345: 69-69 kV line",
+    "branches_over_angle": 11,
+    "angle_limit_deg": 30.0,
+    "branches_judged": 36897,
+    "equivalent_branches_left_out": 0,
+    "overloads": 107,
+    "overload_tolerance_mw": 0.01,
+    "seconds": 0.05,
+    "parts_that_hold_by_construction": "the balance at the DC-OPF's dispatch (the LP balances it) and one island on a network whose builder keeps one component; the capacity and angle parts can fail",
+    "market_area": {
+     "buses": 4834,
+     "branches_judged": 9309,
+     "branches_over_angle": 0,
+     "max_branch_angle_deg": 19.9,
+     "worst_branch": "branch row 32309: 115-115 kV line",
+     "overloads": 17
+    }
+   },
+   "bar_detail": "an equivalent branch (a slice's stand-in for an eliminated part of the network, kind `equivalent`) is left out of the angle rule and counted, its figures reported: its angle difference spans a whole eliminated path, not one branch; a whole network has none. The figures of a whole-network solve describe the whole interconnection; `market_area` gives the branches with an end in the market's own area",
+   "reason": "11 branches carry a DC angle difference over 30 degrees (the largest 69.4)"
+  },
+  "S2": {
+   "id": "S2",
+   "name": "AC power flow",
+   "status": "fail",
+   "bar": "converges at the matched injections, voltages 0.9-1.1 p.u.",
+   "value": null,
+   "figures": {
+    "converged": false,
+    "iterations": 30,
+    "message": "did not converge in 30 iterations",
+    "start": "1 p.u. at the DC-OPF angles",
+    "seconds": 0.55,
+    "q_limited": 0,
+    "last_mismatch": {
+     "p": 13857.1002,
+     "q": 13934.1874,
+     "bus": 14457
+    },
+    "without_compensation": {
+     "converged": false,
+     "iterations": 30,
+     "message": "did not converge in 30 iterations",
+     "q_limited": 0,
+     "last_mismatch": {
+      "p": 826.093,
+      "q": 555.3613,
+      "bus": 3092
+     }
+    },
+    "with_synthetic_compensation": {
+     "converged": false,
+     "iterations": 30,
+     "message": "did not converge in 30 iterations",
+     "q_limited": 0,
+     "last_mismatch": {
+      "p": 13857.1002,
+      "q": 13934.1874,
+      "bus": 14457
+     },
+     "mvar": 26856.5,
+     "buses": 6356,
+     "seconds": 1.12
+    },
+    "compensation": {
+     "rule": "synthetic: unity power factor at every load bus, then capacitive steps where the AC voltage is below 0.95 along a load ramp (0.3 to 1.0), capped per bus by kV class; when a step does not converge, a load bus still below 0.95 with its shunt at the cap moves to the nearest 138 kV station",
+     "converged_at_full_load": false,
+     "ramp_reached": 0.0,
+     "steps_added": 0,
+     "buses_with_shunt": 6356,
+     "total_mvar": 26856.5,
+     "by_kv_mvar": {
+      "60": 554.2,
+      "69": 9083.6,
+      "100": 412.8,
+      "115": 9993.6,
+      "138": 5751.7,
+      "161": 69.5,
+      "230": 569.6,
+      "287": 46.0,
+      "345": 309.2,
+      "500": 66.3
+     },
+     "at_cap": 54,
+     "moved_mw": 0.0,
+     "moved": [],
+     "largest": [
+      [
+       15732,
+       345.0,
+       300.0
+      ],
+      [
+       15823,
+       138.0,
+       100.0
+      ],
+      [
+       17594,
+       138.0,
+       100.0
+      ],
+      [
+       15648,
+       138.0,
+       91.3
+      ],
+      [
+       15800,
+       138.0,
+       84.9
+      ],
+      [
+       19894,
+       138.0,
+       81.5
+      ],
+      [
+       19018,
+       138.0,
+       70.1
+      ],
+      [
+       17425,
+       138.0,
+       69.1
+      ],
+      [
+       12669,
+       138.0,
+       68.3
+      ],
+      [
+       19006,
+       138.0,
+       66.9
+      ],
+      [
+       11547,
+       115.0,
+       60.0
+      ],
+      [
+       13358,
+       115.0,
+       60.0
+      ],
+      [
+       15408,
+       115.0,
+       60.0
+      ],
+      [
+       15788,
+       115.0,
+       60.0
+      ],
+      [
+       15790,
+       115.0,
+       60.0
+      ],
+      [
+       17134,
+       115.0,
+       60.0
+      ],
+      [
+       17165,
+       115.0,
+       60.0
+      ],
+      [
+       18435,
+       115.0,
+       60.0
+      ],
+      [
+       18720,
+       115.0,
+       60.0
+      ],
+      [
+       21445,
+       115.0,
+       60.0
+      ]
+     ],
+     "largest_columns": [
+      "bus row of the case under case",
+      "kV",
+      "MVAr"
+     ]
+    },
+    "market_area": {
+     "buses": 4834
+    },
+    "case": "osm-west:caiso-ac",
+    "ac_case_buses": 17470,
+    "ac_case_branches": 28663,
+    "cut": {
+     "buses": 17470,
+     "branches": 28663,
+     "generators": 5373,
+     "ties_cut": 671,
+     "tie_export_mw": 1417.557,
+     "load_mw": 92055.547,
+     "dispatch_mw": 92055.547
+    },
+    "network_ac": {
+     "converged": false,
+     "iterations": 30
+    }
+   },
+   "reason": "did not converge: did not converge in 30 iterations; with synthetic reactive compensation (26,856 MVAr at 6356 buses, 0.0 MW moved): did not converge: did not converge in 30 iterations"
+  },
+  "S3": {
+   "id": "S3",
+   "name": "DC-OPF on fuel-based costs",
+   "status": "fail",
+   "bar": "optimal on fuel-based costs with no branch limit relaxed; binding constraints reported",
+   "value": 107.0,
+   "figures": {
+    "status": "optimal with 107 branch limits relaxed at the penalty",
+    "objective_per_h": 32678134.39,
+    "lambda": 80.0851,
+    "binding": 159,
+    "violations": 107,
+    "violation_mw": 6022.472,
+    "top_binding": [
+     {
+      "branch": 20954,
+      "label": "branch row 20954: 60-60 kV line",
+      "mu": 5000.0,
+      "flow_mw": 139.7,
+      "limit_mw": 93.9
+     },
+     {
+      "branch": 27701,
+      "label": "branch row 27701: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 244.13,
+      "limit_mw": 181.0
+     },
+     {
+      "branch": 27696,
+      "label": "branch row 27696: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 221.19,
+      "limit_mw": 181.0
+     },
+     {
+      "branch": 27695,
+      "label": "branch row 27695: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 221.19,
+      "limit_mw": 220.0
+     },
+     {
+      "branch": 27694,
+      "label": "branch row 27694: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 221.19,
+      "limit_mw": 181.0
+     },
+     {
+      "branch": 27693,
+      "label": "branch row 27693: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 244.13,
+      "limit_mw": 220.0
+     },
+     {
+      "branch": 27692,
+      "label": "branch row 27692: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 221.19,
+      "limit_mw": 220.0
+     },
+     {
+      "branch": 27691,
+      "label": "branch row 27691: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 244.13,
+      "limit_mw": 181.0
+     },
+     {
+      "branch": 27690,
+      "label": "branch row 27690: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 244.13,
+      "limit_mw": 220.0
+     },
+     {
+      "branch": 27689,
+      "label": "branch row 27689: 115-115 kV line",
+      "mu": 5000.0,
+      "flow_mw": 267.07,
+      "limit_mw": 181.0
+     }
+    ],
+    "dispatch_mw": 132307.922,
+    "seconds": 9.37,
+    "optimal": true,
+    "pass_if_optimal_only": true,
+    "strict_reading": "no branch limit relaxed",
+    "solver_status": "Optimal",
+    "market_area": {
+     "buses": 4834,
+     "branches": 9309,
+     "binding": 36,
+     "violations": 17,
+     "violation_mw": 760.02,
+     "lmp": {
+      "min": -1223.5721,
+      "median": 44.1931,
+      "max": 19587.4497
+     }
+    }
+   },
+   "bar_detail": "the DC-OPF prices every branch limit as soft (a penalty per MW over); a solve that relaxes any limit fails, and the value is the number of limits relaxed",
+   "reason": "optimal only with 107 branch limits relaxed (6,022 MW over them in total)"
+  },
+  "P1": {
+   "id": "P1",
+   "name": "Model prices against published prices (local only)",
+   "status": "not_measured",
+   "bar": "at least 24 hours compared, on the user's machine from user-supplied files: hub or zone price correlation >= 0.70 and congestion-sign agreement >= 0.70",
+   "value": null,
+   "figures": {},
+   "reason": "runs only on the user's machine from their own downloaded price files (--prices and --price-map), over at least 24 hours; this command solves one hour per run, so P1 cannot pass yet and no case can be verified"
+  }
+ },
+ "labels": {
+  "label": "not matched",
+  "matched": false,
+  "verified": false,
+  "blocking": [
+   "N2",
+   "N3",
+   "L2",
+   "S1",
+   "S2",
+   "S3",
+   "P1"
+  ],
+  "counted_unmeasured": [],
+  "failing": [
+   "N3",
+   "L2",
+   "S1",
+   "S2",
+   "S3"
+  ],
+  "not_measured": [
+   "N2",
+   "P1"
+  ],
+  "qualified": [],
+  "by_construction": [
+   "L1"
+  ]
+ },
+ "label_meaning": "Matched means the case is consistent with the public data it was built from (OpenStreetMap's lines, EIA's generators, EIA-930's load and interchange). It does not mean its topology, impedances, ratings, flows or prices match CAISO's. Verified adds a solved AC case, a DC-OPF with no limit relaxed and published prices matched over at least 24 hours, which only runs on your machine.",
+ "price_comparison": true,
+ "notice": "Approximate public reconstruction of the CAISO transmission network (OpenStreetMap, ODbL; EIA and the U.S. Census Bureau, public domain; FERC Form 1 line ratings via PUDL, CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/). Not CAISO's model, not endorsed by it, and not for operational, planning, investment or trading decisions.",
+ "publishable": true,
+ "local_only": false,
+ "caveats": [
+  "Measured on the case in the folder named under case: re-measure whenever the network is rebuilt.",
+  "Every figure describes a copy of that case with the layers below applied, not the injections the case ships with.",
+  "Network reconstructed from OpenStreetMap: typical impedances by voltage class (line ratings as below), not the operator's model.",
+  "Generation (EIA-860) and load (EIA-930 for 2026-10-10T20:00Z, 87,898 MW) replaced in AVA, AZPS, BANC, BPAT, CHPD, CISO, DOPD, EPE, GCPD, IID, IPCO, LDWP, NEVP, NWMT, PACE, PACW, PGE, PNM, PSCO, PSEI, SCL, SRP, TEPC, TIDC, TPWR, WALC (scope all); (unassigned), AESO, BCHA, BHBA, CEN, WACM, WAUW keep the network's own injections (OpenStreetMap's plants, 66,952 MW in service, and its placeholder load, 44,410 MW), re-costed on fuel.",
+  "Load reactive power in the replaced areas: power factor 0.95 lagging (QD = PD x tan(acos 0.95)), the shared load layer's rule; S2's synthetic compensation, where it runs, states its own.",
+  "Scope: CAISO's own balancing authority only (EIA-930's CISO), not the WEIM or EDAM participants.",
+  "S1, S2 (without an AC case) and S3 solve the whole network once: their status and top figures are the whole interconnection's, shared by every market measured on it; `market_area` in each gives the market's own part.",
+  "G1: a unit counts as placed when any bus of the market lies within 25 km of its plant (a bus of the plant's grid voltage first, else any voltage): G1 measures that the fleet sits near the network, not which bus each unit is connected to.",
+  "Line ratings (FERC Form 1 via PUDL, CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/): each in-service overhead line with both ends in an area EIA-930 reports as a balancing authority (US areas only: no Canadian or Mexican area is one) takes a FERC Form 1 class rating: the circuit-mile median of its voltage class, from the latest Form 1 report since 2020, of the utility with the largest EIA-861 retail sales (each utility's sales spread by county population) in the US county whose centroid is nearest the line's midpoint, where that utility files Form 1 under a matching name and reports lines of that class; every other line, and every line in any other area, keeps the case's own rating (for a built network, the typical rating of its voltage class); 44% of CISO's line km rated from Form 1 (30% across the network).",
+  "S2 ran on the market's AC case rebuilt at these injections: its ties held at their DC-OPF flows (no reactive power across them), its units at their DC-OPF dispatch."
+ ],
+ "reproduce": {
+  "command": "chatlmp markets verify --market caiso --case <case> --ac-case <ac-case> --network-checks <network-checks> --scope all --hour 2026-10-10T20:00Z --eia860 eia8602025.zip --eia861 f8612025.zip --eia930 EIA930_BALANCE_2025_Jan_Jun.csv --eia930 EIA930_BALANCE_2025_Jul_Dec.csv --eia930 EIA930_BALANCE_2026_Jan_Jun.csv --eia930 EIA930_BALANCE_2026_Jul_Dec.csv --counties 2024_Gaz_counties_national.zip --population co-est2024-alldata.csv --pudl out_ferc1__yearly_transmission_lines_sched422.parquet",
+  "folders": {
+   "<case>": "the folder of the case measured (osm-west, folder core): its content must hash to case.fingerprint. Left out, verify measures west-osm from the release layout, with caiso-ac-osm as the AC case",
+   "<ac-case>": "the market's physical-branch case (osm-west:caiso-ac), whose case.npz has sha256 3d783caf7d04386387150469d94c490277b001bdc23bb1d29be9f1b2c9701975",
+   "<network-checks>": "the network build's N1-N4 report, a folder holding caiso.json (or that file): inputs.network_checks gives its sha256"
+  },
+  "inputs": "each file as downloaded, by the name it was read under; its sha256 is under inputs",
+  "one_solve": "this run measured caiso from one solve of the network; the command for one market solves the same network at the same injections, so it gives the same figures"
+ },
+ "summary": "not matched (blocking: N2, N3, L2, S1, S2, S3, P1). Matched means the case is consistent with the public data it was built from (OpenStreetMap's lines, EIA's generators, EIA-930's load and interchange). It does not mean its topology, impedances, ratings, flows or prices match CAISO's. Verified adds a solved AC case, a DC-OPF with no limit relaxed and published prices matched over at least 24 hours, which only runs on your machine.",
+ "headline": "not matched; N1 route-km 0.966 of OpenStreetMap (pass); N3 0.818 of EIA-930 pairs (fail); G1 0.965 of EIA-860 nameplate placed (pass); L1 load 1.000 of EIA-930 demand (pass, by construction); L2 net export 4,548 MW against EIA-930's -4,738 MW (gap 9,286 MW, 32.6% of the area's demand; fail); DC power flow (whole network): 1 island(s), 11 branches over 30 degrees, the largest 69.43; 0 of them with an end in the market's area (fail); DC-OPF (whole network) 107 limits relaxed, 17 on branches with an end in the market's area (fail); AC does not converge, with or without synthetic reactive compensation; prices not measured (your own files, on your machine, over at least 24 hours: not reachable yet, as verify solves one hour per run)"
+}

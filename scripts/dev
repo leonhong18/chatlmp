@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Start Chat LMP for development: API on 127.0.0.1:8770, UI on 127.0.0.1:5180.
+#   scripts/dev            start both (Ctrl-C stops both)
+#   scripts/dev --api      API only
+#   scripts/dev --ui       UI only
+# First run installs dependencies (uv sync; npm install when it starts the UI) and warns if case data is missing.
+# The UI loads the extensions CHATLMP_UI_EXT names (docs/extending.md, "UI extensions"); unset or empty, the core alone.
+# A plug-in package's own scripts/dev sets CHATLMP_UI_EXT and CHATLMP_PROJECT (the uv project whose environment runs
+# the API, with the plug-in installed) and calls this one; CHATLMP_RELOAD=1 then also watches that project's src/.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PROJECT="${CHATLMP_PROJECT:-$ROOT}"  # the uv project whose environment runs the API
+want_api=1; want_ui=1
+case "${1:-}" in
+  --api) want_ui=0 ;;
+  --ui) want_api=0 ;;
+esac
+
+if [[ ! -d "$PROJECT/.venv" ]]; then uv sync --project "$PROJECT"; fi
+# Settings as the app resolves them (config.py): the environment, else the settings file, else the defaults. The
+# file's variables are exported here, so the ports, CHATLMP_RELOAD and CHATLMP_BASEMAP follow it too, and so is each
+# variable this shell set under its earlier name (packages/solver/src/chatlmp/legacy.py), under its current one.
+eval "$(uv run --project "$PROJECT" python -c '
+import os, shlex
+from chatlmp import config, legacy
+print("DATA=" + shlex.quote(str(config.DATA)))
+for k in {**config.FROM_SETTINGS, **legacy.ADOPTED}:
+    if k.isidentifier():
+        print(f"export {k}={shlex.quote(os.environ[k])}")
+')"
+API_PORT="${CHATLMP_API_PORT:-8770}"
+UI_PORT="${CHATLMP_UI_PORT:-5180}"
+# only a run that starts the UI needs its packages: `--api` starts without npm (offline, with no node_modules, too)
+if (( want_ui )) && [[ ! -d "$ROOT/frontend/node_modules" ]]; then npm --prefix "$ROOT/frontend" install; fi
+if [[ ! -f "$DATA/cases/texas2k/Texas2000_June2016.m" ]]; then
+  echo "note: case data missing; fetching (public, small)…"
+  uv run --project "$PROJECT" python -I "$ROOT/scripts/fetch_cases.py" || echo "warning: fetch failed; see docs/data.md"
+fi
+if [[ ! -f "$DATA/basemap/texas.pmtiles" && -z "${CHATLMP_BASEMAP:-}" ]]; then
+  echo "note: no basemap archive; the map draws without a basemap. See scripts/extract_basemap.sh"
+fi
+
+RELOAD_EXT=""
+if [[ "$PROJECT" != "$ROOT" && -d "$PROJECT/src" ]]; then RELOAD_EXT="--reload-dir $PROJECT/src"; fi  # a plug-in project's sources
+pids=()
+cleanup() { for p in "${pids[@]:-}"; do kill "$p" 2>/dev/null || true; done; wait 2>/dev/null || true; }
+trap cleanup EXIT INT TERM
+
+if (( want_api )); then
+  # the environment's own install of the components (packages/*: editable), never a source folder on sys.path
+  uv run --project "$PROJECT" uvicorn chatlmp.api.app:app --host 127.0.0.1 --port "$API_PORT" \
+    ${CHATLMP_RELOAD:+--reload --reload-dir "$ROOT/packages" ${RELOAD_EXT:-}} &
+  pids+=($!)
+fi
+if (( want_ui )); then
+  CHATLMP_UI_EXT="${CHATLMP_UI_EXT-}" CHATLMP_API_PORT="$API_PORT" \
+    npm --prefix "$ROOT/frontend" run dev -- --port "$UI_PORT" &
+  pids+=($!)
+fi
+if (( want_ui )); then echo "Chat LMP → http://127.0.0.1:$UI_PORT  (API http://127.0.0.1:$API_PORT/openapi.json)"
+else echo "Chat LMP API → http://127.0.0.1:$API_PORT/openapi.json"; fi
+# macOS ships bash 3.2 (no `wait -n`): exit when either server stops.
+while :; do
+  for p in "${pids[@]}"; do kill -0 "$p" 2>/dev/null || exit 1; done
+  sleep 1
+done

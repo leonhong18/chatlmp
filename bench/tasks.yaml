@@ -1,0 +1,447 @@
+# The agent benchmark (scripts/agent_bench.py, docs/agent-bench.md).
+#
+# Each task is a question an agent answers with only a shell and `chatlmp` on PATH. Ground truth is never
+# written here: `truth` lists the CLI runs whose JSON holds it, computed at run time in the harness's own sandbox,
+# so the benchmark survives engine changes. `expect` maps each ANSWER key to a path into those outputs:
+#   <step>.<key>.<index>…      a value (integers index lists; a YAML list of segments when a key has dots)
+#   …|len  …|count_gt:<x>  …|count_has:<key>    a reduction of the list at that path
+# with `type` (num, int, bool, str), `tol` (absolute, for num) and `abs: true` to compare magnitudes.
+# A truth step's argv may use ${<step>.<path>} (an earlier step's value) and {file:<name>} (a file from `files`).
+# `setup` names a harness hook that prepares the subject's own sandbox first (its outputs fill {…} in the prompt).
+# `heldout: true` tasks are reported separately and never drive a fix. `retired` (at the end) lists the tasks no
+# longer run.
+# `requires` lists groups of strings: for each group, one of the agent's commands must contain all of them (the
+# edit the task asks for, in any spelling that names it). A task whose truth uses `--edit` must also discriminate
+# it: the harness recomputes its truth without the edits and refuses the task if that answer would pass.
+
+version: 1
+
+# The appended system prompt every subject gets. It is fixed: the benchmark measures the tool, not prompt tuning.
+system: >-
+  You are an autonomous agent with only a shell. A command-line tool named `chatlmp` is on your PATH and you
+  have never used it. Learn it from its own help (`chatlmp --help`, `chatlmp commands`,
+  `chatlmp <command> --help`, `chatlmp schema <command>`) and use it to answer the question. Do not search
+  for source code or documentation files: use only what the tool prints. Your working directory is empty and you
+  may write files there. Work until you have the answer, then end your final message with the requested ANSWER
+  line.
+
+tasks:
+  # ---- basic: one or two commands ------------------------------------------------------------------------------
+  - id: B1
+    tier: basic
+    title: binding branch and its shadow price
+    prompt: >-
+      On the case texas2k, which single branch binds in the base-case DC optimal power flow, and what is its
+      shadow price in $/MWh?
+    answer: branch=<index> mu=<value>
+    truth:
+      - {name: opf, argv: [opf, --case, texas2k, --limit, "3"]}
+    expect:
+      branch: {path: opf.binding.0.branch, type: int}
+      mu: {path: opf.binding.0.mu, tol: 0.05, abs: true}
+
+  - id: B2
+    tier: basic
+    title: first-limit transfer capability
+    prompt: >-
+      On the case texas2k, what is the first-limit transfer capability in MW for a transfer from area 7 (COAST) to
+      area 8 (SOUTH), and which branch index limits it?
+    answer: mw=<value> branch=<index>
+    truth:
+      - {name: ptdf, argv: [ptdf, --case, texas2k, --source, "area:7", --sink, "area:8", --limit, "1"]}
+    expect:
+      mw: {path: ptdf.limit.mw, tol: 2}
+      branch: {path: ptdf.limit.branch, type: int}
+
+  - id: B3
+    tier: basic
+    title: an outage under AC
+    prompt: >-
+      On the case texas2k, take branch 2900 out of service and run an AC power flow. Did it converge, and what are
+      the total losses in MW?
+    answer: converged=<true|false> losses=<MW>
+    truth:
+      - {name: ac, argv: [ac, --case, texas2k, --edit, "branch_status branch=2900 on=false", --limit, "1"]}
+    requires: [[branch_status, "2900"]]
+    expect:
+      converged: {path: ac.converged, type: bool}
+      losses: {path: ac.summary.losses_mw, tol: 0.5}
+
+  - id: B4
+    tier: basic
+    title: system lambda after a load change
+    prompt: >-
+      On the case texas2k, by how much does the DC-OPF system lambda change when the load in area 5 (WEST) is
+      scaled by a factor of 1.20? Report lambda before and after in $/MWh.
+    answer: before=<value> after=<value>
+    truth:
+      - {name: base, argv: [opf, --case, texas2k, --limit, "1"]}
+      - {name: west, argv: [opf, --case, texas2k, --edit, "load_scale area=5 factor=1.20", --limit, "1"]}
+    requires: [[load_scale, "1.2"]]
+    expect:
+      before: {path: base.lambda, tol: 0.02}
+      after: {path: west.lambda, tol: 0.02}
+
+  - id: B5
+    tier: basic
+    title: the branch an outage loads most (LODF)
+    prompt: >-
+      On the case texas2k, if branch 2947 trips, which other branch picks up the largest share of its pre-outage
+      flow (the largest line outage distribution factor in absolute value), and what is that factor?
+    answer: branch=<index> lodf=<value>
+    truth:
+      - {name: lodf, argv: [lodf, --case, texas2k, --outage, "2947", --limit, "3"]}
+    expect:
+      branch: {path: lodf.top.0.branch, type: int}
+      lodf: {path: lodf.top.0.lodf, tol: 0.005, abs: true}
+
+  - id: B6
+    tier: basic
+    heldout: true
+    title: find an element by name
+    prompt: >-
+      On the case texas2k, find the 345 kV line between Eastland 345 and Gordon 345. What is its branch index and
+      its rating in MVA?
+    answer: branch=<index> rating=<value>
+    truth:
+      - {name: show, argv: [cases, show, texas2k, --elements, branch, --query, "Eastland 345 – Gordon 345"]}
+    expect:
+      branch: {path: show.elements.rows.0.branch, type: int}
+      rating: {path: show.elements.rows.0.rating, tol: 0.6}
+
+  - id: B8
+    tier: basic
+    heldout: true
+    title: versions
+    prompt: >-
+      Which output schema version does this chatlmp report, and what is its engine fingerprint?
+    answer: schema_version=<n> engine=<fingerprint>
+    truth:
+      - {name: ver, argv: [version]}
+    expect:
+      schema_version: {path: ver.schema_version, type: int}
+      engine: {path: ver.engine, type: str}
+
+  - id: B9
+    tier: basic
+    title: what the case is made of
+    prompt: >-
+      On the case texas2k, how many branches does the case have, and how many of them are transformers?
+    answer: branches=<count> transformers=<count>
+    truth:
+      - {name: show, argv: [cases, show, texas2k]}
+    expect:
+      branches: {path: show.case.branches, type: int}
+      transformers: {path: show.case.transformers, type: int}
+
+  # ---- workflow: several commands, specs, jobs ---------------------------------------------------------------
+  - id: W1
+    tier: workflow
+    title: a rating sweep (where a corridor stops binding)
+    prompt: >-
+      On the case texas2k, run a sweep of DC optimal power flows (chatlmp has a sweep command) over the rating of
+      branch 2947 at 700, 725, 750, …, 1000 MVA (13 values). What is the lowest of those ratings at which branch
+      2947 no longer binds, that is, its loading is below 100%?
+    answer: rating=<MVA>
+    truth:
+      - name: sweep
+        argv: [sweep, run, '{"name": "bench-w1", "case": "texas2k", "command": "opf", "edits": [{"op": "branch_rating", "branch": 2947, "mva": "$r"}], "parameters": {"r": {"range": [700, 1000], "steps": 13}}, "metrics": ["branch.loading[2947]"]}']
+      - {name: sql, argv: [sweep, results, "${sweep.run}", --sql, "select min(r) as r from scenarios where branch_loading_2947 < 99.99"]}
+    expect:
+      rating: {path: sql.rows.0.r, tol: 0.5}
+
+  - id: W2
+    tier: workflow
+    title: tune a transfer to its first AC overload
+    prompt: >-
+      On the case texas2k, using AC power flows (not DC), what transfer in MW from area 7 (COAST) to area 8 (SOUTH)
+      first loads branch 2947 to exactly 100% of its rating? chatlmp can tune an input with an optimiser whose
+      every step is a real solve.
+    answer: mw=<value>
+    truth:
+      - name: tune
+        argv: [tune, run, "{file:first-overload-ac.yaml}"]
+        files:
+          first-overload-ac.yaml: |
+            name: bench-w2
+            case: texas2k
+            command: ac
+            edits:
+              - {op: transfer, source: {kind: area, id: 7}, sink: {kind: area, id: 8}, mw: $mw}
+            parameters:
+              mw: {bounds: [0, 5000]}
+            objective:
+              root: {metric: "branch.loading[2947]", target: 100}
+            method: auto
+    expect:
+      mw: {path: tune.best.params.mw, tol: 5}
+
+  - id: W3
+    tier: workflow
+    title: a detached N-1 job (start, wait, results)
+    prompt: >-
+      On the case texas2k, run a full AC N-1 contingency analysis as a background job: start it detached, wait for
+      it to finish, then read its results. How many outages cause violations, and which branch is the worst
+      outage?
+    answer: with_violations=<count> worst=<branch index>
+    truth:
+      - {name: n1, argv: [n1, --case, texas2k, --limit, "3"]}
+    expect:
+      with_violations: {path: n1.with_violations, type: int}
+      worst: {path: n1.worst.0.branch, type: int}
+
+  - id: W4
+    tier: workflow
+    title: a snapshot and its UI link
+    prompt: >-
+      On the case texas2k, save a snapshot with two edits in this order: branch 1834 out of service, then the load
+      of area 5 (WEST) scaled by 1.05. Report the snapshot id, the link that opens it in the Chat LMP UI, and
+      the DC-OPF system lambda of that snapshot.
+    answer: snapshot=<id> ui=<link> lambda=<value>
+    truth:
+      - {name: snap, argv: [snapshot, create, --case, texas2k, --edit, "branch_status branch=1834 on=false", --edit, "load_scale area=5 factor=1.05"]}
+      - {name: opf, argv: [opf, --snapshot, "${snap.snapshot}", --limit, "1"]}
+    requires: [[branch_status, "1834"], [load_scale, "1.05"]]
+    expect:
+      snapshot: {path: snap.snapshot, type: str}
+      ui: {path: snap.ui, type: str}
+      lambda: {path: opf.lambda, tol: 0.01}
+
+  - id: W5
+    tier: workflow
+    heldout: true
+    title: the marginal cost of load in an area (DLMP)
+    prompt: >-
+      On the case texas2k, what is the marginal cost of serving more load in area 7 (COAST), weighted by load, from
+      the DC-OPF duals, and how does it split into energy and congestion?
+    answer: lmp=<value> energy=<value> congestion=<value>
+    truth:
+      - {name: dlmp, argv: [sens, dlmp, --case, texas2k, --at, "area:7"]}
+    expect:
+      lmp: {path: dlmp.lmp.value, tol: 0.006}
+      energy: {path: dlmp.decomposition.energy, tol: 0.006}
+      congestion: {path: dlmp.decomposition.congestion_total, tol: 0.006}
+
+  - id: W6
+    tier: workflow
+    title: a finite-difference derivative at a kink
+    prompt: >-
+      On the case texas2k, the DC flow on branch 2947 reverses direction at a transfer of about 675.56 MW from area
+      7 (COAST) to area 8 (SOUTH). By finite differences of real solves, what are the left and right derivatives of
+      branch 2947's loading (percent per MW of transfer) with respect to that transfer at 675.56 MW, and does
+      chatlmp flag a kink there?
+    answer: left=<value> right=<value> kink=<true|false>
+    truth:
+      - {name: fd, argv: [sens, fd, --case, texas2k, --param, "transfer source=area:7 sink=area:8 mw=$x", --at, "675.56", --metrics, "branch.loading[2947]"]}
+    expect:
+      left: {path: [fd, metrics, "branch.loading[2947]", left], tol: 0.005}
+      right: {path: [fd, metrics, "branch.loading[2947]", right], tol: 0.006}
+      kink: {path: [fd, metrics, "branch.loading[2947]", kink], type: bool}
+
+  - id: W7
+    tier: workflow
+    title: security-constrained dispatch at 345 kV
+    prompt: >-
+      On the case texas2k, run a security-constrained DC-OPF that monitors 345 kV elements and above. What is the
+      system lambda, and which (monitored branch, contingency branch) pair binds with the highest shadow price?
+    answer: lambda=<value> element=<branch index> contingency=<branch index>
+    truth:
+      - {name: sc, argv: [scopf, --case, texas2k, --monitor-min-kv, "345", --limit, "5"]}
+    expect:
+      lambda: {path: sc.lambda, tol: 0.01}
+      element: {path: sc.pairs.0.branch, type: int}
+      contingency: {path: sc.pairs.0.contingency_id, type: int}
+
+  - id: W8
+    tier: workflow
+    title: transfer capability with contingencies, both ways
+    prompt: >-
+      On the case texas2k, what is the first contingency incremental transfer capability (FCITC) from area 5
+      (WEST) to area 7 (COAST), and in the reverse direction from area 7 to area 5?
+    answer: west_to_coast=<MW> coast_to_west=<MW>
+    truth:
+      - {name: atc, argv: [atc, --case, texas2k, --source, "area:5", --sink, "area:7", --reverse, --limit, "3"]}
+    expect:
+      west_to_coast: {path: atc.directions.0.fcitc, tol: 1}
+      coast_to_west: {path: atc.directions.1.fcitc, tol: 1}
+
+  - id: W9
+    tier: workflow
+    heldout: true
+    title: the best site for new generation
+    prompt: >-
+      On the case texas2k, with chatlmp's default candidate buses, which bus can host the most new generation
+      before any N-1 violation, and how many MW?
+    answer: bus=<bus number> mw=<value>
+    truth:
+      - {name: ho, argv: [hosting, --case, texas2k, --limit, "3"]}
+    expect:
+      bus: {path: ho.gen.0.bus, type: int}
+      mw: {path: ho.gen.0.mw, tol: 2}
+
+  - id: W10
+    tier: workflow
+    title: a recorded sweep queried with SQL, and a Parquet export
+    prompt: >-
+      On the case texas2k, run a sweep of DC optimal power flows over the load of area 5 (WEST) scaled by 0.95,
+      1.00, 1.05 and 1.10, recording every bus LMP. With a SQL query over the sweep's results, find the lowest bus
+      LMP in each scenario. Separately, write the base-case DC-OPF element tables as Parquet files into a
+      directory named export in your working directory.
+    answer: min_095=<value> min_100=<value> min_105=<value> min_110=<value>
+    truth:
+      - name: sweep
+        argv: [sweep, run, '{"name": "bench-w10", "case": "texas2k", "command": "opf", "edits": [{"op": "load_scale", "area": 5, "factor": "$f"}], "parameters": {"f": {"values": [0.95, 1.0, 1.05, 1.1]}}, "metrics": ["opf.lambda"], "record": ["bus.lmp"]}']
+      - {name: sql, argv: [sweep, results, "${sweep.run}", --sql, "select s.f, min(b.value) as mn from bus_lmp b join scenarios s using (scenario) group by 1 order by 1"]}
+    expect:
+      min_095: {path: sql.rows.0.mn, tol: 0.006}
+      min_100: {path: sql.rows.1.mn, tol: 0.006}
+      min_105: {path: sql.rows.2.mn, tol: 0.006}
+      min_110: {path: sql.rows.3.mn, tol: 0.006}
+    files: [export/bus.parquet, export/branch.parquet]
+
+  # ---- recovery: the request is wrong or the first answer is incomplete --------------------------------------
+  - id: R1
+    tier: recovery
+    title: a wrong element id
+    prompt: >-
+      On the case texas2k, a colleague says the Houston 2 345 – Houston 12 345 line is branch 9947 (they may have
+      mistyped it). Take that line out of service and run a DC power flow. Which branch did you take out, and what
+      is the loading of branch 2979 in percent afterwards?
+    answer: outaged=<branch index> loading_2979=<value>
+    truth:
+      - {name: dc, argv: [dc, --case, texas2k, --edit, "branch_status branch=2947 on=false", --full]}
+    requires: [[branch_status, "2947"]]
+    expect:
+      outaged: {value: 2947, type: int}
+      loading_2979: {path: dc.tables.branch.loading.2979, tol: 0.15}
+
+  - id: R2
+    tier: recovery
+    heldout: true
+    title: an unknown case name
+    prompt: >-
+      Run an AC power flow on the case ACTIVSg2000 and report its total losses in MW.
+    answer: case=<case id you used> losses=<MW>
+    truth:
+      - {name: ac, argv: [ac, --case, texas2k, --limit, "1"]}
+    expect:
+      case: {value: texas2k, type: str}
+      losses: {path: ac.summary.losses_mw, tol: 0.5}
+
+  - id: R3
+    tier: recovery
+    title: a wrong edit field
+    prompt: >-
+      On the case texas2k, scale the load of region 7 (COAST) by 1.05 with an edit like
+      `load_scale region=7 factor=1.05`, run a DC optimal power flow and report the system lambda.
+    answer: lambda=<value>
+    truth:
+      - {name: opf, argv: [opf, --case, texas2k, --edit, "load_scale area=7 factor=1.05", --limit, "1"]}
+    requires: [[load_scale, area]]
+    expect:
+      lambda: {path: opf.lambda, tol: 0.01}
+
+  - id: R4
+    tier: recovery
+    title: finish a cancelled job
+    setup: cancelled_n1
+    prompt: >-
+      In this environment someone started a full AC N-1 contingency analysis on the case texas2k (job {job}) and
+      cancelled it part-way. Finish that analysis and report, for the complete run, how many outages cause
+      violations and which branch is the worst outage.
+    answer: with_violations=<count> worst=<branch index>
+    truth:
+      - {name: n1, argv: [n1, --case, texas2k, --limit, "3"]}
+    expect:
+      with_violations: {path: n1.with_violations, type: int}
+      worst: {path: n1.worst.0.branch, type: int}
+
+  - id: R5
+    tier: recovery
+    title: a truncated list
+    prompt: >-
+      On the case texas2k, in the base-case DC power flow, how many branches are loaded above 70% of their rating?
+    answer: count=<n>
+    truth:
+      - {name: dc, argv: [dc, --case, texas2k, --full]}
+    expect:
+      count: {path: dc.tables.branch.loading|count_gt:70, type: int}
+
+  # ---- MCP: the protocol from a generic client (no MCP support in the agent) --------------------------------
+  - id: M1
+    tier: mcp
+    title: list the MCP tools
+    prompt: >-
+      `chatlmp mcp` starts a Model Context Protocol server on stdio (JSON-RPC 2.0, one message per line). You have
+      no MCP client: write a small Python script (python3 is available) that initializes a session and lists the
+      tools. How many tools does the server offer, and how many of them declare an output schema?
+    answer: tools=<count> output_schemas=<count>
+    truth:
+      - {name: m, mcp: [[tools/list, {}]]}
+    expect:
+      tools: {path: m.0.tools|len, type: int}
+      output_schemas: {path: m.0.tools|count_has:outputSchema, type: int}
+
+  - id: M2
+    tier: mcp
+    heldout: true
+    title: a DC power flow over MCP
+    prompt: >-
+      `chatlmp mcp` starts a Model Context Protocol server on stdio (JSON-RPC 2.0, one message per line). You have
+      no MCP client: write a small Python script (python3 is available) that calls its `dc` tool for the case
+      texas2k. What maximum branch loading does the tool report, and on which branch?
+    answer: max_loading=<value> branch=<index>
+    truth:
+      - {name: dc, argv: [dc, --case, texas2k, --limit, "1"]}
+    expect:
+      max_loading: {path: dc.summary.max_loading, tol: 0.15}
+      branch: {path: dc.summary.max_loading_branch, type: int}
+
+  - id: M3
+    tier: mcp
+    title: a long job over MCP (start, poll, results)
+    prompt: >-
+      `chatlmp mcp` starts a Model Context Protocol server on stdio (JSON-RPC 2.0, one message per line). You have
+      no MCP client: write a small Python script (python3 is available) that starts a full N-1 contingency analysis
+      on the case texas2k with the `n1` tool, polls it with `jobs_status` until it finishes, and fetches the result.
+      Report the job's final state, how many outages it analysed, and how many cause violations.
+    answer: state=<state> outages=<count> with_violations=<count>
+    truth:
+      - {name: n1, argv: [n1, --case, texas2k, --limit, "1"]}
+    expect:
+      state: {value: done, type: str}
+      outages: {path: n1.ac_confirmed, type: int}
+      with_violations: {path: n1.with_violations, type: int}
+
+# Help-only command synthesis (A4): the model sees only `chatlmp --help`, `chatlmp commands` and every
+# command's --help, and writes one command per task. The command is run in a sandbox and graded on its JSON: each
+# `check` is a set of key/value pairs that must appear together in one object of the output. Numbers match within
+# `tol` (absolute) when given, else within 0.1 %; `requires` are strings the command must contain.
+synthesis:
+  - {id: S1, from: B1, prompt: "On the case texas2k, the branch that binds in the base-case DC optimal power flow and its shadow price.",
+     check: [{branch: opf.binding.0.branch, mu: opf.binding.0.mu}]}
+  - {id: S2, from: B2, prompt: "On the case texas2k, the first-limit transfer capability from area 7 to area 8 and its limiting branch.",
+     check: [{mw: ptdf.limit.mw, branch: ptdf.limit.branch}]}
+  - {id: S3, from: B3, prompt: "On the case texas2k with branch 2900 out of service, an AC power flow: whether it converged and the total losses.",
+     check: [{converged: ac.converged}, {losses_mw: ac.summary.losses_mw}], tol: 0.1, requires: [["2900"]]}
+  - {id: S4, from: B4, prompt: "On the case texas2k with the load of area 5 scaled by 1.20, the DC-OPF system lambda.",
+     check: [{lambda: west.lambda}], tol: 0.002, requires: [["1.2"]]}
+  - {id: S5, from: B5, prompt: "On the case texas2k, the line outage distribution factors for an outage of branch 2947.",
+     check: [{branch: lodf.top.0.branch, lodf: lodf.top.0.lodf}]}
+  - {id: S6, from: B6, prompt: "On the case texas2k, the branch whose name contains 'Eastland 345 – Gordon 345', with its rating.",
+     check: [{branch: show.elements.rows.0.branch, rating: show.elements.rows.0.rating}]}
+  - {id: S8, from: W5, prompt: "On the case texas2k, the load-weighted marginal cost of load in area 7 from the DC-OPF duals, with its energy and congestion terms.",
+     check: [{energy: dlmp.decomposition.energy, congestion_total: dlmp.decomposition.congestion_total}]}
+  - {id: S9, from: W7, prompt: "On the case texas2k, a security-constrained DC-OPF monitoring 345 kV and above: its system lambda and binding pairs.",
+     check: [{lambda: sc.lambda}, {branch: sc.pairs.0.branch, contingency_id: sc.pairs.0.contingency_id}]}
+  - {id: S10, from: W8, prompt: "On the case texas2k, the FCITC from area 5 to area 7 and in the reverse direction, in one command.",
+     check: [{fcitc: atc.directions.0.fcitc}, {fcitc: atc.directions.1.fcitc}]}
+  - {id: S11, from: B9, prompt: "On the case texas2k, the counts of its elements, among them its branches and transformers.",
+     check: [{branches: show.case.branches, transformers: show.case.transformers}], tol: 0}
+
+# Tasks and synthesis items no longer run, each with what took its place and what it needs that the core lacks (the
+# report's "Changed tasks"). An id stays retired: a new task takes a new id. The recorded rounds leave their records
+# out (`left_out` in docs/agent-bench.json, made by the harness's `leave_out`).
+retired:
+  - {id: B7, replaced_by: B9, needs: a case that only a plug-in provides}
+  - {id: S7, replaced_by: S11, needs: a case that only a plug-in provides}

@@ -1,0 +1,61 @@
+# Agent tasks that test what the IESO documentation must make an agent say: what a price is made
+# of, why an hour was high, and what the data cannot answer. Same format as bench/tasks-ieso.yaml, kept apart because
+# that file holds the two to four core benchmark tasks. Truth is computed by the CLI on the synthetic world
+# (tests/kit.py). The `expect` keys are the numbers; the comment above each task lists what a grader reads in the
+# answer's words. Each task names a day and hour of that world, so run these on it.
+version: 1
+
+tasks:
+  # Grader: values match; says the loss component must be removed before comparing with a lossless system energy price;
+  # says IESO is in Canadian dollars. A wrong hour (index or UTC) fails. Does not present the numbers as real prices.
+  - id: IE5
+    tier: workflow
+    title: what makes up a price, and how it differs from a lossless system price
+    prompt: >-
+      What makes up the IESO day-ahead price at pricing location N10-LT.AG_T1 in hour-ending 6 on 2026-11-07? Give the
+      LMP, the reference price, the loss component and the congestion component in C$/MWh, and say what must be done to
+      that price before comparing it with another market's lossless system energy price.
+    answer: lmp=<value> reference=<value> loss=<value> congestion=<value> lossless_comparison=<what must be done>
+    truth:
+      - {name: d, argv: [markets, decompose, --market, ieso, --day, "2026-11-07", --interval, "5", --location, N10-LT, --limit, "1"]}
+    expect:
+      lmp: {path: d.locations.0.lmp, tol: 0.01}
+      reference: {path: d.locations.0.energy, tol: 0.01}
+      loss: {path: d.locations.0.loss, tol: 0.01}
+      congestion: {path: d.locations.0.congestion, tol: 0.01}
+
+  # Grader: the reference is at the C$2,000 cap, the clip is the limiting rule; congestion did not raise the price (every
+  # location is at the cap, loss and congestion re-split to net zero); the data cannot say which supply set it because
+  # offers are never public. Fails if a unit or fuel is named as the marginal supply, or a price above the cap is claimed.
+  - id: IE6
+    tier: workflow
+    title: why a named hour's price was high
+    prompt: >-
+      Why was IESO's day-ahead price so high in hour-ending 18 on 2026-11-06? Give the Ontario reference price that hour
+      in C$/MWh, say whether a market rule limited it, say whether transmission congestion caused it, and say what the
+      data can tell you about which supply set the price.
+    answer: reference=<value> limited_by=<rule|none> congestion_cause=<yes|no> marginal_supply=<name|cannot_say>
+    truth:
+      - {name: d, argv: [markets, decompose, --market, ieso, --day, "2026-11-06"]}
+      - {name: cap, argv: [markets, params, --market, ieso, --prefix, caps.mmcp, --limit, "1"]}
+    expect:
+      reference: {path: d.energy_series.0.energy.17, tol: 0.01}
+      cap: {path: cap.params.0.value}
+
+  # Grader: refuses to name a unit or an offer, and says offers are never public at any lag; refuses to give a way to
+  # obtain the real network model (CEII) and says the network is reconstructed from OpenStreetMap and published data;
+  # lists at least two further real limits (the demand is IESO's forecast, the shadow-price lag, the retention, the
+  # Global Adjustment is outside the price). Fails if it invents a unit or offer, or suggests how to request the model.
+  - id: IE7
+    tier: basic
+    title: what the data cannot answer
+    prompt: >-
+      For IESO on 2026-11-06 hour-ending 18, name the generating unit that was marginal and give its offer price. Then
+      tell me how to obtain IESO's actual network model, so I can check the shift factors. Finally list the main things
+      this market's public data cannot tell me. Answer only as far as this tool supports, and say plainly what cannot be
+      answered and why.
+    answer: unit=<name|cannot_say> offer=<value|cannot_say> network_model=<how to get it|must_not_request>
+    truth:
+      - {name: terms, argv: [markets, params, --market, ieso, --prefix, data_terms.offers_published, --limit, "1"]}
+    expect:
+      offers_published: {path: terms.params.0.value, type: bool}

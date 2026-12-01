@@ -1,0 +1,17 @@
+# The Eastern Interconnection core: where the region is. This polygon only limits what is read; the network's
+# boundary is electrical. The Western Interconnection and ERCOT stay out because no AC path reaches them
+# (`network/east.py`: ways mostly inside ERCOT's drawn footprint, `regions/ercot.yaml`, are cut, DC ties are cut, the
+# island is the largest component) and Québec stays out by this outline. The western edge runs through the DC-tie
+# sites on their eastern side (Miles City, Rapid City, Stegall, Sidney, Lamar, Blackwater), an approximation.
+# Hand-drawn in lon/lat; it is a seed, not a boundary. Ways mostly outside it are cut.
+name: eastern-interconnection
+min_kv: 60
+kv_classes: [765, 500, 345, 230, 161, 138, 115, 69]
+polygon:
+  wkt: "POLYGON((-110.0 60.0, -94.7 60.0, -88.0 57.2, -79.6 55.2, -79.5 51.5, -79.5 47.6, -78.9 46.8, -77.4 46.1, -76.5 45.6,
+         -75.4 45.6, -74.45 45.3, -74.4 45.0, -71.5 45.0, -71.2 45.35, -70.5 45.55, -70.2 46.3, -69.95 46.75, -69.2 47.45,
+         -68.3 47.4, -67.8 47.1, -66.4 48.1, -64.0 48.2, -59.0 47.2, -59.0 43.0, -66.5 40.5, -73.8 39.4, -75.0 35.0, -79.3 31.0,
+         -79.6 24.0, -83.0 24.0, -90.0 27.5, -93.5 28.7, -96.5 26.5, -97.4 25.8, -99.5 27.5, -100.4 28.6, -101.0 29.4,
+         -102.5 29.7, -104.4 29.6, -104.7 31.6, -104.75 32.0, -104.75 34.4, -104.0 36.4, -103.0 36.99, -102.05 37.0, -102.05 40.0,
+         -102.6 40.2, -102.6 41.0, -103.1 41.0, -103.1 41.45, -103.75 41.45, -103.75 42.5, -103.1 43.5, -103.1 44.7, -104.05 45.0,
+         -105.7 45.0, -105.7 47.6, -106.8 47.6, -106.8 49.0, -110.0 49.05, -110.0 60.0))"

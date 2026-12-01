@@ -1,0 +1,3 @@
+Insert Time, Event Start Time, Event End Time, PTID, Resource Name, Requestor (NYISO or TO), Commitment Type, Load Zone of Resource, Commitment Reason, ARR, UOL (of committed resource)/USL(MWh)/POI INJ (MW), MW Committed/LSL(MWh)/POI WDL (MW)
+"05-Nov-2026 09:37","06-Nov-2026 07:00","06-Nov-2026 07:59",1900103,SYNTH HARBOR_ST_3,NYISO, SRE,CENTRL,SYNTH reason,-,310.5,220.0
+"05-Nov-2026 09:37","06-Nov-2026 14:00","06-Nov-2026 16:59",1900103,SYNTH HARBOR_ST_3,NYISO, SRE,CENTRL,SYNTH reason,-,310.5,220.0

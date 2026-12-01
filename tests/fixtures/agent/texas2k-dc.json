@@ -1,0 +1,89 @@
+{
+ "command": "dc",
+ "converged": true,
+ "mode": "dc",
+ "overloads": {
+  "count": 0,
+  "worst": []
+ },
+ "schema_version": 2,
+ "summary": {
+  "dead_buses": 0,
+  "engine": "kernel",
+  "gen_mw": 49775.5,
+  "islands": 1,
+  "load_mw": 49775.5,
+  "losses_mw": 0.0,
+  "max_loading": 81.2,
+  "max_loading_branch": 2631,
+  "max_loading_key": "1688-1799-1",
+  "method": "dc",
+  "rated_branches": 3043,
+  "violations": {
+   "overloads": 0,
+   "voltage": 0
+  }
+ },
+ "top_loaded": [
+  {
+   "branch": 2631,
+   "ckt": "1",
+   "from": 1688,
+   "key": "1688-1799-1",
+   "kv": 345.0,
+   "label": "Fort Worth 16 G0 \u2013 Fort Worth 16 345 #1",
+   "loading": 81.2,
+   "p": 5.1,
+   "rating": 6.27,
+   "to": 1799
+  },
+  {
+   "branch": 2613,
+   "ckt": "1",
+   "from": 1669,
+   "key": "1669-1785-1",
+   "kv": 345.0,
+   "label": "Plano 5 G2 \u2013 Plano 5 345 #1",
+   "loading": 81.1,
+   "p": 9.6,
+   "rating": 11.88,
+   "to": 1785
+  },
+  {
+   "branch": 2476,
+   "ckt": "1",
+   "from": 1617,
+   "key": "1617-1472-1",
+   "kv": 115.0,
+   "label": "Dublin 2 G0 \u2013 Dublin 2 115 #1",
+   "loading": 79.4,
+   "p": 53.5,
+   "rating": 67.48,
+   "to": 1472
+  },
+  {
+   "branch": 2588,
+   "ckt": "1",
+   "from": 1620,
+   "key": "1620-1872-1",
+   "kv": 345.0,
+   "label": "Olney 2 G2 \u2013 Olney 2 345 #1",
+   "loading": 79.4,
+   "p": 60.3,
+   "rating": 76.03,
+   "to": 1872
+  },
+  {
+   "branch": 2470,
+   "ckt": "1",
+   "from": 1609,
+   "key": "1609-1466-1",
+   "kv": 115.0,
+   "label": "Goldthwaite 2 G0 \u2013 Goldthwaite 2 115 #1",
+   "loading": 79.3,
+   "p": 133.9,
+   "rating": 168.7,
+   "to": 1466
+  }
+ ]
+}

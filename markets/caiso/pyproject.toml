@@ -1,0 +1,52 @@
+[project]
+name = "chatlmp-caiso"
+version = "0.1.0"
+description = "Chat LMP market package for CAISO, WEIM and EDAM: dated, cited parameter tables, readers for OASIS files you download yourself, and the CAISO market definition"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]  # the Apache-2.0 text and this package's own NOTICE (credits CAISO)
+dependencies = [
+  "chatlmp==0.1.0",
+  "chatlmp-markets==0.1.0",
+  "numpy",
+  "pandas",
+  "pydantic",
+  "fastapi",
+  "starlette",
+]
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+# The core finds the plug-in through this group (chatlmp-markets' docs/interfaces.md, "Plug-in and registry").
+[project.entry-points."chatlmp.plugins"]
+caiso = "chatlmp_caiso.plugin"
+
+[dependency-groups]
+dev = ["pytest>=8", "jsonschema>=4"]
+
+[tool.uv.sources]
+# Both are members of this repository's uv workspace (markets/*).
+chatlmp = { workspace = true }
+chatlmp-markets = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chatlmp_caiso"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The parameter tables live inside the package (src/chatlmp_caiso/params/); the guide is copied in beside them.
+"docs/guide/caiso.md" = "chatlmp_caiso/docs/guide/caiso.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "real_files: reads your own OASIS downloads from $CHATLMP_CAISO_REAL_FILES and skips with that reason when it is unset; the files stay outside git",
+  "hardening: the agent hardening suites with CAISO's ops registered (real CLI and MCP processes; docs/guide/caiso.md \"Testing\"); `-m 'not hardening'` leaves them out of a quick loop",
+]

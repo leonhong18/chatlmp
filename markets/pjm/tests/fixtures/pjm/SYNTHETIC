@@ -1,0 +1,3 @@
+invented PJM-format fixtures (tests/fixtures/make_fixtures.py); no value is PJM's
+Values, pnode ids, names, stations, interfaces, contingencies, timestamps, title lines and footnotes are invented; only the zone, area and reserve-locale codes (the tariff's) and the model files' posting dates are PJM's.
+The file layouts (file names, column names, date formats, sheet names, section labels, XML structure) follow PJM's posted files. They are kept as format facts, needed only to read the files a user downloads from PJM; no row of a PJM file is reproduced.

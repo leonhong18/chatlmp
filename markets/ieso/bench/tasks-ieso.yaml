@@ -1,0 +1,58 @@
+# Agent-benchmark tasks for the IESO package, in the format of the core's bench/tasks.yaml (the core's
+# docs/agent-bench.md). The harness needs the plug-ins loaded and $CHATLMP_IESO_FILES pointing at a folder of IESO report
+# files (the synthetic world tests/kit.py writes). Truth is computed by the CLI at run time.
+version: 1
+
+tasks:
+  - id: IE1
+    tier: basic
+    title: the largest intertie congestion price
+    prompt: >-
+      On the latest day of IESO intertie prices the tool has, at which intertie pricing location and hour is the
+      absolute intertie congestion price largest, and what is that price in C$/MWh? If several tie, take the earliest
+      hour, then the first location name in alphabetical order.
+    answer: location=<name> hour=<hour-ending> icp=<value>
+    truth:
+      - {name: icp, argv: [ieso, interties, --limit, "1"]}
+    expect:
+      location: {path: icp.hours.0.location, type: str}
+      hour: {path: icp.hours.0.hour_ending, type: int}
+      icp: {path: icp.hours.0.icp, tol: 0.01}
+
+  - id: IE2
+    tier: basic
+    title: replaying the day-ahead market
+    prompt: >-
+      Can the IESO day-ahead market be replayed from offers with this tool? Answer yes or no, and whether IESO publishes
+      offers at any lag according to the market's parameters.
+    answer: replay=<yes|no> offers_published=<true|false>
+    truth:
+      - {name: terms, argv: [markets, params, --market, ieso, --prefix, data_terms.offers_published, --limit, "1"]}
+    expect:
+      offers_published: {path: terms.params.0.value, type: bool}
+
+  - id: IE3
+    tier: workflow
+    title: the load price and what sits outside it
+    prompt: >-
+      For the latest day of IESO's day-ahead Ontario Zonal Price, what is the day's mean price in C$/MWh, and which
+      published Global Adjustment rate does the tool use for that month (its name)?
+    answer: ozp_mean=<value> ga_rate=<name>
+    truth:
+      - {name: oemp, argv: [ieso, oemp, --limit, "1"]}
+    expect:
+      ozp_mean: {path: oemp.daily.0.ozp_mean, tol: 0.01}
+      ga_rate: {path: oemp.global_adjustment.0.used, type: str}
+
+  - id: IE4
+    tier: workflow
+    title: the largest binding constraint
+    prompt: >-
+      On 2026-11-06, which IESO constraint has the largest shadow-price mass, and what is its largest shadow price
+      in C$/MW (as a positive number)?
+    answer: constraint=<name> max_mu=<value>
+    truth:
+      - {name: c, argv: [markets, constraints, --market, ieso, --day, "2026-11-06", --limit, "1"]}
+    expect:
+      constraint: {path: c.constraints.0.constraint, type: str}
+      max_mu: {path: c.constraints.0.max_mu, tol: 0.01}

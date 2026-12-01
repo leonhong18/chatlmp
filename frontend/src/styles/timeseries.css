@@ -1,0 +1,9 @@
+/* Time series tool (tools/timeseries.tsx): the timeline scrubber and the run's progress bar. */
+.ts-date input { width: 9.5em; }
+.ts-progress { height: 3px; margin: 2px 0 6px; background: color-mix(in srgb, var(--m-rule) 70%, transparent); border-radius: 2px; overflow: hidden; }
+.ts-progress i { display: block; height: 100%; background: var(--m-accent); transition: width .3s ease; }
+.ts-scrub { display: flex; align-items: center; gap: 6px; margin: 2px 0 8px; }
+.ts-scrub input[type=range] { flex: 1; min-width: 60px; accent-color: var(--m-accent); }
+.ts-scrub .btn.icon { padding: 3px 6px; display: inline-flex; align-items: center; }
+.ts-when { font: 12px var(--m-data); color: var(--m-fg); white-space: nowrap; min-width: 9.5em; text-align: right; }
+.ts-src, .ts-foot { margin-top: 6px; line-height: 1.45; }

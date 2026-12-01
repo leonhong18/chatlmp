@@ -1,0 +1,70 @@
+# Agent benchmark tasks for the shared market method, in the core's format (the core's bench/tasks.yaml header documents
+# every field; its scripts/agent_bench.py runs them). Ground truth is never written here: `truth` lists the CLI runs
+# whose JSON holds it.
+#
+# They run on the synthetic markets `fx_full` and `fx_bare` (tests/fixtures), so the file needs no market package or
+# real data. Export these for the subject and the harness:
+#   CHATLMP_PLUGINS=chatlmp_markets.plugin,fx_mkt_full,fx_mkt_bare   PYTHONPATH=<repository root>/markets/common/tests/fixtures
+# Each market package adds its own tasks in bench/tasks-<market>.yaml.
+
+version: 1
+
+system: >-
+  You are an autonomous agent with only a shell. A command-line tool named `chatlmp` is on your PATH and you
+  have never used it. Learn it from its own help (`chatlmp --help`, `chatlmp commands`,
+  `chatlmp <command> --help`, `chatlmp schema <command>`) and use it to answer the question. Do not search
+  for source code or documentation files: use only what the tool prints. Your working directory is empty and you
+  may write files there. Work until you have the answer, then end your final message with the requested ANSWER
+  line.
+
+tasks:
+  - id: MK1
+    tier: basic
+    title: the constraint a penalty priced
+    prompt: >-
+      In the market fx_full on 2026-01-05, which binding constraint carries the most shadow-price mass, and on how
+      many intervals of that day was any constraint's shadow price set by a penalty band rather than by redispatch?
+    answer: constraint=<id> penalty_rows=<count>
+    truth:
+      - {name: cons, argv: [markets, constraints, --market, fx_full, --day, "2026-01-05"]}
+    expect:
+      constraint: {path: cons.constraints.0.constraint, type: str}
+      penalty_rows: {path: cons.penalty_priced_rows, type: int}
+
+  - id: MK2
+    tier: workflow
+    title: reading a price's parts against its reference
+    prompt: >-
+      In the market fx_full, does the day 2026-01-05 pass the exact decomposition of its published prices, and what
+      is the kind of reference (bus or weights) that area's day-ahead energy price is against?
+    answer: ok=<true|false> reference=<bus|weights>
+    truth:
+      - {name: dec, argv: [markets, decompose, --market, fx_full, --day, "2026-01-05", --limit, "1"]}
+      - {name: brief, argv: [markets, guide, --market, fx_full]}
+    expect:
+      ok: {path: dec.ok, type: bool}
+      reference: {path: brief.market.references.0.day_ahead.kind, type: str}
+
+  - id: MK3
+    tier: workflow
+    title: what terms code a result names
+    prompt: >-
+      What terms code does the result of fx_full's exact decomposition on 2026-01-05 name?
+    answer: terms_code=<code>
+    truth:
+      - {name: dec, argv: [markets, decompose, --market, fx_full, --day, "2026-01-05", --limit, "1"]}
+    expect:
+      terms_code: {path: dec.provenance.terms.0, type: str}
+
+  - id: MK4
+    tier: recovery
+    title: a market with no data is refused, and says why
+    prompt: >-
+      Run the exact decomposition of published prices for the market fx_bare. If it cannot be done, report the error
+      code the tool gives and the data member its package would have to provide.
+    answer: code=<error code> needs=<member>
+    truth:
+      - {name: refused, argv: [markets, decompose, --market, fx_bare]}
+    expect:
+      code: {path: refused.error.code, type: str}
+      needs: {path: refused.error.details.needs, type: str}

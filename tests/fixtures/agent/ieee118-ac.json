@@ -1,0 +1,180 @@
+{
+ "command": "ac",
+ "converged": true,
+ "diagnostics": {
+  "message": "converged",
+  "q_limited": 6
+ },
+ "mode": "ac",
+ "overloads": {
+  "count": 0,
+  "worst": []
+ },
+ "schema_version": 2,
+ "summary": {
+  "dead_buses": 0,
+  "engine": "kernel",
+  "gen_mw": 4374.5,
+  "islands": 1,
+  "iterations": 6,
+  "load_mw": 4242.0,
+  "losses_mw": 132.5,
+  "max_loading": null,
+  "max_loading_branch": null,
+  "max_loading_key": null,
+  "method": "newton",
+  "rated_branches": 0,
+  "violations": {
+   "overloads": 0,
+   "voltage": 0
+  }
+ },
+ "top_loaded": [
+  {
+   "branch": 8,
+   "ckt": "1",
+   "from": 9,
+   "key": "9-10-1",
+   "kv": 345.0,
+   "label": "Bequine   V1 \u2013 Breed     V1 #1",
+   "loading": null,
+   "p": -445.3,
+   "rating": 0.0,
+   "to": 10
+  },
+  {
+   "branch": 6,
+   "ckt": "1",
+   "from": 8,
+   "key": "8-9-1",
+   "kv": 345.0,
+   "label": "Olive     V1 \u2013 Bequine   V1 #1",
+   "loading": null,
+   "p": -440.6,
+   "rating": 0.0,
+   "to": 9
+  },
+  {
+   "branch": 7,
+   "ckt": "1",
+   "from": 8,
+   "key": "8-5-1",
+   "kv": 345.0,
+   "label": "Olive     V1 \u2013 Olive     V2 #1",
+   "loading": null,
+   "p": 338.4,
+   "rating": 0.0,
+   "to": 5
+  },
+  {
+   "branch": 50,
+   "ckt": "1",
+   "from": 38,
+   "key": "38-37-1",
+   "kv": 345.0,
+   "label": "EastLima  V1 \u2013 EastLima  V2 #1",
+   "loading": null,
+   "p": 243.7,
+   "rating": 0.0,
+   "to": 37
+  },
+  {
+   "branch": 35,
+   "ckt": "1",
+   "from": 30,
+   "key": "30-17-1",
+   "kv": 345.0,
+   "label": "Sorenson  V1 \u2013 Sorenson  V2 #1",
+   "loading": null,
+   "p": 231.1,
+   "rating": 0.0,
+   "to": 17
+  }
+ ],
+ "voltage": {
+  "max": [
+   {
+    "bus": 10,
+    "key": "10",
+    "kv": 345.0,
+    "name": "Breed     V1",
+    "va": 35.88,
+    "vm": 1.05
+   },
+   {
+    "bus": 25,
+    "key": "25",
+    "kv": 138.0,
+    "name": "TannrsCk  V2",
+    "va": 28.18,
+    "vm": 1.05
+   },
+   {
+    "bus": 66,
+    "key": "66",
+    "kv": 138.0,
+    "name": "Muskngum  V2",
+    "va": 27.56,
+    "vm": 1.05
+   },
+   {
+    "bus": 9,
+    "key": "9",
+    "kv": 345.0,
+    "name": "Bequine   V1",
+    "va": 28.3,
+    "vm": 1.0429
+   },
+   {
+    "bus": 80,
+    "key": "80",
+    "kv": 138.0,
+    "name": "CabinCrk  V2",
+    "va": 29.0,
+    "vm": 1.04
+   }
+  ],
+  "min": [
+   {
+    "bus": 76,
+    "key": "76",
+    "kv": 138.0,
+    "name": "Darrah    V2",
+    "va": 21.8,
+    "vm": 0.943
+   },
+   {
+    "bus": 53,
+    "key": "53",
+    "kv": 138.0,
+    "name": "Wooster   V2",
+    "va": 14.44,
+    "vm": 0.946
+   },
+   {
+    "bus": 118,
+    "key": "118",
+    "kv": 138.0,
+    "name": "WHuntngd  V2",
+    "va": 21.95,
+    "vm": 0.9494
+   },
+   {
+    "bus": 55,
+    "key": "55",
+    "kv": 138.0,
+    "name": "Wagenhls  V2",
+    "va": 15.06,
+    "vm": 0.952
+   },
+   {
+    "bus": 107,
+    "key": "107",
+    "kv": 138.0,
+    "name": "Reusens   V2",
+    "va": 17.58,
+    "vm": 0.952
+   }
+  ]
+ }
+}

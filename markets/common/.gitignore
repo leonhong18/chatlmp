@@ -1,0 +1,9 @@
+# The package suite's sandbox (tests/conftest.py) and local caches: never in git
+/sandbox/
+/build/
+/dist/
+*.egg-info/
+.hypothesis/
+.cache/
+# MATPOWER's IEEE 118 case: fetched on demand, never committed (tests/fixtures/case118/README.md)
+/tests/fixtures/case118/case118.m

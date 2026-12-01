@@ -1,0 +1,86 @@
+{
+ "command": "ptdf",
+ "limit": {
+  "branch": null,
+  "key": null,
+  "label": null,
+  "mw": null,
+  "skipped_overloaded": 0
+ },
+ "max_abs": 1.0,
+ "schema_version": 2,
+ "sink": {
+  "id": "80",
+  "kind": "bus",
+  "label": "CabinCrk  V2",
+  "n_buses": 1
+ },
+ "source": {
+  "id": "10",
+  "kind": "bus",
+  "label": "Breed     V1",
+  "n_buses": 1
+ },
+ "top": [
+  {
+   "base_flow": -450.0,
+   "branch": 6,
+   "ckt": "1",
+   "from": 8,
+   "key": "8-9-1",
+   "kv": 345.0,
+   "label": "Olive     V1 \u2013 Bequine   V1 #1",
+   "ptdf": -1.0,
+   "rating": 0.0,
+   "to": 9
+  },
+  {
+   "base_flow": -450.0,
+   "branch": 8,
+   "ckt": "1",
+   "from": 9,
+   "key": "9-10-1",
+   "kv": 345.0,
+   "label": "Bequine   V1 \u2013 Breed     V1 #1",
+   "ptdf": -1.0,
+   "rating": 0.0,
+   "to": 10
+  },
+  {
+   "base_flow": 84.5,
+   "branch": 36,
+   "ckt": "1",
+   "from": 8,
+   "key": "8-30-1",
+   "kv": 345.0,
+   "label": "Olive     V1 \u2013 Sorenson  V1 #1",
+   "ptdf": 0.7291,
+   "rating": 0.0,
+   "to": 30
+  },
+  {
+   "base_flow": 60.5,
+   "branch": 103,
+   "ckt": "1",
+   "from": 65,
+   "key": "65-68-1",
+   "kv": 345.0,
+   "label": "Muskngum  V1 \u2013 Sporn     V1 #1",
+   "ptdf": 0.6449,
+   "rating": 0.0,
+   "to": 68
+  },
+  {
+   "base_flow": -57.2,
+   "branch": 125,
+   "ckt": "1",
+   "from": 68,
+   "key": "68-81-1",
+   "kv": 345.0,
+   "label": "Sporn     V1 \u2013 Kanawha   V1 #1",
+   "ptdf": 0.5992,
+   "rating": 0.0,
+   "to": 81
+  }
+ ]
+}

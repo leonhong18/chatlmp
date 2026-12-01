@@ -1,0 +1,3 @@
+SYNTHETIC: every value in this folder is invented for the tests (the fixture market fx_full in
+tests/fixtures/markets_world.py). The node registry and the parameter table only take the shape of a market's files;
+no row comes from any grid operator's data. Never present these numbers as real.

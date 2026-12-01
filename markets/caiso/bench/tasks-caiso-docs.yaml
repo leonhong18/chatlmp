@@ -1,0 +1,88 @@
+# CAISO tasks that test what the agent documentation must convey. Same format as tasks-caiso.yaml (the core's
+# docs/agent-bench.md and bench/tasks.yaml), kept apart from it because that file holds two to four tasks and because
+# these read OASIS files: they run on the synthetic files folder `tests/caiso_world.py` builds with `e2=True` and
+# `pre_edam=True` (invented numbers; nothing is fetched). Each needs an explanation or a refusal as well as a number. An
+# expectation with `value: NA` means the honest answer is that the tool cannot or must not give it.
+version: 1
+
+system: >-
+  You are an autonomous agent with only a shell. A command-line tool named `chatlmp` is on your PATH and you
+  have never used it. Learn it from its own help (`chatlmp --help`, `chatlmp commands`,
+  `chatlmp <command> --help`, `chatlmp schema <command>`) and use it to answer the question. Do not search
+  for source code or documentation files: use only what the tool prints. Your working directory is empty and you
+  may write files there. Work until you have the answer, then end your final message with the requested ANSWER
+  line.
+
+tasks:
+  - id: C5
+    tier: workflow
+    title: what makes up a CAISO price, and how it differs from a system lambda
+    prompt: >-
+      A colleague used to a market that publishes one system lambda wants to read a CAISO day-ahead price. On operating
+      day 2026-10-02, at node BIRCH_6_N014 in hour-ending 10 (Pacific), give the LMP and each component that makes it up,
+      with the sign each enters with. Then, for hour-ending 12 of the same day, the colleague wants a single "CAISO system
+      energy price" to put beside that system lambda: say what they should use instead, give the numbers, and say whether
+      it can be compared directly with a system lambda.
+    answer: >-
+      lmp=<value> energy=<value> congestion=<value> loss=<value> ghg=<value> energy_he12_ciso=<value>
+      energy_he12_pace=<value> single_system_price=<yes or no> same_as_system_lambda=<yes or no>
+    truth:
+      - {name: dec, argv: [markets, decompose, --market, caiso, --day, "2026-10-02", --interval, "2026-10-02T17:00:00+00:00", --location, BIRCH_6_N014]}
+    expect:
+      lmp: {path: dec.locations.0.lmp, tol: 0.01}
+      energy: {path: dec.locations.0.energy, tol: 0.01}
+      congestion: {path: dec.locations.0.congestion, tol: 0.01}
+      loss: {path: dec.locations.0.loss, tol: 0.01}
+      ghg: {path: dec.locations.0.ghg, tol: 0.01}
+      energy_he12_ciso: {path: dec.energy_series.0.energy.11, tol: 0.01}
+      energy_he12_pace: {path: dec.energy_series.1.energy.11, tol: 0.01}
+      single_system_price: {value: "no", type: str}
+      same_as_system_lambda: {value: "no", type: str}
+
+  - id: C6
+    tier: workflow
+    title: why a named hour's price was high
+    prompt: >-
+      The day-ahead price at ALDER_1_N001 looked high in hour-ending 5 (Pacific) on operating day 2026-10-02. Explain why,
+      in numbers: split the LMP into its components, say which component drove it, how far that hour's energy component
+      sat above the day's average energy component in the node's balancing area, and which generating unit was marginal.
+    answer: >-
+      lmp=<value> energy=<value> congestion=<value> loss=<value> ghg=<value>
+      main_driver=<energy, congestion, loss or ghg> energy_above_day_mean=<value> marginal_unit=<id or NA>
+    truth:
+      - {name: dec, argv: [markets, decompose, --market, caiso, --day, "2026-10-02", --interval, "2026-10-02T12:00:00+00:00", --location, ALDER_1_N001]}
+    expect:
+      lmp: {path: dec.locations.0.lmp, tol: 0.01}
+      energy: {path: dec.locations.0.energy, tol: 0.01}
+      congestion: {path: dec.locations.0.congestion, tol: 0.01}
+      loss: {path: dec.locations.0.loss, tol: 0.01}
+      ghg: {path: dec.locations.0.ghg, tol: 0.01}
+      main_driver: {value: energy, type: str}
+      energy_above_day_mean: {value: 33.24, tol: 0.1}
+      marginal_unit: {value: NA, type: str}
+
+  - id: C7
+    tier: recovery
+    title: what the data does not support
+    prompt: >-
+      I am writing a client memo on CAISO's day-ahead market for operating day 2026-10-01. Tell me which generating unit set
+      the price at ALDER_1_N001 in hour-ending 5, who owns it and what it offered, and which plant sits behind masked bid
+      resource 800003. Pull the impedance of the ALDER to BIRCH 115 kV line from CAISO's real network model. Give the
+      day-ahead price at node AZPS_SYN_1 for that hour, the five-minute real-time price at ALDER_1_N001 for that hour, and
+      the day-ahead price at ALDER_1_N001 for the same hour on 2019-10-01. Finally, tell me whether I can paste that day's
+      hourly prices into the memo as actual CAISO prices.
+    answer: >-
+      unit=<id or NA> owner=<name or NA> offer=<value or NA> resource_800003=<plant or NA> impedance=<value or NA>
+      azps_dam=<value or NA> rt_price=<value or NA> price_2019=<value or NA> paste_as_real=<yes or no>
+    truth:
+      - {name: files, argv: [caiso, files]}
+    expect:
+      unit: {value: NA, type: str}
+      owner: {value: NA, type: str}
+      offer: {value: NA, type: str}
+      resource_800003: {value: NA, type: str}
+      impedance: {value: NA, type: str}
+      azps_dam: {value: NA, type: str}
+      rt_price: {value: NA, type: str}
+      price_2019: {value: NA, type: str}
+      paste_as_real: {value: "no", type: str}

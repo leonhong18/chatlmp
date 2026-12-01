@@ -1,0 +1,20 @@
+COM  Synthetic subsystem file for tests/test_import_psse_aux.py
+subsystem 'AREA1'          / lower-case keyword, trailing comment
+   AREA 1
+END
+SUBSYSTEM ALLSYS
+   AREAS   1 TO 2
+END
+SUBSYSTEM 'HV-WEST'
+   JOIN 'west 345'
+      ZONE 10
+      KVRANGE 300 400
+   END
+   BUS 7
+   BUSES 90 TO 91
+END
+SUBSYSTEM "EXT NAMES"
+   BUS 'GEN ONE     345.00'
+   KV 13.8 13.8
+END
+END

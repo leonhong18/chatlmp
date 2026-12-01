@@ -1,0 +1,46 @@
+ac-dc-meshed/: PyPSA's own example network, the CSV folder at
+https://github.com/PyPSA/PyPSA/tree/v1.2.4/examples/networks/ac-dc-meshed/ac-dc-meshed
+(PyPSA v1.2.4; © PyPSA Contributors, CC-BY-4.0 per the repository's REUSE.toml for examples/**.csv). Unmodified. Nine buses (three on DC), seven lines, four links, six generators and six loads over ten hourly
+snapshots.
+SHA-256:
+  cfa7203d1d06a5fb81ef1b6376e7e67d74298b1bb783157ce76d40c60d89ebc3  buses.csv
+  7304e8464c7bc2466260a422c5ff6a2b69957f1d72e06beeb3c56109c2abffec  carriers.csv
+  6925d47fdc5ba5d7c00017e753b2e25009fac280a244aebdc22bfc97c1195245  generators-p_max_pu.csv
+  ef3e86a662d1043c051602949b5800d88d8f72c2bc2bde090650cba9c0058382  generators.csv
+  60a348df5f22f45ee920c61518694e0badd8f1545e16117d1a2d3e285e94969b  global_constraints.csv
+  29cce6bc736de708571a793b8f3aa76256acfc5780c0a10aafbee44fbc8a38be  investment_periods.csv
+  c9c3c4fb3f199a208f347ac830d2a5d11acfd5d3171fa1e0af44de706ee43b44  lines.csv
+  b569e43fcfcb9db4c13afb92b1fee5e3ff42ec2e668f3dc93c2ef2124d2c2a61  links.csv
+  6e70ab676bf18cd15151cc695754c2d891b3da8bfcf380913af40c19c8011121  loads-p_set.csv
+  3eb18ecf87aa4a4ef5d6f92878ae07b4861095e4a7fe44bfa2abc6e48c2c1bbe  loads.csv
+  1394314f6a18c40d5f73bf0be5dfc3ca2607ad559b042f0148f7906442bb9f42  network.csv
+  b583a7f948172235802dcda34c8ef607712cbb46afa724a505d8e42dc3577114  snapshots.csv
+
+storage-hvdc/: PyPSA's own example network, the CSV folder at
+https://github.com/PyPSA/PyPSA/tree/v1.2.4/examples/networks/storage-hvdc/storage-hvdc
+(PyPSA v1.2.4; © PyPSA Contributors, CC-BY-4.0 per the repository's REUSE.toml for examples/**.csv). Unmodified. Six buses, six lines, two links, six units and six storage units over twelve hourly snapshots,
+with no coordinates and capacity to be expanded.
+SHA-256:
+  f84ec94ebfa45ea5875808d07b6e4edeae75c200910f0887be3fe469fbe23aae  buses.csv
+  f67488283bdbdb6534215ced25cfbfefc943e6f09977f41d5973336f88318661  carriers.csv
+  dbc76cc243202e4975767f4803ba474b035f3b2e26028f5d0ec424b433c5587a  generators-p_max_pu.csv
+  50744632a61036f9654a4a338882e62350b695faf4c815b03c9d34ff1851f757  generators.csv
+  60a348df5f22f45ee920c61518694e0badd8f1545e16117d1a2d3e285e94969b  global_constraints.csv
+  29cce6bc736de708571a793b8f3aa76256acfc5780c0a10aafbee44fbc8a38be  investment_periods.csv
+  5561b8ad1a98b5d27f8bf012610e0e9e59ceb7ceae844c6364b87bfeff7312e0  lines.csv
+  0b27515420757fd50e7be008039c211ad5b2f37713c5d82f07d14a350634ecac  links.csv
+  8f63a999843e01ab45f7a0975041e28b36552ddf640466336fdd6871047eab01  loads-p_set.csv
+  44e9cecc0d68a2843880a234af5fb1ec339e5a680ba87e84142b12c726bcdf83  loads.csv
+  301c7d1f2cc159d03573d7a5d5282e2ff51634500532ebe8dd2e7bc232b21da9  network.csv
+  8762e33aab1e4813192a33928148c96b5ec748ba817e7808b4c27ab73af67f51  snapshots.csv
+  e78ed0f79bff41f464b65d99b7894a435bae590347f910bce7d3f440c66bd473  storage_units-inflow.csv
+  5cce35ceb70bd07d7f9d093b151698a0356105e981915e568159ffba1c486077  storage_units-state_of_charge_set.csv
+  27add21f22a4d426f55703e992051077ceb6a3a7654340ab4753da22953089c2  storage_units.csv
+
+tests/test_pypsa_io.py imports both as uploads. scigrid-de (0.8 MB) is fetched instead:
+uv run python -I scripts/fetch_test_models.py pypsa
+
+Licence: these files are PyPSA's example data, which its REUSE.toml licenses under the Creative Commons Attribution
+4.0 International licence (CC-BY-4.0), https://creativecommons.org/licenses/by/4.0/ ("SPDX-FileCopyrightText =
+PyPSA Contributors"). They are redistributed here unmodified, as test fixtures, with this attribution. PyPSA's code
+is MIT ("Copyright (c) 2015-2026 PyPSA contributors"); none of its code is copied here.

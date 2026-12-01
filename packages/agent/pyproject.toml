@@ -1,0 +1,43 @@
+[project]
+name = "chatlmp-agent"
+version = "0.1.0"
+description = "Chat LMP's agent layer: the command registry, the CLI, the MCP server, jobs, runs, sweeps and tuning"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "chatlmp-solver==0.1.0",
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "pydantic>=2.7",
+  "pyarrow>=17",
+  "duckdb>=1.0",
+  "pyyaml>=6",
+]
+# No console script here: the `chatlmp` command is declared once, by the `chatlmp` distribution (the repository's
+# pyproject.toml), so two packages never own one file. Installed alone, the CLI is `python -m chatlmp.agent`.
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "jsonschema>=4.18",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# one portion of the `chatlmp` namespace (PEP 420): no chatlmp/__init__.py
+packages = ["src/chatlmp"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }]  # rebuild on a code change (the solver's says why)
+
+[tool.uv.sources]
+chatlmp-solver = { workspace = true }

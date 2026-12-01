@@ -1,0 +1,180 @@
+{
+ "command": "ac",
+ "converged": true,
+ "diagnostics": {
+  "message": "converged",
+  "q_limited": 65
+ },
+ "mode": "ac",
+ "overloads": {
+  "count": 0,
+  "worst": []
+ },
+ "schema_version": 2,
+ "summary": {
+  "dead_buses": 0,
+  "engine": "kernel",
+  "gen_mw": 50819.6,
+  "islands": 1,
+  "iterations": 8,
+  "load_mw": 49775.5,
+  "losses_mw": 1044.1,
+  "max_loading": 83.2,
+  "max_loading_branch": 891,
+  "max_loading_key": "1700-495-1",
+  "method": "newton",
+  "rated_branches": 3043,
+  "violations": {
+   "overloads": 0,
+   "voltage": 0
+  }
+ },
+ "top_loaded": [
+  {
+   "branch": 891,
+   "ckt": "1",
+   "from": 1700,
+   "key": "1700-495-1",
+   "kv": 115.0,
+   "label": "Troy 2 G0 \u2013 Troy 2 115 #1",
+   "loading": 83.2,
+   "p": 9.3,
+   "rating": 12.84,
+   "to": 495
+  },
+  {
+   "branch": 2616,
+   "ckt": "1",
+   "from": 1672,
+   "key": "1672-1786-1",
+   "kv": 345.0,
+   "label": "Dallas 10 G0 \u2013 Dallas 10 345 #1",
+   "loading": 82.6,
+   "p": 3.8,
+   "rating": 5.18,
+   "to": 1786
+  },
+  {
+   "branch": 2407,
+   "ckt": "1",
+   "from": 1532,
+   "key": "1532-1427-1",
+   "kv": 115.0,
+   "label": "Lewisville 3 G0 \u2013 Lewisville 3 115 #1",
+   "loading": 82.5,
+   "p": 2.5,
+   "rating": 3.3,
+   "to": 1427
+  },
+  {
+   "branch": 2617,
+   "ckt": "1",
+   "from": 1673,
+   "key": "1673-1786-1",
+   "kv": 345.0,
+   "label": "Dallas 10 G1 \u2013 Dallas 10 345 #1",
+   "loading": 82.5,
+   "p": 5.7,
+   "rating": 7.9,
+   "to": 1786
+  },
+  {
+   "branch": 2470,
+   "ckt": "1",
+   "from": 1609,
+   "key": "1609-1466-1",
+   "kv": 115.0,
+   "label": "Goldthwaite 2 G0 \u2013 Goldthwaite 2 115 #1",
+   "loading": 81.6,
+   "p": 133.9,
+   "rating": 168.7,
+   "to": 1466
+  }
+ ],
+ "voltage": {
+  "max": [
+   {
+    "bus": 345,
+    "key": "345",
+    "kv": 115.0,
+    "name": "Denton 2 115",
+    "va": -19.17,
+    "vm": 1.049
+   },
+   {
+    "bus": 344,
+    "key": "344",
+    "kv": 115.0,
+    "name": "Denton 115",
+    "va": -19.66,
+    "vm": 1.0483
+   },
+   {
+    "bus": 1985,
+    "key": "1985",
+    "kv": 345.0,
+    "name": "Crosbyton 345",
+    "va": 14.49,
+    "vm": 1.044
+   },
+   {
+    "bus": 1445,
+    "key": "1445",
+    "kv": 115.0,
+    "name": "Fluvanna 2 115",
+    "va": 16.36,
+    "vm": 1.041
+   },
+   {
+    "bus": 1821,
+    "key": "1821",
+    "kv": 345.0,
+    "name": "Westhoff 345",
+    "va": -15.12,
+    "vm": 1.0406
+   }
+  ],
+  "min": [
+   {
+    "bus": 34,
+    "key": "34",
+    "kv": 115.0,
+    "name": "Little Elm 115",
+    "va": -17.62,
+    "vm": 0.9701
+   },
+   {
+    "bus": 969,
+    "key": "969",
+    "kv": 115.0,
+    "name": "Schertz 115",
+    "va": -23.37,
+    "vm": 0.9715
+   },
+   {
+    "bus": 343,
+    "key": "343",
+    "kv": 115.0,
+    "name": "North Richland Hills 2 115",
+    "va": -16.26,
+    "vm": 0.9727
+   },
+   {
+    "bus": 95,
+    "key": "95",
+    "kv": 115.0,
+    "name": "Balch Springs 115",
+    "va": -17.03,
+    "vm": 0.9732
+   },
+   {
+    "bus": 972,
+    "key": "972",
+    "kv": 115.0,
+    "name": "Seguin 115",
+    "va": -23.0,
+    "vm": 0.9734
+   }
+  ]
+ }
+}

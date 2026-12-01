@@ -1,0 +1,5 @@
+aggregate,node,weight,effective_from,effective_to,source
+WESTERN HUB,N02,0.4,2025-01-01,,synthetic
+WESTERN HUB,N03,0.3,2025-01-01,,synthetic
+WESTERN HUB,N04,0.2,2025-01-01,,synthetic
+WESTERN HUB,N05,0.1,2025-01-01,,synthetic

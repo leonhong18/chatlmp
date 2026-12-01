@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written CGMES 2.4.15 TP profile for tiny_EQ.xml: A1 and A2 share a TopologicalNode (closed breaker),
+     A3 is its own node (open breaker). -->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cim="http://iec.ch/TC57/2013/CIM-schema-cim16#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#">
+  <md:FullModel rdf:about="urn:uuid:7f0e0000-0000-4000-8000-00000000e002">
+    <md:Model.profile>http://entsoe.eu/CIM/Topology/4/1</md:Model.profile>
+  </md:FullModel>
+  <cim:TopologicalNode rdf:ID="_tnA">
+    <cim:IdentifiedObject.name>ALPHA110</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_bv110"/>
+    <cim:TopologicalNode.ConnectivityNodeContainer rdf:resource="#_vlA110"/>
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_tnA3">
+    <cim:IdentifiedObject.name>ALPHA110-3</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_bv110"/>
+    <cim:TopologicalNode.ConnectivityNodeContainer rdf:resource="#_vlA110"/>
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_tnB">
+    <cim:IdentifiedObject.name>BETA110</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_bv110"/>
+    <cim:TopologicalNode.ConnectivityNodeContainer rdf:resource="#_vlB110"/>
+  </cim:TopologicalNode>
+  <cim:TopologicalNode rdf:ID="_tnC">
+    <cim:IdentifiedObject.name>BETA20</cim:IdentifiedObject.name>
+    <cim:TopologicalNode.BaseVoltage rdf:resource="#_bv20"/>
+    <cim:TopologicalNode.ConnectivityNodeContainer rdf:resource="#_vlB20"/>
+  </cim:TopologicalNode>
+  <cim:ConnectivityNode rdf:about="#_cnA1"><cim:ConnectivityNode.TopologicalNode rdf:resource="#_tnA"/></cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:about="#_cnA2"><cim:ConnectivityNode.TopologicalNode rdf:resource="#_tnA"/></cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:about="#_cnA3"><cim:ConnectivityNode.TopologicalNode rdf:resource="#_tnA3"/></cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:about="#_cnB1"><cim:ConnectivityNode.TopologicalNode rdf:resource="#_tnB"/></cim:ConnectivityNode>
+  <cim:ConnectivityNode rdf:about="#_cnC1"><cim:ConnectivityNode.TopologicalNode rdf:resource="#_tnC"/></cim:ConnectivityNode>
+  <cim:Terminal rdf:about="#_t_bbA"><cim:Terminal.TopologicalNode rdf:resource="#_tnA"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_brk12a"><cim:Terminal.TopologicalNode rdf:resource="#_tnA"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_brk12b"><cim:Terminal.TopologicalNode rdf:resource="#_tnA"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_brk13a"><cim:Terminal.TopologicalNode rdf:resource="#_tnA"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_brk13b"><cim:Terminal.TopologicalNode rdf:resource="#_tnA3"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_lineA"><cim:Terminal.TopologicalNode rdf:resource="#_tnA"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_lineB"><cim:Terminal.TopologicalNode rdf:resource="#_tnB"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_tr1"><cim:Terminal.TopologicalNode rdf:resource="#_tnB"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_tr2"><cim:Terminal.TopologicalNode rdf:resource="#_tnC"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_loadA2"><cim:Terminal.TopologicalNode rdf:resource="#_tnA"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_loadA3"><cim:Terminal.TopologicalNode rdf:resource="#_tnA3"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_loadC"><cim:Terminal.TopologicalNode rdf:resource="#_tnC"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_shB"><cim:Terminal.TopologicalNode rdf:resource="#_tnB"/></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_sm"><cim:Terminal.TopologicalNode rdf:resource="#_tnA"/></cim:Terminal>
+</rdf:RDF>

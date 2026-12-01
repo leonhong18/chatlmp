@@ -1,0 +1,62 @@
+# CAISO's agent-benchmark tasks: the core's format (its docs/agent-bench.md and bench/tasks.yaml), run with the core's
+# harness pointed here: `uv run python scripts/agent_bench.py --tasks <this file>`. Ground truth is computed by the CLI at
+# run time; nothing here reads OASIS files, so they need only the package's parameter tables and terms.
+# They ask for what an agent must find from `chatlmp <op> --help` and the ops themselves.
+version: 1
+
+system: >-
+  You are an autonomous agent with only a shell. A command-line tool named `chatlmp` is on your PATH and you
+  have never used it. Learn it from its own help (`chatlmp --help`, `chatlmp commands`,
+  `chatlmp <command> --help`, `chatlmp schema <command>`) and use it to answer the question. Do not search
+  for source code or documentation files: use only what the tool prints. Your working directory is empty and you
+  may write files there. Work until you have the answer, then end your final message with the requested ANSWER
+  line.
+
+tasks:
+  - id: C1
+    tier: basic
+    title: a balancing area's market role on a date
+    prompt: >-
+      In the California ISO's markets, what role did the Portland General Electric balancing authority area (PGE) have
+      on 2026-09-30, and on which day does it enter the day-ahead EDAM market?
+    answer: role=<role> edam_entry=<YYYY-MM-DD>
+    truth:
+      - {name: fp, argv: [caiso, footprint, --on, "2026-09-30", --baa, PGE]}
+    expect:
+      role: {path: fp.areas.0.role, type: str}
+      edam_entry: {path: fp.upcoming.0.day, type: str}
+
+  - id: C2
+    tier: basic
+    title: a dated CAISO market parameter
+    prompt: >-
+      In CAISO's day-ahead market on 2026-11-01, what deployment factor applies to imbalance reserve awards in the
+      deliverability scenarios?
+    answer: factor=<number>
+    truth:
+      - {name: p, argv: [markets, params, --market, caiso, --at, "2026-11-01", --prefix, ir.deployment_factor, --limit, "1"]}
+    expect:
+      factor: {path: p.params.0.value, tol: 0.001}
+
+  - id: C3
+    tier: basic
+    title: the credit line CAISO's terms ask for
+    prompt: >-
+      Chat LMP never downloads from CAISO's OASIS itself: you import files you downloaded. What credit line must
+      accompany any output that shows OASIS content, as Chat LMP states it?
+    answer: credit=<text>
+    truth:
+      - {name: f, argv: [caiso, files]}
+    expect:
+      credit: {path: f.terms.credit, type: str}
+
+  - id: C4
+    tier: basic
+    title: the terms the source is used under
+    prompt: >-
+      Which terms does Chat LMP cite, in a result's provenance, for data from CAISO's OASIS?
+    answer: code="<the terms, as cited>"
+    truth:
+      - {name: f, argv: [caiso, files]}
+    expect:
+      code: {path: f.provenance.terms.0, type: str}

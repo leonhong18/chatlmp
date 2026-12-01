@@ -1,0 +1,6 @@
+/* NYISO's sections. Only tokens the core defines, so a theme applies. */
+.ny-note { margin: 0 0 0.5rem; }
+.ny-missing { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.5rem 0.75rem; border-left: 3px solid var(--m-muted, #888); }
+.ny-cong { font-weight: 600; }
+.ny-ok { color: var(--x-ok, #2a7); }
+.ny-warn { color: var(--x-warn, #c80); }

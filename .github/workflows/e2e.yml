@@ -1,0 +1,136 @@
+# The headless-browser smoke test (tests/e2e/smoke.py) against the dev servers, nightly and on demand (docs/ci.md).
+# A runner has only the public test cases, so it runs the parts of the smoke that need nothing else (a step whose data
+# is absent is skipped and listed in smoke.json).
+name: e2e
+
+on:
+  schedule:
+    # In a public repository GitHub turns a scheduled workflow off after 60 days with no repository activity: the
+    # Actions tab then marks "e2e" disabled, and its "Enable workflow" button turns the nightly run back on.
+    - cron: "17 7 * * *" # 07:17 UTC, nightly
+  workflow_dispatch:
+    inputs:
+      modes:
+        description: "smoke.py modes to run, one process each (e.g. --runs --imports)"
+        type: string
+        default: "--runs --imports"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  UV_VERSION: "0.12.9"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Block ERCOT's hosts
+        # ERCOT allows each report only a few downloads a year: nothing in CI may spend them, by accident or not.
+        run: printf '0.0.0.0 %s\n' ercot.com www.ercot.com mis.ercot.com api.ercot.com apiexplorer.ercot.com sa.ercot.com | sudo tee -a /etc/hosts
+
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          cache-python: true
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: |
+          uv sync --locked
+          npm --prefix frontend ci
+          uv run playwright install --with-deps chromium
+
+      - name: Point the data directory at the runner
+        # a fresh directory on a disposable runner: named as the e2e sandbox, or the smoke refuses its servers
+        # (tests/e2e/sandbox.py, docs/testing.md "The e2e sandbox")
+        run: |
+          echo "CHATLMP_DATA=$RUNNER_TEMP/gs-data" >> "$GITHUB_ENV"
+          echo "CHATLMP_E2E_SANDBOX=$RUNNER_TEMP/gs-data" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/gs-data"
+
+      - name: Restore the public test cases
+        id: cases
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/gs-data/cases
+          key: cases-${{ runner.os }}-${{ hashFiles('scripts/fetch_cases.py', 'scripts/fetch_test_models.py') }}
+
+      - name: Fetch the public test cases
+        if: steps.cases.outputs.cache-hit != 'true'
+        run: |
+          for i in 1 2 3; do
+            uv run python scripts/fetch_cases.py && break
+            [ "$i" = 3 ] && exit 1
+            sleep 60
+          done
+          uv run python scripts/fetch_test_models.py psse pypsa
+
+      - name: Save the public test cases
+        # saved here rather than in a post step, which runs only when the job succeeds: a red run's re-run would
+        # fetch from Drive again
+        if: steps.cases.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/gs-data/cases
+          key: ${{ steps.cases.outputs.cache-primary-key }}
+
+      - name: Start the dev servers
+        run: |
+          scripts/dev > "$RUNNER_TEMP/dev.log" 2>&1 &
+          for _ in $(seq 1 90); do
+            curl -sf http://127.0.0.1:5180/api/health > /dev/null && exit 0
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/dev.log"
+          exit 1
+
+      - name: Smoke
+        env:
+          MODES: ${{ inputs.modes || '--runs --imports' }}
+        run: |
+          [[ "$MODES" =~ ^(--[a-z]+)( --[a-z]+)*$ ]] || { echo "modes must be smoke.py flags, e.g. --runs --imports"; exit 2; }
+          # smoke.py writes smoke.json and its screenshots (PNG) to the git-ignored .smoke-output/, absent from a fresh
+          # checkout; only --refresh-docs, never passed here, writes docs/screenshots/ instead
+          out="$RUNNER_TEMP/smoke"
+          mkdir -p "$out/screenshots" .smoke-output
+          status=0
+          for m in $MODES; do
+            echo "::group::smoke.py $m"
+            rm -f .smoke-output/smoke.json # a mode that stops before writing its own must not pass on the last one's
+            uv run python tests/e2e/smoke.py "$m" || status=1
+            cp .smoke-output/smoke.json "$out/smoke${m}.json" || status=1
+            echo "::endgroup::"
+          done
+          find .smoke-output -maxdepth 1 -name '*.png' -exec cp {} "$out/screenshots/" \;
+          exit $status
+
+      - name: Keep the screenshots, results and server log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-smoke
+          path: |
+            ${{ runner.temp }}/smoke/
+            ${{ runner.temp }}/dev.log
+          retention-days: 14

@@ -1,0 +1,28 @@
+Chat LMP (chatlmp-solver)
+Copyright 2026 Leon Hong
+
+Licensed under the Apache License 2.0 (LICENSE). Besides its code, this package carries only the files in
+chatlmp/bundled/, all of them this project's own work:
+
+- examples/timeseries/texas2k-day.csv: a made-up hourly day for the examples and tests, laid over the area names of
+  Texas2k (ACTIVSg2000), a synthetic grid that Texas A&M University researchers provide "free for commercial or
+  non-commercial use" (cite Birchfield et al., "Grid Structural Characteristics as Validation Criteria for Synthetic
+  Networks", IEEE Trans. Power Systems 32(4), 2017). It holds no part of the case file.
+- approximations.json: this project's approximation-lab results, measured on the public sample and test cases.
+- examples/sweeps/, examples/tune/ and examples/agent-prompts/: this project's own example specs and prompts.
+
+Its code carries two small sets of default values from ERCOT's public website, under ERCOT's Terms of Use
+(https://www.ercot.com/help/terms), item 5:
+
+- the SCOPF's default ancillary-service requirements (chatlmp/engine/reserves.py): the median hourly quantity of each
+  product in ERCOT's 2026 Ancillary Service Plan, a summary computed here, redistributed as an analysis of raw data;
+  ERCOT does not guarantee the accuracy of any such compilations, charts, or analyses;
+- the AS demand-curve parameters (chatlmp/engine/asdc.py): four values reproduced unmodified from ERCOT's posted
+  "AORDC Regression Fit Parameters for RTC+B Go-Live" workbook. Source: ERCOT; they are ERCOT's contents, redistributed
+  unmodified under that item with ERCOT's Terms of Use, at the address above.
+
+Its code also restates a few rules and conventions from ERCOT's Nodal Protocols and posted reports, each cited where it
+is used (for example the SCOPF's default violation prices, from Section 22, Attachment P). No other third-party
+material is in this package. The sample cases (Texas2k, IEEE 118, IEEE 300) are downloaded at
+run time by `chatlmp cases fetch`, each with a SOURCE.txt of its source and terms, and are never shipped with it. Its
+dependencies are installed separately, each under its own licence.

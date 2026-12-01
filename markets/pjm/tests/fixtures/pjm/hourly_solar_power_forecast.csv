@@ -1,0 +1,4 @@
+evaluated_at_utc,evaluated_at_ept,datetime_beginning_utc,datetime_beginning_ept,datetime_ending_utc,datetime_ending_ept,solar_forecast_mwh,solar_forecast_btm_mwh
+7/13/2026 10:00:00 AM,7/13/2026 6:00:00 AM,7/14/2026 4:00:00 AM,7/14/2026 12:00:00 AM,7/14/2026 5:00:00 AM,7/14/2026 1:00:00 AM,10.60,10.70
+7/13/2026 10:00:00 AM,7/13/2026 6:00:00 AM,7/14/2026 5:00:00 AM,7/14/2026 1:00:00 AM,7/14/2026 6:00:00 AM,7/14/2026 2:00:00 AM,11.35,11.45
+7/13/2026 10:00:00 AM,7/13/2026 6:00:00 AM,7/14/2026 6:00:00 AM,7/14/2026 2:00:00 AM,7/14/2026 7:00:00 AM,7/14/2026 3:00:00 AM,12.10,12.20

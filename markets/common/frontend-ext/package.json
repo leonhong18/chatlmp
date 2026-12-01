@@ -1,0 +1,6 @@
+{
+  "name": "chatlmp-markets-ui",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "The Markets view of Chat LMP: a UI extension (CHATLMP_UI_EXT) of the core's frontend; no dependencies of its own"
+}

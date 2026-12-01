@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "release": "2026.12.01",
+  "base_url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/",
+  "assets": {
+    "pjm": {"file": "chatlmp-network-pjm-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-pjm-2026.12.01.tar.gz",
+             "sha256": "4ae88bb7662c1cb49a440b49c9cd9f546b0eed012f9103e5176439ca6bdb78a1", "bytes": 4916774},
+    "miso": {"file": "chatlmp-network-miso-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-miso-2026.12.01.tar.gz",
+             "sha256": "c3fcd4bf3358e274213762ee1a4ef0b7b593cd1f8223db1835995da774b20e06", "bytes": 5241962},
+    "spp": {"file": "chatlmp-network-spp-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-spp-2026.12.01.tar.gz",
+             "sha256": "9322e917fdca33fc88c036e9365df973a2df60b2198febc6de006a3c0ef68bb5", "bytes": 4590004},
+    "nyiso": {"file": "chatlmp-network-nyiso-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-nyiso-2026.12.01.tar.gz",
+             "sha256": "967d12a0485e91023915b824658bfa115660f2b0c2f161a51836b273ee8d9daf", "bytes": 2898557},
+    "caiso": {"file": "chatlmp-network-caiso-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-caiso-2026.12.01.tar.gz",
+             "sha256": "f911ddcd6b0ff66c8bf214718b5df1802d8f6bf520a1e49616d46bec944f435d", "bytes": 3135808},
+    "ieso": {"file": "chatlmp-network-ieso-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-ieso-2026.12.01.tar.gz",
+             "sha256": "aeac1f0deb486777e81c2ce4969536a86254f0a5e115091c80c75fc7dbf38d97", "bytes": 2288385},
+    "east": {"file": "chatlmp-network-east-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-east-2026.12.01.tar.gz",
+             "sha256": "f29f0bb32ca7549bad84025280d307521e346e98a32d41c530fbb476b5100750", "bytes": 5884735},
+    "west": {"file": "chatlmp-network-west-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-west-2026.12.01.tar.gz",
+             "sha256": "a1696f5c19eefe860a54aadc91b510e463f9ac638fed8655ef7802cd9583b9ba", "bytes": 1838963},
+    "ercot": {"file": "chatlmp-network-ercot-2026.12.01.tar.gz", "url": "https://github.com/leonhong18/chatlmp/releases/download/2026.12.01/chatlmp-network-ercot-2026.12.01.tar.gz",
+             "sha256": "dfebecb47fa3942efdcb7e24f13d710dd32a536ba5793df8e742c72d89753ea8", "bytes": 938218}
+  }
+}

@@ -1,0 +1,47 @@
+[project]
+name = "chatlmp-nyiso"
+version = "0.1.0"
+description = "NYISO market package for Chat LMP: dated, cited market parameters, the NYISO market definition, and readers for NYISO's public files you save yourself."
+readme = "docs/guide/nyiso.md"
+requires-python = ">=3.13"
+authors = [{ name = "Leon Hong" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+  "chatlmp==0.1.0",
+  "chatlmp-markets==0.1.0",
+  "numpy",
+  "pandas",
+  "pydantic>=2",
+  "scipy",
+  "shapely",
+]
+
+[project.urls]
+Repository = "https://github.com/leonhong18/chatlmp"
+
+# The core finds the plug-in through this group (chatlmp/plugins.py); chatlmp-markets' registry collects its MARKET.
+[project.entry-points."chatlmp.plugins"]
+nyiso = "chatlmp_nyiso.plugin"
+
+[dependency-groups]
+dev = ["pytest>=8", "hypothesis>=6", "jsonschema>=4", "pyyaml>=6"]
+
+[tool.uv.sources]
+chatlmp = { workspace = true }
+chatlmp-markets = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chatlmp_nyiso"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/guide/nyiso.md" = "chatlmp_nyiso/docs/guide/nyiso.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["hardening: the agent hardening suites (real processes, kills and fuzz; slower)"]

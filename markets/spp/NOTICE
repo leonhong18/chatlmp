@@ -1,0 +1,34 @@
+Chat LMP: chatlmp-spp, the market package for SPP (Southwest Power Pool, Integrated Marketplace)
+Copyright 2026 Leon Hong
+
+Licensed under the Apache License, Version 2.0 (LICENSE, beside this file). Third-party material of the Chat LMP
+repository as a whole is listed with its own terms in THIRD_PARTY.md at the root of the Chat LMP source repository;
+that file is not part of this package.
+
+What this package holds from others:
+
+- SPP's rules and published figures. Its parameter tables (src/chatlmp_spp/params/, with KEYS.md) restate facts from
+  SPP's Open Access Transmission Tariff, its Integrated Marketplace Protocols, other public documents and web pages,
+  and figures SPP publishes: those of its Market Monitoring Unit's State of the Market reports (for example
+  params/observed.csv) and of its Fast Facts page (params/footprint.csv). Each row cites its source, and a few carry
+  short quotations. Quoted SPP material remains SPP's: SPP's terms permit copying it with citation, except within a
+  commercial publication. Chat LMP reads carrying these cited quotations and figures in an Apache-2.0 package as that
+  copying with citation, not as a commercial publication of SPP's material; that is Chat LMP's reading of SPP's terms,
+  not legal advice.
+- File layouts and public names. Its readers know the names and column layouts of the SPP files they read, so that
+  they can read the user's own downloads. Its invented test files use a few public names from SPP's own reports (its
+  balancing areas, West DC ties and trading hubs).
+- Its verification file (verification.json, in the source distribution) uses SPP's published line miles (Fast Facts)
+  as a yardstick, and records circuit lengths measured on OpenStreetMap's lines (© OpenStreetMap contributors,
+  available under the Open Database License (ODbL) 1.0) and figures from checks that place EIA-860 generators and
+  EIA-930 load (U.S. Energy Information Administration, public domain) on a copy of the network and rate lines from
+  FERC Form 1 data via Catalyst Cooperative's Public Utility Data Liberation project (PUDL), licensed CC-BY-4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+
+What it does not hold: no SPP data file and nothing read from one. SPP's files are downloaded by the user under SPP's
+terms and read on the user's machine.
+
+The market network data the package's cases read is released separately, as the data release 2026.12.01
+(https://github.com/leonhong18/chatlmp/releases/tag/2026.12.01), and is not covered by this licence. It contains data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0,
+and uses data from the U.S. Energy Information Administration and the U.S. Census Bureau (public domain) for the
+market footprint.

@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+sandbox/
+.cache/
+# Raw IESO report files are never committed (AGENTS.md, "Rules"). The invented fixtures under tests/fixtures/ (each
+# folder marked by a SYNTHETIC file) are, so no pattern here reaches them.
+/data/
+/raw/
+/PUB_*
+/src/**/PUB_*
+/docs/**/PUB_*
+/bench/**/PUB_*
+/frontend-ext/**/PUB_*
+/tests/PUB_*

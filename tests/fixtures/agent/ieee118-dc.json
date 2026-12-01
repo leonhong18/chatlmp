@@ -1,0 +1,89 @@
+{
+ "command": "dc",
+ "converged": true,
+ "mode": "dc",
+ "overloads": {
+  "count": 0,
+  "worst": []
+ },
+ "schema_version": 2,
+ "summary": {
+  "dead_buses": 0,
+  "engine": "kernel",
+  "gen_mw": 4242.0,
+  "islands": 1,
+  "load_mw": 4242.0,
+  "losses_mw": 0.0,
+  "max_loading": null,
+  "max_loading_branch": null,
+  "max_loading_key": null,
+  "method": "dc",
+  "rated_branches": 0,
+  "violations": {
+   "overloads": 0,
+   "voltage": 0
+  }
+ },
+ "top_loaded": [
+  {
+   "branch": 6,
+   "ckt": "1",
+   "from": 8,
+   "key": "8-9-1",
+   "kv": 345.0,
+   "label": "Olive     V1 \u2013 Bequine   V1 #1",
+   "loading": null,
+   "p": -450.0,
+   "rating": 0.0,
+   "to": 9
+  },
+  {
+   "branch": 8,
+   "ckt": "1",
+   "from": 9,
+   "key": "9-10-1",
+   "kv": 345.0,
+   "label": "Bequine   V1 \u2013 Breed     V1 #1",
+   "loading": null,
+   "p": -450.0,
+   "rating": 0.0,
+   "to": 10
+  },
+  {
+   "branch": 7,
+   "ckt": "1",
+   "from": 8,
+   "key": "8-5-1",
+   "kv": 345.0,
+   "label": "Olive     V1 \u2013 Olive     V2 #1",
+   "loading": null,
+   "p": 337.5,
+   "rating": 0.0,
+   "to": 5
+  },
+  {
+   "branch": 50,
+   "ckt": "1",
+   "from": 38,
+   "key": "38-37-1",
+   "kv": 345.0,
+   "label": "EastLima  V1 \u2013 EastLima  V2 #1",
+   "loading": null,
+   "p": 242.6,
+   "rating": 0.0,
+   "to": 37
+  },
+  {
+   "branch": 35,
+   "ckt": "1",
+   "from": 30,
+   "key": "30-17-1",
+   "kv": 345.0,
+   "label": "Sorenson  V1 \u2013 Sorenson  V2 #1",
+   "loading": null,
+   "p": 229.1,
+   "rating": 0.0,
+   "to": 17
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+# Benchmark tasks for the SPP market package, in the core's format (bench/tasks.yaml; docs/agent-bench.md).
+#
+# The harness points $CHATLMP_SPP_FILES at the synthetic world (tests/hardening/world.py; never a real file). Ground
+# truth is computed at run time from `truth`, so the benchmark survives engine changes.
+version: 1
+
+tasks:
+  - id: SPP1
+    tier: basic
+    title: the Operating Reserve curve for one hour
+    prompt: >-
+      In the SPP market, on operating day 2026-11-07, read the posted Operating Reserve scarcity curve of the East balancing
+      area for the first hour of the day. What is the price at its highest shortage breakpoint, in $/MW?
+    answer: price=<value>
+    truth:
+      - {name: curves, argv: [spp, curves, --day, "2026-11-07", --interval, "0", --product, or, --area, SWPP]}
+    expect:
+      price: {path: curves.curves.0.points.2.price, tol: 0.01}
+
+  - id: SPP2
+    tier: basic
+    title: the two energy prices
+    prompt: >-
+      In the SPP market on operating day 2026-11-09, what was the mean published day-ahead MEC of each balancing area? Quote
+      each with its area.
+    answer: east=<value> west=<value>
+    truth:
+      - {name: areas, argv: [spp, areas, --day, "2026-11-09"]}
+    expect:
+      east: {path: areas.mec.0.mean, tol: 0.01}
+      west: {path: areas.mec.1.mean, tol: 0.01}
+
+  - id: SPP3
+    tier: basic
+    title: a West DC Tie's flow
+    prompt: >-
+      In the SPP market on operating day 2026-11-07, what was the largest day-ahead flow East to West on the STEGALL West DC
+      Tie, in MW, net of direction?
+    answer: mw=<value>
+    truth:
+      - {name: ties, argv: [spp, dc-ties, --day, "2026-11-07", --tie, STEGALL]}
+    expect:
+      mw: {path: ties.flows.0.net_ew_mw.max, tol: 0.1}
+
+  - id: SPP4
+    tier: multi
+    title: VRL-priced constraints
+    prompt: >-
+      In the SPP market on operating day 2026-11-09, how many binding day-ahead constraint rows had their shadow price set by a
+      penalty price (the VRL; market-to-market rows carry MISO's price, not a penalty), out of how many binding rows?
+    answer: priced=<int> total=<int>
+    truth:
+      - {name: cons, argv: [markets, constraints, --market, spp, --day, "2026-11-09"]}
+    expect:
+      priced: {path: cons.penalty_priced_rows, type: int}
+      total: {path: cons.binding_rows, type: int}

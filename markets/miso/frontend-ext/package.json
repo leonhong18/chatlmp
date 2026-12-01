@@ -1,0 +1,6 @@
+{
+  "name": "chatlmp-miso-ui",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "MISO's sections of the Markets view of Chat LMP: a UI extension (CHATLMP_UI_EXT) loaded after chatlmp-markets' extension; no dependencies of its own"
+}

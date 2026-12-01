@@ -1,0 +1,38 @@
+Chat LMP: chatlmp-ieso, the market package for the IESO (Ontario)
+Copyright 2026 Leon Hong
+
+This package's code is licensed under the Apache License 2.0 (LICENSE, beside this file). The IESO content described
+below is not, and the package's licence expression says so: "Apache-2.0 AND LicenseRef-IESO-Terms-of-Use".
+Third-party material of the Chat LMP repository as a whole is listed with its own terms in THIRD_PARTY.md at the root
+of the Chat LMP source repository; that file is not part of this package.
+
+What this package holds from others:
+
+- IESO content. IESO content in this package is not licensed under the Apache License 2.0. Anywhere in this package
+  (the parameter tables, src/chatlmp_ieso/params/*.csv and KEYS.md; the guide's quotations; the market notes;
+  docstrings; tests; the UI extension; and, in the source distribution, docs/sources.md) the package restates and
+  quotes IESO's Market Rules, Market Manuals and other IESO documents. That content remains under IESO's Terms of Use,
+  which grant "a limited, non-exclusive, non-sublicensable, non-transferrable licence to use and reproduce the
+  Content" provided the following notice is included on all reproductions; it is not sublicensable, so the Apache-2.0
+  grant does not extend to it:
+
+  Copyright © 2004-2026 Independent Electricity System Operator, all rights reserved. This information is subject to
+  the Terms of Use set out in the IESO’s website (www.ieso.ca)
+
+- Other public documents. The tables also cite two reports of the Ontario Energy Board's Market Surveillance Panel.
+- File layouts. Its readers know the names and column layouts of the IESO reports they read, so that they can read the
+  user's own downloads.
+- Its verification file (verification.json, in the source distribution) uses Hydro One's published circuit-km (its
+  2023 Management's Discussion and Analysis) as a yardstick, and records circuit lengths measured on OpenStreetMap's
+  lines (© OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0). On the US side of the
+  network it is measured on, its checks place EIA-860 generators and EIA-930 load (U.S. Energy Information
+  Administration, public domain) and rate lines from FERC Form 1 data via Catalyst Cooperative's Public Utility Data
+  Liberation project (PUDL), licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+What it does not hold: no IESO report file and nothing read from one. The reports you download yourself stay under
+IESO's terms. Its test fixtures are invented, in IESO's published report formats.
+
+The IESO network cases this package registers are read from a data release separate from this package and not covered
+by its licence (2026.12.01, https://github.com/leonhong18/chatlmp/releases/tag/2026.12.01): network and plant data © OpenStreetMap contributors, available under the
+Open Database License (ODbL) 1.0; area footprints on the US side from U.S. Energy Information Administration and U.S.
+Census Bureau data (public domain). No EIA data describes Ontario, and the cases' load is a placeholder.

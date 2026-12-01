@@ -1,0 +1,136 @@
+{
+ "binding": [
+  {
+   "branch": 2947,
+   "dir": -1,
+   "flow": -681.2,
+   "key": "1968-1891-1",
+   "kv": 345.0,
+   "label": "Houston 2 345 \u2013 Houston 12 345 #1",
+   "limit": 681.2,
+   "mu": 1.413,
+   "violation": 0.0
+  }
+ ],
+ "command": "opf",
+ "lambda": 26.383,
+ "lmp": {
+  "highest": [
+   {
+    "area": 7,
+    "bus": 1968,
+    "key": "1968",
+    "kv": 345.0,
+    "lmp": 26.855,
+    "name": "Houston 2 345",
+    "zone": 1
+   },
+   {
+    "area": 7,
+    "bus": 1988,
+    "key": "1988",
+    "kv": 345.0,
+    "lmp": 26.846,
+    "name": "Houston 1 345",
+    "zone": 1
+   },
+   {
+    "area": 7,
+    "bus": 1502,
+    "key": "1502",
+    "kv": 13.8,
+    "lmp": 26.779,
+    "name": "Pasadena 4 G0",
+    "zone": 1
+   },
+   {
+    "area": 7,
+    "bus": 1503,
+    "key": "1503",
+    "kv": 13.8,
+    "lmp": 26.779,
+    "name": "Pasadena 4 G1",
+    "zone": 1
+   },
+   {
+    "area": 7,
+    "bus": 1504,
+    "key": "1504",
+    "kv": 13.8,
+    "lmp": 26.779,
+    "name": "Pasadena 4 G2",
+    "zone": 1
+   }
+  ],
+  "lowest": [
+   {
+    "area": 7,
+    "bus": 1891,
+    "key": "1891",
+    "kv": 345.0,
+    "lmp": 25.778,
+    "name": "Houston 12 345",
+    "zone": 1
+   },
+   {
+    "area": 7,
+    "bus": 1962,
+    "key": "1962",
+    "kv": 345.0,
+    "lmp": 25.809,
+    "name": "Houston 27 345",
+    "zone": 1
+   },
+   {
+    "area": 7,
+    "bus": 1915,
+    "key": "1915",
+    "kv": 345.0,
+    "lmp": 25.907,
+    "name": "Houston 45 345",
+    "zone": 1
+   },
+   {
+    "area": 7,
+    "bus": 1898,
+    "key": "1898",
+    "kv": 345.0,
+    "lmp": 25.925,
+    "name": "Katy 2 345",
+    "zone": 1
+   },
+   {
+    "area": 7,
+    "bus": 1997,
+    "key": "1997",
+    "kv": 345.0,
+    "lmp": 25.942,
+    "name": "Katy 1 345",
+    "zone": 1
+   }
+  ]
+ },
+ "schema_version": 2,
+ "solver_status": "Optimal",
+ "status": "Optimal",
+ "summary": {
+  "backend": "highs",
+  "binding": 1,
+  "congestion_rent": 962.0,
+  "cost_model": "studio",
+  "cost_per_h": 1082488.0,
+  "engine": "kernel",
+  "gen_mw": 49775.5,
+  "lambda": 26.38,
+  "lmp_load_weighted": 26.34,
+  "lmp_max": 26.86,
+  "lmp_min": 25.78,
+  "load_mw": 49775.5,
+  "max_loading": 100.0,
+  "no_load_per_h": 0.0,
+  "note": "LMPs, dispatch and cost follow a 4-piece offer curve per unit (each piece at its midpoint's marginal cost), an approximation of the units' quadratic costs: raise segments (1 to 50) to approach the quadratic-cost answer; a piecewise-linear cost is offered exactly. objective and cost_per_h leave out no-load cost (a polynomial's c0, a piecewise-linear curve's cost at 0 MW): no_load_per_h is the dispatched units' total, $/h.",
+  "relaxed_limits": 0,
+  "relaxed_mw": 0.0,
+  "segments": 4
+ }
+}

@@ -1,0 +1,87 @@
+/* The edit list (ui/edit-list.tsx) and the inspectors' editors (ui/inspector-edits.tsx). */
+
+/* ---- the top bar's Edits button and its count ---- */
+.edits-btn { position: relative; }
+.edits-btn.on { background: color-mix(in srgb, currentColor 12%, transparent); }
+.edits-n { position: absolute; top: 2px; right: 1px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 99px;
+  font: 600 9.5px/15px var(--m-data); text-align: center; background: var(--g-edit-badge); color: var(--m-ground); }
+
+/* ---- the drawer: under the top bar, beside the inspector ---- */
+.edits-pop {
+  position: absolute; top: calc(var(--top) + 2 * var(--gap)); right: var(--gap); width: 380px; z-index: 6;
+  max-height: calc(100vh - var(--top) - 3 * var(--gap) - 90px); display: flex; flex-direction: column;
+  background: var(--m-panel); color: var(--m-fg); border: var(--m-border); border-radius: var(--m-radius);
+  box-shadow: var(--m-shadow); backdrop-filter: var(--m-blur); -webkit-backdrop-filter: var(--m-blur);
+}
+:root[data-theme='livewire'] .edits-pop { outline: 1px solid var(--m-glow-line); outline-offset: -1px; }
+.app.insp-open .edits-pop { right: calc(var(--insp-w) + 2 * var(--gap)); }
+/* too narrow for the tool panel, the drawer and the inspector side by side (below 1,100 px): the drawer lies over the
+   inspector instead, never over the tool panel */
+@media (max-width: 1100px) {
+  .app.insp-open .edits-pop { right: var(--gap); width: max(var(--insp-w), 330px); z-index: 7; }
+}
+.edits-pop .panel-h { padding: 10px 10px 8px 14px; }
+.edits-body { overflow-y: auto; padding: 0 14px 6px; flex: 1; min-height: 0; scrollbar-width: thin; }
+.edits-list { counter-reset: none; }
+.edit-item { align-items: flex-start; }
+.edit-n { flex: none; width: 18px; font: 10.5px/18px var(--m-data); color: var(--m-muted); text-align: right; }
+.edit-t { white-space: normal; overflow: visible; line-height: 1.3; }
+.edit-item .item-main:disabled { cursor: default; }
+.edit-item .item-main:disabled:hover .item-t { color: inherit; }
+.edit-x { flex: none; margin-top: -3px; }
+.edits-removed { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; margin: 6px 0; font-size: 12px; }
+.edits-f { border-top: 1px solid var(--m-rule); padding: 9px 14px 11px; display: flex; flex-direction: column; gap: 8px; }
+.edits-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.edits-save { display: flex; gap: 6px; }
+.edits-save input { flex: 1; width: auto; font-weight: 400; }
+.edits-saved { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+.edits-relabel { color: var(--x-warn); }
+
+/* ---- the inspectors' editors ---- */
+.ed { display: flex; flex-direction: column; gap: 8px; padding: 2px 0 4px; }
+.ed + .ed { border-top: 1px solid var(--m-rule); padding-top: 10px; }
+.ed-h { margin: 0; }
+.ed-row { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.ed-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.ed-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 8px; }
+.ed-f { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 11.5px; }
+.ed-l { color: var(--m-muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-in { display: flex; align-items: baseline; gap: 4px; }
+.ed-in input { width: 84px; min-width: 0; font: 600 12px var(--m-data); color: var(--m-fg); padding: 3px 6px; border-radius: var(--m-radius);
+  background: color-mix(in srgb, var(--m-fg) 5%, transparent); border: 1px solid var(--m-rule); text-align: right; font-variant-numeric: tabular-nums; }
+.ed-grid2 .ed-in input, .ed-grid3 .ed-in input { width: 100%; }
+.ed-in input:focus { border-color: var(--m-accent); }
+/* a ring of its own, so a focused field shows it even when it holds an edit (whose border is the edit colour) */
+.ed-in input:focus-visible { outline: 2px solid var(--m-accent); outline-offset: 1px; }
+.ed-in input:disabled { opacity: 0.55; cursor: not-allowed; }
+.ed-in small { color: var(--m-muted); font-size: 10.5px; white-space: nowrap; }
+.ed-f.edited .ed-in input { border-color: var(--g-edit); box-shadow: inset 3px 0 0 var(--g-edit); }
+.ed-f.edited .ed-in input:focus { border-color: var(--m-accent); }
+.ed-in input[readonly] { opacity: 0.7; }
+.ed-base { font: 10px/1.2 var(--m-data); color: var(--x-edit); }
+.ed-why { font-size: 10.5px; line-height: 1.3; color: var(--x-warn); white-space: normal; }
+.ed-in input::placeholder { color: var(--m-muted); font-weight: 400; }
+.ed-picks { display: inline-flex; gap: 3px; padding: 2px; border-radius: calc(var(--m-radius) + 2px); background: color-mix(in srgb, var(--m-fg) 6%, transparent); margin-bottom: 1px; }
+.ed-pick { border: 0; background: transparent; padding: 3px 7px; border-radius: var(--m-radius); cursor: pointer; font: 11px var(--m-data); color: var(--m-muted-ink); }
+.ed-pick:hover { color: var(--m-fg); }
+.ed-pick:disabled { opacity: 0.4; cursor: not-allowed; }
+.ed-pick.on { background: var(--m-accent); color: var(--m-on-accent); font-weight: 600; cursor: default; }
+.ed-more summary { cursor: pointer; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 12px; color: var(--m-muted); list-style: none; }
+.ed-more summary::-webkit-details-marker { display: none; }
+.ed-more summary span::before { content: '▸ '; }
+.ed-more[open] summary span::before { content: '▾ '; }
+.ed-more summary small { font: 10.5px var(--m-data); }
+.ed-more[open] summary { margin-bottom: 8px; }
+.ed-more > div + div { margin-top: 6px; }
+.ed-unit, .ed-load { display: flex; flex-direction: column; gap: 6px; padding: 6px 0 8px; }
+.ed-unit + .ed-unit, .ed-load + .ed-load { border-top: 1px dashed color-mix(in srgb, var(--m-rule) 80%, transparent); }
+.ed-unit-h { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.ed-unit.off .gen-p, .ed-load.off .ed-l { color: var(--m-muted); }
+
+/* the legend's marks for edited elements (map/map.ts draws them in --g-edit) */
+.lg-edit { display: inline-block; width: 18px; height: 6px; border-top: 1.5px solid var(--g-edit); border-bottom: 1.5px solid var(--g-edit); flex: none; }
+.lg-edit-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--g-edit); margin-left: 6px; flex: none; }
+
+@media (max-width: 1180px) {
+  .edits-pop { width: 330px; }
+}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://reports-public.ieso.ca/docrefs/stylesheet/RealtimeConstrShadowPrices_HTML_t1-1.xsl" ?>
+<Document docID="RealtimeConstrShadowPrices" xmlns="http://www.ieso.ca/schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ieso.ca/schema https://reports-public.ieso.ca/docrefs/schema/RealtimeConstrShadowPrices_r1.xsd">
+<DocHeader>
+<DocTitle>Real-Time Constraints Shadow Prices Report</DocTitle>
+<DocRevision>1</DocRevision>
+<DocConfidentiality>
+<DocConfClass>PUB</DocConfClass>
+</DocConfidentiality>
+<CreatedAt>2026-11-07T08:02:01</CreatedAt>
+</DocHeader>
+<DocBody>
+<DELIVERYDATE>2026-11-01</DELIVERYDATE>
+<HourlyPrice>
+<ConstraintName> BASE CASE                      0 FX.ALPHA.T1N</ConstraintName>
+<DeliveryHour>2</DeliveryHour>
+<IntervalShadowPrices>
+<Interval>1</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>2</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>3</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>4</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>5</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>6</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>7</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>8</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>9</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>10</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>11</Interval>
+<ShadowPrice>0</ShadowPrice>
+<Interval>12</Interval>
+<ShadowPrice>0</ShadowPrice>
+</IntervalShadowPrices>
+</HourlyPrice>
+<HourlyPrice>
+<ConstraintName> FIXTURE_CONT_A                 3 FX.BRAVO-CHARLIE.L1</ConstraintName>
+<DeliveryHour>2</DeliveryHour>
+<IntervalShadowPrices>
+<Interval>1</Interval>
+<ShadowPrice>-2.25</ShadowPrice>
+<Interval>2</Interval>
+<ShadowPrice>-2.5</ShadowPrice>
+<Interval>3</Interval>
+<ShadowPrice>-2.75</ShadowPrice>
+<Interval>4</Interval>
+<ShadowPrice>-3</ShadowPrice>
+<Interval>5</Interval>
+<ShadowPrice>-3.25</ShadowPrice>
+<Interval>6</Interval>
+<ShadowPrice>-3.5</ShadowPrice>
+<Interval>7</Interval>
+<ShadowPrice>-3.75</ShadowPrice>
+<Interval>8</Interval>
+<ShadowPrice>-4</ShadowPrice>
+<Interval>9</Interval>
+<ShadowPrice>-4.25</ShadowPrice>
+<Interval>10</Interval>
+<ShadowPrice>-4.5</ShadowPrice>
+<Interval>11</Interval>
+<ShadowPrice>-4.75</ShadowPrice>
+<Interval>12</Interval>
+<ShadowPrice>-5</ShadowPrice>
+</IntervalShadowPrices>
+</HourlyPrice>
+</DocBody>
+</Document>

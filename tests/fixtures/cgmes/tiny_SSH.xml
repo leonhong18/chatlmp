@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hand-written CGMES 2.4.15 SSH profile for tiny_EQ.xml (load sign convention: the machine's p, q < 0). -->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cim="http://iec.ch/TC57/2013/CIM-schema-cim16#" xmlns:md="http://iec.ch/TC57/61970-552/ModelDescription/1#">
+  <md:FullModel rdf:about="urn:uuid:7f0e0000-0000-4000-8000-00000000e003">
+    <md:Model.profile>http://entsoe.eu/CIM/SteadyStateHypothesis/1/1</md:Model.profile>
+  </md:FullModel>
+  <cim:Terminal rdf:about="#_t_bbA"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_brk12a"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_brk12b"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_brk13a"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_brk13b"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_lineA"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_lineB"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_tr1"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_tr2"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_loadA2"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_loadA3"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_loadC"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_shB"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Terminal rdf:about="#_t_sm"><cim:ACDCTerminal.connected>true</cim:ACDCTerminal.connected></cim:Terminal>
+  <cim:Breaker rdf:about="#_brkA12"><cim:Switch.open>false</cim:Switch.open></cim:Breaker>
+  <cim:Breaker rdf:about="#_brkA13"><cim:Switch.open>true</cim:Switch.open></cim:Breaker>
+  <cim:RatioTapChanger rdf:about="#_rtc">
+    <cim:TapChanger.step>2</cim:TapChanger.step>
+    <cim:TapChanger.controlEnabled>false</cim:TapChanger.controlEnabled>
+  </cim:RatioTapChanger>
+  <cim:EnergyConsumer rdf:about="#_loadA2">
+    <cim:EnergyConsumer.p>30</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.q>10</cim:EnergyConsumer.q>
+  </cim:EnergyConsumer>
+  <cim:NonConformLoad rdf:about="#_loadA3">
+    <cim:EnergyConsumer.p>5</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.q>1</cim:EnergyConsumer.q>
+  </cim:NonConformLoad>
+  <cim:ConformLoad rdf:about="#_loadC">
+    <cim:EnergyConsumer.p>20</cim:EnergyConsumer.p>
+    <cim:EnergyConsumer.q>5</cim:EnergyConsumer.q>
+  </cim:ConformLoad>
+  <cim:LinearShuntCompensator rdf:about="#_shB">
+    <cim:ShuntCompensator.sections>2</cim:ShuntCompensator.sections>
+    <cim:RegulatingCondEq.controlEnabled>false</cim:RegulatingCondEq.controlEnabled>
+  </cim:LinearShuntCompensator>
+  <cim:SynchronousMachine rdf:about="#_sm">
+    <cim:RotatingMachine.p>-50</cim:RotatingMachine.p>
+    <cim:RotatingMachine.q>-10</cim:RotatingMachine.q>
+    <cim:SynchronousMachine.operatingMode rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#SynchronousMachineOperatingMode.generator"/>
+    <cim:SynchronousMachine.referencePriority>1</cim:SynchronousMachine.referencePriority>
+    <cim:RegulatingCondEq.controlEnabled>true</cim:RegulatingCondEq.controlEnabled>
+  </cim:SynchronousMachine>
+  <cim:RegulatingControl rdf:about="#_rc">
+    <cim:RegulatingControl.discrete>false</cim:RegulatingControl.discrete>
+    <cim:RegulatingControl.enabled>true</cim:RegulatingControl.enabled>
+    <cim:RegulatingControl.targetDeadband>0.5</cim:RegulatingControl.targetDeadband>
+    <cim:RegulatingControl.targetValue>112.2</cim:RegulatingControl.targetValue>
+    <cim:RegulatingControl.targetValueUnitMultiplier rdf:resource="http://iec.ch/TC57/2013/CIM-schema-cim16#UnitMultiplier.k"/>
+  </cim:RegulatingControl>
+</rdf:RDF>

@@ -1,0 +1,4 @@
+key,value,unit,effective_from,effective_to,doc,version,section,url,confidence,note
+reserves.spin.requirement_mw,1200,MW,2025-01-01,2026-01-05,Synthetic manual,v1,§1.1,https://example.org/manual,high,synthetic fixture
+reserves.spin.requirement_mw,1350,MW,2026-01-06,,Synthetic manual,v2,§1.1,https://example.org/manual,high,synthetic fixture
+penalty.vrl.price,1500,$/MW,2025-01-01,,Synthetic manual,v1,§2.4,https://example.org/manual,medium,synthetic fixture

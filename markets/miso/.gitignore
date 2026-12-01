@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+*.pyc
+/sandbox/
+.cache/
+/build/
+/dist/
+*.egg-info/
+# MISO's own files are never committed: only the invented fixtures in tests/fixtures/synthetic/ (written by
+# tests/fixtures/miso_synth.py, marked by the SYNTHETIC file there). A zip is built at test time, never committed.
+/raw/
+/inbox/
+/data/
+/archive/
+*.xls
+*.xlsx
+*.zip
+*.json
+# The package's measured verification (`chatlmp markets verify`'s publishable document) is committed.
+!/verification.json
+!tests/fixtures/synthetic/*
+tests/fixtures/synthetic/*.zip
+frontend-ext/node_modules/
+!frontend-ext/package.json

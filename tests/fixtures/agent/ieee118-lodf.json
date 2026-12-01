@@ -1,0 +1,73 @@
+{
+ "command": "lodf",
+ "outage": {
+  "branch": 36,
+  "flow": 84.5,
+  "key": "8-30-1",
+  "label": "Olive     V1 \u2013 Sorenson  V1 #1"
+ },
+ "radial": false,
+ "schema_version": 2,
+ "top": [
+  {
+   "base_flow": 337.5,
+   "branch": 7,
+   "ckt": "1",
+   "from": 8,
+   "key": "8-5-1",
+   "label": "Olive     V1 \u2013 Olive     V2 #1",
+   "lodf": 1.0,
+   "post_flow": 422.0,
+   "post_loading": null,
+   "to": 5
+  },
+  {
+   "base_flow": 229.1,
+   "branch": 35,
+   "ckt": "1",
+   "from": 30,
+   "key": "30-17-1",
+   "label": "Sorenson  V1 \u2013 Sorenson  V2 #1",
+   "lodf": -0.7221,
+   "post_flow": 168.1,
+   "post_loading": null,
+   "to": 17
+  },
+  {
+   "base_flow": 9.2,
+   "branch": 19,
+   "ckt": "1",
+   "from": 12,
+   "key": "12-16-1",
+   "label": "TwinBrch  V2 \u2013 N. E.     V2 #1",
+   "lodf": 0.3833,
+   "post_flow": 41.6,
+   "post_loading": null,
+   "to": 16
+  },
+  {
+   "base_flow": -15.8,
+   "branch": 21,
+   "ckt": "1",
+   "from": 16,
+   "key": "16-17-1",
+   "label": "N. E.     V2 \u2013 Sorenson  V2 #1",
+   "lodf": 0.3833,
+   "post_flow": 16.6,
+   "post_loading": null,
+   "to": 17
+  },
+  {
+   "base_flow": -106.0,
+   "branch": 20,
+   "ckt": "1",
+   "from": 15,
+   "key": "15-17-1",
+   "label": "FtWayne   V2 \u2013 Sorenson  V2 #1",
+   "lodf": 0.3334,
+   "post_flow": -77.8,
+   "post_loading": null,
+   "to": 17
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+market,match,document,edition,url,note
+IESO,md&a,"Hydro One Limited, Management's Discussion and Analysis for the years ended December 31, 2023 and 2022","year-end 2023, information as of February 12, 2024",https://www.hydroone.com/investorrelations/Reports/2023%20YE%20HOL%20MDA.pdf,"one published figure, Transmission lines spanning the province (circuit-kilometres), 29,906 (2023): Hydro One's lines only, not other Ontario transmitters' (markets/ieso/docs/sources.md)"
+NYISO,gold book,"NYISO Gold Book 2026, Table VI-2",2026,,"this copy records no URL and no publication date for this edition; it names the 2026 Gold Book's Table VI-2 only (markets/nyiso/docs/sources.md)"
+SPP,fast facts,SPP Fast Facts,"updated October 2026, as read on 2026-11-08",https://www.spp.org/about-us/fast-facts/,"the page renders client-side, so the figure (72,979 line miles, East) was not re-verified (markets/spp/src/chatlmp_spp/params/footprint.csv)"

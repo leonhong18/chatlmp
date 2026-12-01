@@ -1,0 +1,180 @@
+{
+ "binding": [
+  {
+   "branch": 847,
+   "dir": 1,
+   "flow": 149.4,
+   "key": "467-476-1",
+   "kv": 115.0,
+   "label": "Gatesville 115 \u2013 Killeen 2 115 #1",
+   "limit": 149.4,
+   "mu": 177.505,
+   "violation": 0.0
+  },
+  {
+   "branch": 2864,
+   "dir": -1,
+   "flow": -1493.9,
+   "key": "1847-1865-1",
+   "kv": 345.0,
+   "label": "Abilene 5 345 \u2013 Merkel 2 345 #1",
+   "limit": 1493.9,
+   "mu": 37.327,
+   "violation": 0.0
+  },
+  {
+   "branch": 2175,
+   "dir": -1,
+   "flow": -149.4,
+   "key": "1268-1495-1",
+   "kv": 115.0,
+   "label": "Adrian 115 \u2013 Adrian 3 115 #1",
+   "limit": 149.4,
+   "mu": 21.309,
+   "violation": 0.0
+  },
+  {
+   "branch": 2755,
+   "dir": 1,
+   "flow": 1326.6,
+   "key": "1912-1801-1",
+   "kv": 345.0,
+   "label": "Eastland 345 \u2013 Gordon 345 #1",
+   "limit": 1326.6,
+   "mu": 10.502,
+   "violation": 0.0
+  },
+  {
+   "branch": 2989,
+   "dir": -1,
+   "flow": -681.2,
+   "key": "1921-1924-1",
+   "kv": 345.0,
+   "label": "Allen 1 345 \u2013 Plano 1 345 #1",
+   "limit": 681.2,
+   "mu": 1.881,
+   "violation": 0.0
+  }
+ ],
+ "command": "opf",
+ "lambda": 25.672,
+ "lmp": {
+  "highest": [
+   {
+    "area": 1,
+    "bus": 476,
+    "key": "476",
+    "kv": 115.0,
+    "lmp": 58.906,
+    "name": "Killeen 2 115",
+    "zone": 1
+   },
+   {
+    "area": 1,
+    "bus": 477,
+    "key": "477",
+    "kv": 115.0,
+    "lmp": 46.894,
+    "name": "Harker Heights 115",
+    "zone": 1
+   },
+   {
+    "area": 1,
+    "bus": 458,
+    "key": "458",
+    "kv": 115.0,
+    "lmp": 39.875,
+    "name": "Belton 115",
+    "zone": 1
+   },
+   {
+    "area": 1,
+    "bus": 474,
+    "key": "474",
+    "kv": 115.0,
+    "lmp": 38.453,
+    "name": "Fort Hood 115",
+    "zone": 1
+   },
+   {
+    "area": 1,
+    "bus": 489,
+    "key": "489",
+    "kv": 115.0,
+    "lmp": 36.387,
+    "name": "Salado 115",
+    "zone": 1
+   }
+  ],
+  "lowest": [
+   {
+    "area": 1,
+    "bus": 467,
+    "key": "467",
+    "kv": 115.0,
+    "lmp": -63.703,
+    "name": "Gatesville 115",
+    "zone": 1
+   },
+   {
+    "area": 1,
+    "bus": 495,
+    "key": "495",
+    "kv": 115.0,
+    "lmp": -51.733,
+    "name": "Troy 2 115",
+    "zone": 1
+   },
+   {
+    "area": 1,
+    "bus": 1700,
+    "key": "1700",
+    "kv": 13.8,
+    "lmp": -51.733,
+    "name": "Troy 2 G0",
+    "zone": 1
+   },
+   {
+    "area": 1,
+    "bus": 483,
+    "key": "483",
+    "kv": 115.0,
+    "lmp": -43.943,
+    "name": "Oglesby 115",
+    "zone": 1
+   },
+   {
+    "area": 1,
+    "bus": 528,
+    "key": "528",
+    "kv": 115.0,
+    "lmp": -37.83,
+    "name": "Mc Gregor 115",
+    "zone": 1
+   }
+  ]
+ },
+ "schema_version": 2,
+ "solver_status": "Optimal",
+ "status": "Optimal",
+ "summary": {
+  "backend": "highs",
+  "binding": 5,
+  "congestion_rent": 100677.0,
+  "cost_model": "studio",
+  "cost_per_h": 922464.0,
+  "engine": "kernel",
+  "gen_mw": 49775.5,
+  "lambda": 25.67,
+  "lmp_load_weighted": 24.86,
+  "lmp_max": 58.91,
+  "lmp_min": -63.7,
+  "load_mw": 49775.5,
+  "max_loading": 100.0,
+  "no_load_per_h": 0.0,
+  "note": "LMPs, dispatch and cost follow a 4-piece offer curve per unit (each piece at its midpoint's marginal cost), an approximation of the units' quadratic costs: raise segments (1 to 50) to approach the quadratic-cost answer; a piecewise-linear cost is offered exactly. objective and cost_per_h leave out no-load cost (a polynomial's c0, a piecewise-linear curve's cost at 0 MW): no_load_per_h is the dispatched units' total, $/h.",
+  "relaxed_limits": 0,
+  "relaxed_mw": 0.0,
+  "segments": 4
+ }
+}

@@ -1,0 +1,3 @@
+Settlement Location Name,Parent PNode,Child PNode,Weighting Factor,Settlement Location Type,BAA
+SYNIFACE,SYNIF,SYNPN_A,0.25,INT,SPP
+SYNIFACE,SYNIF,SYNPN_B,0.75,INT,SPP

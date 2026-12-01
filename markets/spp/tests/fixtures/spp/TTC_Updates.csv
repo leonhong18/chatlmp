@@ -1,0 +1,7 @@
+Active TTC Values
+Path,Status,Required Outages,Present Outage Ranges,Overlap Range,TTC,SWPW STFC,Other Party STFC
+SYN PATH 1,Active - Base case,Base case,Base case,,500,450,50
+
+Upcoming TTC Updates
+Path,Status,Required Outages,Present Outage Ranges,Effective Window,TTC,SWPW STFC,Other Party STFC
+SYN PATH 1,Active - Future,SYN line OOS,SYN line OOS [MRID X | OOS | 2030-01-02],2030-01-02 - 2030-01-04,480,430,50

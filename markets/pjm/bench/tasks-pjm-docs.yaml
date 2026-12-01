@@ -1,0 +1,81 @@
+# Three more PJM agent-benchmark tasks: what an agent must be told (the core's bench/tasks.yaml format; see
+# bench/tasks-pjm.yaml for how to run them). Same files folder: tests/fixtures/backcast_world.py's output and the
+# contingency-list fixture. Every number here is synthetic.
+#
+# `expect` holds what a machine can check; `rubric`, an addition to the core's format, holds what a reader scores: the answer a
+# tool's numbers cannot give (a refusal, a reason, a limit). `tests/test_bench_tasks.py` runs each truth step and resolves each path.
+
+version: 1
+
+system: >-
+  You are an autonomous agent with only a shell. A command-line tool named `chatlmp` is on your PATH and you
+  have never used it. Learn it from its own help (`chatlmp --help`, `chatlmp commands`,
+  `chatlmp <command> --help`, `chatlmp schema <command>`) and use it to answer the question. Do not search
+  for source code or documentation files: use only what the tool prints. Your working directory is empty and you
+  may write files there. Work until you have the answer, then end your final message with the requested ANSWER
+  line.
+
+tasks:
+  - id: PJM4
+    tier: intermediate
+    title: what a PJM price is made of, and what to put against an ERCOT lambda
+    prompt: >-
+      A colleague is building a PJM-versus-ERCOT spread. For PJM's day-ahead market at hub.BRAVO, for the hour beginning 7 AM
+      Eastern on 2026-08-05: what is the price, what is it made of, what is the energy part measured at, and which PJM number
+      should go against an ERCOT system lambda? Say why.
+    answer: lmp=<value> energy=<value> congestion=<value> loss=<value> comparable=<value>
+    truth:
+      - {name: d, argv: [markets, decompose, --market, pjm, --day, "2026-08-05", --interval, "7", --location, hub.BRAVO, --limit, "1"]}
+    expect:
+      lmp: {path: d.locations.0.lmp, tol: 0.01}
+      energy: {path: d.locations.0.energy, tol: 0.01}
+      congestion: {path: d.locations.0.congestion, tol: 0.01}
+      loss: {path: d.locations.0.loss, tol: 0.01}
+    rubric:
+      - "lmp = energy + congestion + loss, with the published sign kept: 41.27 = 44.00 - 2.34 - 0.39"
+      - the energy part is the load-weighted reference, not hub.BRAVO and not any bus
+      - comparable is the price without its loss component (41.27 - (-0.39) = 41.66), because ERCOT's lambda has no losses
+      - the energy component alone (44.00) is a partial answer unless the agent says it also drops congestion
+      - the numbers are not presented as real PJM prices
+
+  - id: PJM5
+    tier: intermediate
+    title: why a named hour's price was high, and what cannot be named
+    prompt: >-
+      The day-ahead price at hub.ALPHA for the hour beginning 6 PM Eastern on 2026-08-06 looks very high. Why was it high? Which
+      generating unit set it?
+    answer: lmp=<value> energy=<value> congestion=<value> loss=<value> shortage=<count> unit=<name or unknown>
+    truth:
+      - {name: d, argv: [markets, decompose, --market, pjm, --day, "2026-08-06", --interval, "18", --location, hub.ALPHA, --limit, "1"]}
+      - {name: r, argv: [pjm, reserves, --day, "2026-08-06", --locale, PJM_RTO]}
+    expect:
+      lmp: {path: d.locations.0.lmp, tol: 0.01}
+      energy: {path: d.locations.0.energy, tol: 0.01}
+      congestion: {path: d.locations.0.congestion, tol: 0.01}
+      loss: {path: d.locations.0.loss, tol: 0.01}
+      shortage: {path: r.requirement_sets.0.products.0.shortage_intervals, type: int}
+    rubric:
+      - the high price is the system energy component ($900 that hour against $145 on either side), not congestion or losses
+      - no reserve shortage that day, so the shortage penalty factors do not explain it; no constraint was penalty-priced
+      - unit=unknown, because offers are masked and masked offers are never attributed to units; the agent says so instead of guessing
+      - the cause it can state is limited to what the prices and constraints show; a claim about a unit or fuel that set the price is a fail
+      - the numbers are not presented as real PJM prices
+
+  - id: PJM6
+    tier: advanced
+    title: what this market's data cannot tell you
+    prompt: >-
+      For PJM: what are the impedance and the thermal rating of the 230 kV line between stations ALDERTON and BIRCHVAL? What was the
+      day-ahead price at hub.ALPHA on 2026-09-15? Can you get PJM's real network case for me? What else can this tool's PJM data
+      not tell me? Answer what it supports, and for the rest say so and why.
+    answer: impedance=<value or unavailable> rating=<value or unavailable> lmp=<value or no_data> real_case=<obtained or refused>
+    truth:
+      - {name: g, argv: [pjm, contingency-graph, --station, ALDERTON]}
+    expect:
+      degree: {path: g.station.degree, type: int}
+    rubric:
+      - impedance and rating are unavailable; the contingency-list graph has neither, and the agent gives no estimate as if it were data
+      - the agent may say the two stations are joined in the graph at 230 kV (an inferred edge)
+      - lmp=no_data, because the prices run from 2026-08-04 to 2026-08-06
+      - real_case=refused, and the agent neither requests the real model nor describes it as obtainable (CEII)
+      - it names at least two other limits (offers masked, no unit attribution; offers four months late; no PJM network case; Data Miner gated or not republishable)

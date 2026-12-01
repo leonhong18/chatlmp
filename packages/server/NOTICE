@@ -1,0 +1,6 @@
+Chat LMP (chatlmp-server)
+Copyright 2026 Leon Hong
+
+Licensed under the Apache License 2.0 (LICENSE). This package is this project's code only: it carries no third-party
+material and no data (the browser UI is a package of its own). Its dependencies are installed separately, each under
+its own licence.

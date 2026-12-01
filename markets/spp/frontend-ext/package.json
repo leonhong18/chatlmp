@@ -1,0 +1,6 @@
+{
+  "name": "chatlmp-spp-ui",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "SPP's sections of the Markets view of Chat LMP: a UI extension (CHATLMP_UI_EXT) of the core's frontend, listed after chatlmp-markets' extension; no dependencies of its own"
+}

@@ -1,0 +1,4 @@
+pnode_id,pnode_name,pnode_type,pnode_subtype,zone,voltage_level,effective_date,termination_date
+1000001,ALDERTON 138 KV T1,BUS,LOAD,AECO,138 KV,6/1/2026 12:00:00 AM,
+1000002,BIRCHVALE 230 KV G1,BUS,GEN,PSEG,230 KV,6/1/2026 12:00:00 AM,
+1000003,CEDARHOLM 500 KV EHV,BUS,EHV,DOM,500 KV,6/1/2026 12:00:00 AM,

@@ -1,0 +1,8 @@
+/ Chat LMP demo subsystems for the public Texas2k (ACTIVSg2000) case. Synthetic study files, not ERCOT's.
+SUBSYSTEM 'EHV'
+   KV 300 400
+END
+SUBSYSTEM 'WEST'
+   AREA 5
+END
+END

@@ -1,0 +1,69 @@
+# Outlines drawn by hand for this project, in lon/lat (EPSG:4326), from general geography: the 49th parallel, the
+# Great Lakes and the rivers along the border, the 45th parallel, the Mexican border's surveyed straight lines and the
+# Rio Grande, and towns and bridges on either bank. They are approximate (a few kilometres along the border, more along coasts and provincial lines) and seed
+# only the weakest tier of the area assignment, the polygon prior (`footprints.py`). A few river-border vertices (the
+# Niagara, Detroit, St Clair and Rainy rivers, the St Lawrence near Cardinal, and the Rio Grande at El Paso, Reynosa
+# and Brownsville) were then adjusted so that OpenStreetMap's substations fall on the side their country label puts
+# them: those vertices were moved against OpenStreetMap data, and docs/osm-region.md names this use of it.
+#
+# `areas`: market areas that EIA-861 cannot give, because they lie outside the United States. A US county's cell
+# always wins over them near the border (`footprints.BORDER_M`), so a US station is never inside one.
+# `outside`: land beyond the US border that no area here claims. These are not areas: they only stop the US counties'
+# cells at the border. They overlap the areas freely.
+areas:
+  IESO:
+    # Ontario: the Manitoba line north from the Northwest Angle, north-east to Hudson Bay, the Hudson Bay and James Bay
+    # coasts (drawn offshore), the Quebec line south to Lake Timiskaming and down the Ottawa River, across Lac
+    # Saint-Francois to the St. Lawrence, then west along the US border through the rivers and lakes to Lake of the Woods.
+    wkt: >-
+      POLYGON((-95.153 49.384, -95.153 52.83, -88.95 56.86, -87.6 56.25, -85.0 55.6, -82.2 55.35, -81.9 54.0,
+      -81.7 53.0, -81.2 52.2, -80.4 51.6, -79.52 51.5, -79.52 47.65, -79.57 47.45, -79.47 47.3, -79.3 47.0,
+      -79.1 46.72, -78.7 46.31, -78.28 46.25, -77.68 46.19, -77.4 46.04, -77.12 45.84, -76.9 45.8, -76.67 45.58,
+      -76.25 45.48, -76.05 45.5, -75.85 45.4, -75.71 45.425, -75.55 45.47, -75.4 45.53, -75.0 45.575, -74.65 45.62,
+      -74.38 45.555, -74.34 45.23, -74.62 45.0, -74.74 44.99, -74.8 45.005, -74.95 44.98, -75.2 44.88, -75.32 44.824,
+      -75.38 44.772, -75.49 44.7, -75.67 44.577, -75.85 44.42, -75.98 44.355, -76.18 44.22, -76.36 44.145, -76.45 44.1,
+      -76.52 43.95, -76.8 43.68, -77.5 43.62, -78.5 43.62, -79.06 43.265, -79.045 43.155, -79.044 43.14, -79.062 43.118,
+      -79.075 43.08, -79.02 43.06, -79.01 42.98, -78.95 42.95, -78.92 42.92, -78.905 42.905, -78.93 42.87, -79.3 42.7,
+      -80.0 42.42, -80.8 42.3, -81.6 42.0, -82.3 41.73, -82.68 41.67, -82.85 41.75, -83.07 41.93, -83.12 42.03,
+      -83.135 42.1, -83.13 42.2, -83.108 42.28, -83.075 42.31, -83.03 42.327, -83.0 42.333, -82.96 42.338, -82.93 42.35,
+      -82.75 42.45, -82.6 42.55, -82.53 42.62, -82.485 42.71, -82.468 42.76, -82.46 42.9, -82.414 42.97, -82.417 43.0,
+      -82.42 43.06, -82.15 43.6,
+      -82.25 44.3, -82.55 45.0, -83.1 45.55, -83.45 45.85, -83.47 46.02, -83.6 46.08, -83.9 46.1, -84.08 46.25,
+      -84.08 46.42, -84.2 46.5, -84.36 46.507, -84.5 46.51, -84.6 46.55, -84.82 46.85, -85.9 47.35, -87.0 47.75,
+      -87.9 48.05, -88.4 48.3, -89.05 48.12, -89.58 48.0, -89.95 48.05, -90.4 48.1, -90.8 48.1, -90.9 48.23,
+      -91.55 48.08, -91.85 48.22, -92.15 48.35, -92.64 48.5, -93.0 48.6, -93.4 48.609, -93.67 48.612, -93.85 48.624,
+      -93.97 48.633, -94.25 48.665, -94.58 48.716, -94.69 48.84, -94.85 49.0, -94.83 49.32, -95.153 49.384))
+outside:
+  CANADA_WEST:
+    # north of the 49th parallel from Lake of the Woods to the Strait of Georgia, then down Haro Strait and out the
+    # Strait of Juan de Fuca (Point Roberts stays out: it is south of the parallel)
+    wkt: >-
+      POLYGON((-131.0 56.0, -95.153 56.0, -95.153 49.0, -123.32 49.0, -123.02 48.78, -123.27 48.65, -123.22 48.45,
+      -123.4 48.25, -124.0 48.3, -124.73 48.49, -131.0 48.5, -131.0 56.0))
+  CANADA_EAST:
+    # Quebec and the Maritimes: the 45th parallel from the St. Lawrence, Maine's border with Quebec along the height of
+    # land, the St. Francis and St. John rivers, the meridian line south to the St. Croix, and the St. Croix to
+    # Passamaquoddy Bay. It also covers Ontario north of the St. Lawrence and of 44.6 deg N, so that no strip of Quebec
+    # is left between it and IESO's outline; the overlap is harmless, since these masks only stop US cells.
+    wkt: >-
+      POLYGON((-74.62 45.0, -71.5 45.013, -71.084 45.305, -70.81 45.4, -70.4 45.8, -70.3 46.1, -70.05 46.42,
+      -69.22 47.46, -68.89 47.18, -68.59 47.25, -68.32 47.36, -68.15 47.31, -67.94 47.16, -67.79 47.07,
+      -67.78 45.94, -67.8 45.7, -67.6 45.6, -67.43 45.57, -67.45 45.4, -67.28 45.19, -67.1 45.08, -66.98 44.86,
+      -66.95 44.6, -66.5 44.0, -60.0 43.0, -60.0 56.0, -79.6 56.0, -79.6 44.6, -76.0 44.6, -75.5 44.85, -75.0 45.05,
+      -74.8 45.06, -74.62 45.0))
+  BAHAMAS:
+    # everything east of 79.4 deg W at the latitudes of the Bahamas, short of Florida's Atlantic coast
+    wkt: "POLYGON((-79.4 20.5, -72.5 20.5, -72.5 27.6, -79.4 27.6, -79.4 20.5))"
+  MEXICO:
+    # the straight line from the Pacific to the Colorado River, the river south, the lines to Nogales and along
+    # 31.33 deg N and 31.78 deg N to the Rio Grande, then the Rio Grande to the Gulf of Mexico
+    wkt: >-
+      POLYGON((-117.124 32.534, -114.719 32.718, -114.81 32.49, -111.075 31.332, -108.208 31.332, -108.208 31.784,
+      -106.53 31.784, -106.487 31.745, -106.45 31.765, -106.4 31.722, -106.335 31.672, -106.2 31.53, -106.08 31.43,
+      -105.85 31.27, -105.5 30.95,
+      -105.0 30.6, -104.68 30.12, -104.37 29.53, -103.78 29.25, -103.55 29.14, -103.25 28.97, -102.95 29.17,
+      -102.65 29.62, -102.4 29.77, -101.56 29.76, -101.06 29.45, -100.93 29.3, -100.5 28.69, -100.25 28.3,
+      -99.9 27.85, -99.51 27.49, -99.45 27.15, -99.27 26.87, -99.17 26.55, -99.02 26.39, -98.82 26.35,
+      -98.55 26.24, -98.33 26.14, -98.27 26.095, -98.18 26.06, -97.95 26.05, -97.7 25.99, -97.55 25.915, -97.5 25.893,
+      -97.42 25.855, -97.15 25.96, -96.5 25.96, -96.5 22.0, -119.5 22.0, -119.5 32.3,
+      -117.124 32.534))

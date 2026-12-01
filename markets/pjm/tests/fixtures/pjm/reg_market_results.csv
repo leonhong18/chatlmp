@@ -1,0 +1,4 @@
+datetime_beginning_utc,datetime_beginning_ept,requirement,regd_ssmw,rega_ssmw,regd_procure,rega_procure,total_mw,deficiency,rto_perfscore,rega_mileage,regd_mileage,rega_hourly,regd_hourly,is_approved,modified_datetime_utc
+7/14/2026 4:00:00 AM,7/14/2026 12:00:00 AM,10.20,10.30,10.40,10.50,10.60,10.70,10.80,10.90,11.00,11.10,11.20,11.30,TRUE,
+7/14/2026 5:00:00 AM,7/14/2026 1:00:00 AM,10.95,11.05,11.15,11.25,11.35,11.45,11.55,11.65,11.75,11.85,11.95,12.05,TRUE,
+7/14/2026 6:00:00 AM,7/14/2026 2:00:00 AM,11.70,11.80,11.90,12.00,12.10,12.20,12.30,12.40,12.50,12.60,12.70,12.80,TRUE,

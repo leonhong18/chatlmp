@@ -1,0 +1,38 @@
+/* The Markets view's styles, on the core's tokens (frontend/src/styles/app.css, pages.css). */
+.markets .mk-tabs { margin: 0 0 12px; }
+.markets .mk-ctl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+.markets .mk-day { display: inline-flex; align-items: center; gap: 6px; }
+.markets .mk-day input[type='date'] { width: auto; font: 12px var(--m-data); }
+.markets .mk-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.markets .tile.ok .tile-v { color: var(--m-fg); }
+.markets .tile.warn { border-color: var(--g-warn, var(--m-rule)); }
+.markets .mk-muted { color: var(--m-muted); font-size: 11.5px; }
+.markets .mk-tbl td, .markets .mk-tbl th { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.markets .mk-tbl tbody tr { cursor: default; }
+.markets .mk-tbl tr.mk-all td { font-weight: 600; }
+.markets .mk-tbl tr.mk-pen td { background: color-mix(in srgb, var(--g-warn, #d97706) 8%, transparent); }
+.markets .mk-filter { width: 180px; font: 11.5px var(--m-body); }
+.markets .mk-stack { display: block; }
+.markets .mk-stack .mk-axis { stroke: var(--m-rule); stroke-width: 1; }
+.markets .mk-flag { display: inline-block; padding: 2px 7px; border-radius: 9px; font: 600 9.5px/1.3 var(--m-data); text-transform: uppercase;
+  letter-spacing: 0.05em; border: 1px solid currentColor; }
+.markets .mk-flag.ok { color: var(--m-fg); border-color: transparent; background: color-mix(in srgb, var(--m-accent) 16%, transparent); }
+.markets .mk-flag.bad, .markets .mk-flag.warn { color: var(--x-warn, var(--m-fg)); border-style: dashed; }
+.markets .mk-flag.none { color: var(--m-muted); border-style: dotted; }
+.markets .mk-notes { margin: 0 2px 12px; padding: 0 0 0 18px; font-size: 12px; color: var(--m-muted); line-height: 1.5; }
+.markets .mk-notes li.bad { color: var(--m-fg); }
+/* the invented-data mark (panels/common.tsx Marks, markets.tsx InventedData): never mistaken for a note */
+.markets .mk-synthetic { display: flex; flex-direction: column; gap: 3px; margin: 0 0 12px; padding: 10px 14px; font-size: 12.5px;
+  border: 1px solid var(--g-warn, #d97706); border-left-width: 4px; border-radius: var(--m-radius);
+  background: color-mix(in srgb, var(--g-warn, #d97706) 10%, transparent); }
+.markets .mk-synthetic b { color: var(--x-warn, var(--m-fg)); text-transform: uppercase; letter-spacing: 0.04em; font-size: 11px; }
+.markets .mk-issues { margin: 0 0 10px; font-size: 12px; }
+.markets .mk-issues summary { cursor: pointer; color: var(--m-fg); }
+.markets .mk-missing { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 14px; padding: 12px 14px; border: 1px dashed var(--m-rule);
+  border-radius: var(--m-radius); font-size: 12.5px; }
+.markets .mk-missing span { color: var(--m-muted); }
+.markets .mk-missing small { color: var(--m-muted); font: 11px var(--m-data); }
+.markets .mk-map { position: relative; width: 100%; height: 360px; border-radius: var(--m-radius); overflow: hidden; }
+.markets .mk-sections { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.markets .pcard { margin-bottom: 12px; }
+@media (max-width: 900px) { .markets .mk-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

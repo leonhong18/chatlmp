@@ -1,0 +1,11 @@
+id,kind,name,station,kv,area,owner,lon,lat,effective_from,effective_to,source
+N00,pnode,Node zero,ALPHA,345,PJM,,-77.00,39.00,2025-01-01,,synthetic
+N01,pnode,Node one,ALPHA,138,PJM,,-77.10,39.10,2025-01-01,,synthetic
+N02,pnode,Node two,BRAVO,345,PJM,,-77.20,39.20,2025-01-01,,synthetic
+N03,pnode,Node three,BRAVO,138,PJM,,-77.30,39.30,2025-01-01,,synthetic
+N04,pnode,Node four,CHARLIE,230,PJM,,-77.40,39.40,2025-01-01,,synthetic
+N05,pnode,Node five,CHARLIE,230,PJM,,-77.50,39.50,2025-01-01,,synthetic
+N06,pnode,Node six,DELTA,500,PJM,,-77.60,39.60,2025-01-01,,synthetic
+N07,pnode,Node seven,DELTA,500,PJM,,,,2025-01-01,,synthetic
+N08,bus,Bus eight,ECHO,69,PJM,,-77.80,39.80,2025-01-01,,synthetic
+N09,bus,Bus nine,ECHO,69,PJM,,-77.90,39.90,2025-01-01,,synthetic

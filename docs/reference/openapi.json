@@ -1,0 +1,4329 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Chat LMP API",
+  "description": "Power flow, sensitivities, contingency analysis and DC-OPF for the Chat LMP UI. See docs/api.md.",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/cases": {
+   "get": {
+    "summary": "List Cases",
+    "description": "Every case, and which one is the default (`default`: the case the UI opens; none unless a plug-in's\nreconstructed case is built). `quick`: the line the welcome view's \"Start here\" offers the case with (a sample case), else null.\n`notice`: the notice the case's provider declares (cases/__init__.py), else null.",
+    "operationId": "list_cases_api_cases_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/tools": {
+   "get": {
+    "summary": "List Tools",
+    "operationId": "list_tools_api_tools_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions": {
+   "get": {
+    "summary": "List Sessions",
+    "description": "The open sessions, newest-used first (`chatlmp snapshot pull` hands the first to an agent).",
+    "operationId": "list_sessions_api_sessions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create Session",
+    "operationId": "create_session_api_sessions_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreateSession"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/snapshot": {
+   "post": {
+    "summary": "Snapshot Session",
+    "description": "Save the live session as an agent snapshot (case + edits by content hash) and say how to run it.",
+    "operationId": "snapshot_session_api_sessions__sid__snapshot_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/SnapshotReq"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Req"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/jobs": {
+   "delete": {
+    "summary": "Cancel Session Jobs",
+    "description": "Stop the session's background jobs (N-1, SCOPF, transfer and hosting studies): the UI leaves a session behind\non every case switch. The session stays open. A session already gone (closed or evicted) has no jobs: nothing to\nstop, so that is not an error either.",
+    "operationId": "cancel_session_jobs_api_sessions__sid__jobs_delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/network": {
+   "get": {
+    "summary": "Get Network",
+    "operationId": "get_network_api_sessions__sid__network_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/state": {
+   "get": {
+    "summary": "Get State",
+    "operationId": "get_state_api_sessions__sid__state_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/solve": {
+   "post": {
+    "summary": "Solve",
+    "operationId": "solve_api_sessions__sid__solve_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SolveReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/edit": {
+   "post": {
+    "summary": "Edit",
+    "description": "Apply one edit (any op of `chatlmp edits`: the operating-point ops, and add_bus, add_branch, add_gen,\nadd_load, remove and set on the network) and re-solve in the session's current mode (`?solve=none|dc|ac`\noverrides). Integer `branch` and `gen` fields are positions in the network payload.",
+    "operationId": "edit_api_sessions__sid__edit_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EditReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/undo": {
+   "post": {
+    "summary": "Undo",
+    "operationId": "undo_api_sessions__sid__undo_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/redo": {
+   "post": {
+    "summary": "Redo",
+    "operationId": "redo_api_sessions__sid__redo_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/edits": {
+   "put": {
+    "summary": "Put Edits",
+    "description": "Make these the undo history's edits (the edit list's remove and put back): the edits from the first one that\ndiffers are undone and the rest applied as new edits, all or nothing, then re-solve as an edit does (`?solve=`).\n`version` is the history version the list was read at: 409, changing nothing, when the session has moved since. A\nlist equal to the history changes nothing (no redo lost, nothing broadcast).",
+    "operationId": "put_edits_api_sessions__sid__edits_put",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EditsReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/elements": {
+   "get": {
+    "summary": "Get Elements",
+    "description": "Every editable attribute of some branches, units and buses (with their loads), now and in the case (`base`,\nnull for an element an edit added): the inspectors' editors.",
+    "operationId": "get_elements_api_sessions__sid__elements_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "branch",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "description": "branches: positions in the network payload, comma-separated",
+       "default": "",
+       "title": "Branch"
+      },
+      "description": "branches: positions in the network payload, comma-separated"
+     },
+     {
+      "name": "gen",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "description": "units: positions in the network payload, comma-separated",
+       "default": "",
+       "title": "Gen"
+      },
+      "description": "units: positions in the network payload, comma-separated"
+     },
+     {
+      "name": "bus",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "description": "buses, each with its loads: positions in the network payload, comma-separated",
+       "default": "",
+       "title": "Bus"
+      },
+      "description": "buses, each with its loads: positions in the network payload, comma-separated"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/reproduce": {
+   "post": {
+    "summary": "Post Reproduce",
+    "description": "The CLI command and the MCP call that run a command (dc, ac, opf, or scopf with its options) on the session's\ncase with its edits: the edit list's Copy as CLI and Copy as MCP. Changes nothing in the session (a cost table it\nloaded is written to a file the command names: `agent.reproduce`).",
+    "operationId": "post_reproduce_api_sessions__sid__reproduce_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReproduceReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/approximations": {
+   "get": {
+    "summary": "Lab",
+    "operationId": "lab_api_approximations_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/approximations": {
+   "get": {
+    "summary": "Get Approx",
+    "operationId": "get_approx_api_sessions__sid__approximations_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "summary": "Put Approx",
+    "description": "Change session settings (`approx.ApproxUpdate`: each setting takes only its own type and values; a body with\nany bad setting changes nothing). `engine` sets the engine of every operation at once; `engine_dc`, `engine_ac`,\n`engine_opf` and `engine_scopf` one each.",
+    "operationId": "put_approx_api_sessions__sid__approximations_put",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/lodf/{branch}": {
+   "get": {
+    "tags": [
+     "outage"
+    ],
+    "summary": "Get Lodf",
+    "description": "Line outage distribution factors for one branch outage (fraction of its pre-outage flow moved).",
+    "operationId": "get_lodf_api_sessions__sid__lodf__branch__get",
+    "parameters": [
+     {
+      "name": "branch",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Branch"
+      }
+     },
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/post-outage/{branch}": {
+   "get": {
+    "tags": [
+     "outage"
+    ],
+    "summary": "Get Post Outage",
+    "description": "Post-outage branch flows for one outage, exact for the DC model (radial outages included), applied\nto the current state's flows: AC real power when the session solves AC and its last AC solution is of this state\n(not of the state before an edit left unsolved, or before an AC solve that diverged), else DC. `base` says which.",
+    "operationId": "get_post_outage_api_sessions__sid__post_outage__branch__get",
+    "parameters": [
+     {
+      "name": "branch",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Branch"
+      }
+     },
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/ptdf": {
+   "post": {
+    "tags": [
+     "transfer"
+    ],
+    "summary": "Post Ptdf",
+    "description": "Power transfer distribution factors for a source→sink transfer (bus, area, zone or bus set).",
+    "operationId": "post_ptdf_api_sessions__sid__ptdf_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TransferReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/atc": {
+   "post": {
+    "tags": [
+     "transfer"
+    ],
+    "summary": "Post Atc",
+    "description": "FCITC of each direction with contingencies, blocking: the limiter table (element, contingency, PTDF/OTDF,\nheadroom, status) and the AC confirmation of the most limiting pairs.",
+    "operationId": "post_atc_api_sessions__sid__atc_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AtcRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/atc/jobs": {
+   "post": {
+    "tags": [
+     "transfer"
+    ],
+    "summary": "Start Atc Job",
+    "description": "Start an FCITC run in the background (progress over the websocket); poll GET .../atc/jobs/current.",
+    "operationId": "start_atc_job_api_sessions__sid__atc_jobs_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AtcRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/atc/jobs/current": {
+   "get": {
+    "tags": [
+     "transfer"
+    ],
+    "summary": "Get Atc Job",
+    "operationId": "get_atc_job_api_sessions__sid__atc_jobs_current_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "transfer"
+    ],
+    "summary": "Cancel Atc Job",
+    "operationId": "cancel_atc_job_api_sessions__sid__atc_jobs_current_delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/atc/flows/{direction}/{rank}": {
+   "get": {
+    "tags": [
+     "transfer"
+    ],
+    "summary": "Get Atc Flows",
+    "description": "Post-contingency flows of limiter `rank` (1-based) of a direction, with its transfer limit applied.",
+    "operationId": "get_atc_flows_api_sessions__sid__atc_flows__direction___rank__get",
+    "parameters": [
+     {
+      "name": "direction",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Direction"
+      }
+     },
+     {
+      "name": "rank",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Rank"
+      }
+     },
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/hosting": {
+   "post": {
+    "tags": [
+     "hosting"
+    ],
+    "summary": "Post Hosting",
+    "description": "Injection capability and load hosting at every candidate bus with N-1, blocking (the UI uses the job).",
+    "operationId": "post_hosting_api_sessions__sid__hosting_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HostingRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/hosting/jobs": {
+   "post": {
+    "tags": [
+     "hosting"
+    ],
+    "summary": "Start Hosting Job",
+    "description": "Start the hosting screen in the background: DC screen on the worker pool, then AC confirmation.",
+    "operationId": "start_hosting_job_api_sessions__sid__hosting_jobs_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HostingRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/hosting/jobs/current": {
+   "get": {
+    "tags": [
+     "hosting"
+    ],
+    "summary": "Get Hosting Job",
+    "operationId": "get_hosting_job_api_sessions__sid__hosting_jobs_current_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "hosting"
+    ],
+    "summary": "Cancel Hosting Job",
+    "operationId": "cancel_hosting_job_api_sessions__sid__hosting_jobs_current_delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/hosting/site/{index}": {
+   "get": {
+    "tags": [
+     "hosting"
+    ],
+    "summary": "Get Hosting Site",
+    "description": "One candidate's capability and limiter, with the post-contingency flows at that capability (click-through).",
+    "operationId": "get_hosting_site_api_sessions__sid__hosting_site__index__get",
+    "parameters": [
+     {
+      "name": "index",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Index"
+      }
+     },
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "side",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "gen",
+        "load"
+       ],
+       "type": "string",
+       "default": "gen",
+       "title": "Side"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/contingency": {
+   "post": {
+    "tags": [
+     "contingency"
+    ],
+    "summary": "Post Contingency",
+    "description": "N-1 over every in-service branch, blocking: DC LODF screen, then AC on the worst `ac_top_k` (all by\ndefault). The UI uses the background job below.",
+    "operationId": "post_contingency_api_sessions__sid__contingency_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CtgReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/contingency/jobs": {
+   "post": {
+    "tags": [
+     "contingency"
+    ],
+    "summary": "Start Contingency Job",
+    "description": "Start N-1 in the background. Returns at once with the DC-ranked list; poll the job for AC results\nas they land (worst DC outages first), progress and the ETA. Starting a new run cancels the previous one.",
+    "operationId": "start_contingency_job_api_sessions__sid__contingency_jobs_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CtgReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/contingency/sets": {
+   "get": {
+    "tags": [
+     "contingency"
+    ],
+    "summary": "Get Contingency Sets",
+    "description": "What can be run: N-1 over every in-service branch, and the case's imported list and monitored set.",
+    "operationId": "get_contingency_sets_api_sessions__sid__contingency_sets_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/contingency/jobs/current": {
+   "get": {
+    "tags": [
+     "contingency"
+    ],
+    "summary": "Get Contingency Job",
+    "description": "The running or last N-1 run: partial or final ranking, progress, ETA, and whether the network changed.",
+    "operationId": "get_contingency_job_api_sessions__sid__contingency_jobs_current_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 60,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "contingency"
+    ],
+    "summary": "Cancel Contingency Job",
+    "description": "Cancel the running N-1: queued outages are dropped, solves in flight finish. Results so far stay. With no run\nin this session, nothing to cancel: `{\"job\": null}`, as the other tools' jobs answer.",
+    "operationId": "cancel_contingency_job_api_sessions__sid__contingency_jobs_current_delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 60,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/contingency/estimate": {
+   "get": {
+    "tags": [
+     "contingency"
+    ],
+    "summary": "Get Contingency Estimate",
+    "description": "Expected wall time of a full AC N-1: a few timed outage solves × outages ÷ workers.",
+    "operationId": "get_contingency_estimate_api_sessions__sid__contingency_estimate_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/opf": {
+   "post": {
+    "tags": [
+     "opf"
+    ],
+    "summary": "Post Opf",
+    "description": "DC optimal power flow: LMPs, binding constraints and shadow prices.",
+    "operationId": "post_opf_api_sessions__sid__opf_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OPFReq"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/scopf": {
+   "post": {
+    "tags": [
+     "opf"
+    ],
+    "summary": "Post Scopf",
+    "description": "Security-constrained DC-OPF with optional AS co-optimisation, blocking: dispatch, λ and LMP components,\nbinding (element, contingency) pairs with shadow prices, MCPCs. Deterministic for the same inputs.",
+    "operationId": "post_scopf_api_sessions__sid__scopf_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScopfRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/scopf/jobs": {
+   "post": {
+    "tags": [
+     "opf"
+    ],
+    "summary": "Start Scopf Job",
+    "description": "Start a SCOPF in the background; each constraint-generation iteration is broadcast as it lands.",
+    "operationId": "start_scopf_job_api_sessions__sid__scopf_jobs_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScopfRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/scopf/jobs/current": {
+   "get": {
+    "tags": [
+     "opf"
+    ],
+    "summary": "Get Scopf Job",
+    "description": "The running or last SCOPF: state, iterations so far, and the result once done.",
+    "operationId": "get_scopf_job_api_sessions__sid__scopf_jobs_current_get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "opf"
+    ],
+    "summary": "Cancel Scopf Job",
+    "description": "Stop the running SCOPF after its current iteration.",
+    "operationId": "cancel_scopf_job_api_sessions__sid__scopf_jobs_current_delete",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/scopf/flows/{contingency}": {
+   "get": {
+    "tags": [
+     "opf"
+    ],
+    "summary": "Get Scopf Flows",
+    "description": "Every branch's flow after one contingency (−1: base case) at the last SCOPF dispatch.",
+    "operationId": "get_scopf_flows_api_sessions__sid__scopf_flows__contingency__get",
+    "parameters": [
+     {
+      "name": "contingency",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Contingency"
+      }
+     },
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/timeseries/jobs": {
+   "post": {
+    "tags": [
+     "timeseries"
+    ],
+    "summary": "Start Timeseries",
+    "description": "Start (or find) the time-series run of this session's case and edits.",
+    "operationId": "start_timeseries_api_sessions__sid__timeseries_jobs_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TimeseriesRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/scopf/schema": {
+   "get": {
+    "summary": "Scopf Schema",
+    "description": "JSON Schema of the SCOPF options (the body of POST .../scopf).",
+    "operationId": "scopf_schema_api_scopf_schema_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/uploads": {
+   "get": {
+    "tags": [
+     "uploads"
+    ],
+    "summary": "List Uploads",
+    "operationId": "list_uploads_api_uploads_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "uploads"
+    ],
+    "summary": "New Upload",
+    "operationId": "new_upload_api_uploads_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewUpload"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/uploads/{uid}/files/{name}": {
+   "put": {
+    "tags": [
+     "uploads"
+    ],
+    "summary": "Put File",
+    "description": "Store one file, whole or not at all: it arrives under a temporary name and replaces any file of its name only\nonce complete.",
+    "operationId": "put_file_api_uploads__uid__files__name__put",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     },
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "uploads"
+    ],
+    "summary": "Delete File",
+    "description": "Remove one file from the upload, so an import that a file made fail can be run again without it. Nothing is\nre-imported here: the model changes at the next import.",
+    "operationId": "delete_file_api_uploads__uid__files__name__delete",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     },
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/uploads/{uid}/import": {
+   "post": {
+    "tags": [
+     "uploads"
+    ],
+    "summary": "Import Upload",
+    "operationId": "import_upload_api_uploads__uid__import_post",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/uploads/{uid}": {
+   "get": {
+    "tags": [
+     "uploads"
+    ],
+    "summary": "Get Upload",
+    "operationId": "get_upload_api_uploads__uid__get",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "uploads"
+    ],
+    "summary": "Delete Upload",
+    "operationId": "delete_upload_api_uploads__uid__delete",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sessions/{sid}/costs/{name}": {
+   "put": {
+    "tags": [
+     "uploads"
+    ],
+    "summary": "Put Costs",
+    "description": "Load generator costs into the session as its \"uploaded\" cost model and switch to it. The file is\nparsed from a temporary folder first: one that fails is refused (422) and kept nowhere. For an uploaded case a\nfile that parses is kept with the upload (in its `costs/` folder, never with the model's files), so the costs\ncome back when it is reopened; a PyPSA upload keeps its own costs, so there the file is not kept and the reply's\nreport says so.",
+    "operationId": "put_costs_api_sessions__sid__costs__name__put",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     },
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs": {
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "List Runs",
+    "operationId": "list_runs_api_runs_get",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "name": "state",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "State"
+      }
+     },
+     {
+      "name": "case",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Case"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs/{run_id}": {
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "Show Run",
+    "operationId": "show_run_api_runs__run_id__get",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 20,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs/{run_id}/open": {
+   "post": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "Open Run",
+    "operationId": "open_run_api_runs__run_id__open_post",
+    "parameters": [
+     {
+      "name": "run_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Run Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/OpenReq"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Req"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/agent": {
+   "get": {
+    "tags": [
+     "runs"
+    ],
+    "summary": "Agent Info",
+    "description": "The welcome view's Agents card and the palette: the CLI, the MCP server and the line that connects Claude Code,\nand where this server keeps its data, its agents' runs and each plug-in's own stores (the e2e smoke drives the CLI\nagainst the same, and refuses servers that keep any of them in shared data: tests/e2e/sandbox.py).",
+    "operationId": "agent_info_api_agent_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/timeseries/jobs/{job}": {
+   "get": {
+    "tags": [
+     "timeseries"
+    ],
+    "summary": "Get Job",
+    "description": "A run's state and progress, with every hour's row, the run summary and the top pairs once it is done.",
+    "operationId": "get_job_api_timeseries_jobs__job__get",
+    "parameters": [
+     {
+      "name": "job",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "timeseries"
+    ],
+    "summary": "Cancel Job",
+    "operationId": "cancel_job_api_timeseries_jobs__job__delete",
+    "parameters": [
+     {
+      "name": "job",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/timeseries/jobs/{job}/hours/{ts}": {
+   "get": {
+    "tags": [
+     "timeseries"
+    ],
+    "summary": "Get Hour",
+    "description": "One hour of a run: bus prices with their energy and congestion terms, branch flows, loading and shadow\nprices, the binding pairs (worst first) with each one's shift factor by zone.",
+    "operationId": "get_hour_api_timeseries_jobs__job__hours__ts__get",
+    "parameters": [
+     {
+      "name": "job",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job"
+      }
+     },
+     {
+      "name": "ts",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Ts"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/timeseries/inputs": {
+   "get": {
+    "tags": [
+     "timeseries"
+    ],
+    "summary": "List Inputs",
+    "description": "Where a run's hours can come from: the plug-ins' named providers (the default first), and the bundled\nsynthetic day (an inputs file: docs/timeseries.md, \"The inputs file\").",
+    "operationId": "list_inputs_api_timeseries_inputs_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "timeseries"
+    ],
+    "summary": "Upload Inputs",
+    "description": "Store an inputs file (the request body: CSV or Parquet) under the data directory, named by its content, and\ncheck it. Its `inputs` is what a run then takes.",
+    "operationId": "upload_inputs_api_timeseries_inputs_post",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "inputs.csv",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/tiles/basemap.pmtiles": {
+   "get": {
+    "summary": "Basemap",
+    "description": "The archive, or the byte range a PMTiles client asks for. The route is a GET any page may request (a cross-site\n`<video src>` asks for `bytes=0-`), so a range is streamed in chunks, never read into memory whole.",
+    "operationId": "basemap_tiles_basemap_pmtiles_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "head": {
+    "summary": "Basemap",
+    "description": "The archive, or the byte range a PMTiles client asks for. The route is a GET any page may request (a cross-site\n`<video src>` asks for `bytes=0-`), so a range is streamed in chunks, never read into memory whole.",
+    "operationId": "basemap_tiles_basemap_pmtiles_head",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/fonts/{stack}/{rng}.pbf": {
+   "get": {
+    "summary": "Glyphs",
+    "description": "Map glyphs: the copied Latin ranges, and an empty PBF for any other range (MapLibre skips it).",
+    "operationId": "glyphs_fonts__stack___rng__pbf_get",
+    "parameters": [
+     {
+      "name": "stack",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Stack"
+      }
+     },
+     {
+      "name": "rng",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Rng"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AtcRequest": {
+    "properties": {
+     "contingencies": {
+      "type": "string",
+      "enum": [
+       "n1",
+       "imported",
+       "none"
+      ],
+      "title": "Contingencies",
+      "description": "n1: every in-service branch; imported: the case's .con list; none: base case only",
+      "default": "n1"
+     },
+     "monitored": {
+      "type": "string",
+      "enum": [
+       "all",
+       "imported"
+      ],
+      "title": "Monitored",
+      "description": "all: every rated in-service branch; imported: the case's .mon set (branches, interfaces)",
+      "default": "all"
+     },
+     "monitor_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Monitor Min Kv",
+      "description": "monitor only branches at or above this kV",
+      "default": 0.0
+     },
+     "contingency_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Contingency Min Kv",
+      "description": "N-1 only over branches at or above this kV",
+      "default": 0.0
+     },
+     "rating": {
+      "type": "string",
+      "enum": [
+       "a",
+       "b"
+      ],
+      "title": "Rating",
+      "description": "post-contingency limit: rate A, or rate B where set",
+      "default": "a"
+     },
+     "min_tdf": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Min Tdf",
+      "description": "a |PTDF| or |OTDF| below this cannot limit the transfer",
+      "default": 0.03
+     },
+     "ac_top": {
+      "type": "integer",
+      "maximum": 200.0,
+      "minimum": 0.0,
+      "title": "Ac Top",
+      "description": "AC-confirm this many of the most limiting results (0: DC only)",
+      "default": 5
+     },
+     "islanding": {
+      "type": "string",
+      "enum": [
+       "skip",
+       "include"
+      ],
+      "title": "Islanding",
+      "description": "single-branch outages that island buses: skipped (counted) or included with the island's injection lost and picked up by the reference",
+      "default": "skip"
+     },
+     "limiters": {
+      "type": "integer",
+      "maximum": 20000.0,
+      "minimum": 1.0,
+      "title": "Limiters",
+      "description": "limiter rows kept per direction, most limiting first",
+      "default": 50
+     },
+     "directions": {
+      "items": {
+       "$ref": "#/components/schemas/Direction"
+      },
+      "type": "array",
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Directions"
+     },
+     "basis": {
+      "type": "string",
+      "enum": [
+       "gen",
+       "load"
+      ],
+      "title": "Basis",
+      "default": "gen"
+     },
+     "limit": {
+      "type": "integer",
+      "maximum": 5000.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "default": 50
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "directions"
+    ],
+    "title": "AtcRequest"
+   },
+   "CreateSession": {
+    "properties": {
+     "case": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Case"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "dc",
+       "ac"
+      ],
+      "title": "Mode",
+      "default": "dc"
+     },
+     "snapshot": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot"
+     },
+     "edits": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Edits"
+     }
+    },
+    "type": "object",
+    "title": "CreateSession"
+   },
+   "CtgReq": {
+    "properties": {
+     "ac_top_k": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ac Top K"
+     },
+     "limit": {
+      "type": "integer",
+      "maximum": 5000.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "default": 60
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "n1",
+       "imported"
+      ],
+      "title": "Source",
+      "description": "every branch, or the case's imported .con list",
+      "default": "n1"
+     },
+     "monitored": {
+      "type": "boolean",
+      "title": "Monitored",
+      "description": "apply the case's imported monitored set (.mon), when it has one",
+      "default": true
+     }
+    },
+    "type": "object",
+    "title": "CtgReq"
+   },
+   "Direction": {
+    "properties": {
+     "source": {
+      "$ref": "#/components/schemas/chatlmp__present__transfer__Endpoint"
+     },
+     "sink": {
+      "$ref": "#/components/schemas/chatlmp__present__transfer__Endpoint"
+     }
+    },
+    "type": "object",
+    "required": [
+     "source",
+     "sink"
+    ],
+    "title": "Direction",
+    "description": "A transfer direction: source and sink endpoints. As a string: `area:5>area:8` (CLI shorthand)."
+   },
+   "EditReq": {
+    "properties": {
+     "op": {
+      "type": "string",
+      "title": "Op"
+     }
+    },
+    "additionalProperties": true,
+    "type": "object",
+    "required": [
+     "op"
+    ],
+    "title": "EditReq"
+   },
+   "EditsReq": {
+    "properties": {
+     "version": {
+      "type": "integer",
+      "title": "Version",
+      "description": "the history `version` the list was computed from: when the session has moved on since (another edit, an undo, a redo), the answer is 409 and nothing changes"
+     },
+     "edits": {
+      "items": {
+       "anyOf": [
+        {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Edits",
+      "description": "the undo history's edits as they should be, in order, in the CLI's terms (each history entry's `op`, or `--edit` shorthand): integer `branch` and `gen` are case rows, as the history logs them, not positions in the network payload"
+     }
+    },
+    "type": "object",
+    "required": [
+     "version",
+     "edits"
+    ],
+    "title": "EditsReq"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HostingRequest": {
+    "properties": {
+     "contingencies": {
+      "type": "string",
+      "enum": [
+       "n1",
+       "imported",
+       "none"
+      ],
+      "title": "Contingencies",
+      "description": "n1: every in-service branch; imported: the case's .con list; none: base case only",
+      "default": "n1"
+     },
+     "monitored": {
+      "type": "string",
+      "enum": [
+       "all",
+       "imported"
+      ],
+      "title": "Monitored",
+      "description": "all: every rated in-service branch; imported: the case's .mon set (branches, interfaces)",
+      "default": "all"
+     },
+     "monitor_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Monitor Min Kv",
+      "description": "monitor only branches at or above this kV",
+      "default": 0.0
+     },
+     "contingency_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Contingency Min Kv",
+      "description": "N-1 only over branches at or above this kV",
+      "default": 0.0
+     },
+     "rating": {
+      "type": "string",
+      "enum": [
+       "a",
+       "b"
+      ],
+      "title": "Rating",
+      "description": "post-contingency limit: rate A, or rate B where set",
+      "default": "a"
+     },
+     "min_tdf": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.005,
+      "title": "Min Tdf",
+      "description": "a |PTDF| or |OTDF| below this cannot limit the site",
+      "default": 0.03
+     },
+     "ac_top": {
+      "type": "integer",
+      "maximum": 200.0,
+      "minimum": 0.0,
+      "title": "Ac Top",
+      "description": "AC-confirm the binding limiter of this many best sites per side",
+      "default": 10
+     },
+     "min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Min Kv",
+      "description": "candidate buses at or above this kV",
+      "default": 138.0
+     },
+     "buses": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Buses",
+      "description": "candidate buses by external number (overrides min_kv)"
+     },
+     "balance": {
+      "type": "string",
+      "enum": [
+       "gen",
+       "load"
+      ],
+      "title": "Balance",
+      "description": "who balances the injection or serves the withdrawal: online units by capacity, or loads",
+      "default": "gen"
+     },
+     "max_mw": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Max Mw",
+      "description": "study up to this many MW per bus (larger shows as ≥ max_mw)",
+      "default": 3000.0
+     },
+     "near": {
+      "type": "number",
+      "maximum": 4.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Near",
+      "description": "ε as a share of min_tdf: contingencies with |LODF| below ε are bounded as a family (speed only; the result is exact either way)",
+      "default": 1.0
+     },
+     "limit": {
+      "type": "integer",
+      "maximum": 5000.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "default": 25
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "HostingRequest"
+   },
+   "NewUpload": {
+    "properties": {
+     "title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     }
+    },
+    "type": "object",
+    "title": "NewUpload"
+   },
+   "OPFReq": {
+    "properties": {
+     "backend": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "highs",
+         "linopy"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Backend"
+     },
+     "segments": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Segments",
+      "description": "pieces per unit's offer curve: more approach the quadratic-cost answer",
+      "default": 4
+     }
+    },
+    "type": "object",
+    "title": "OPFReq"
+   },
+   "OpenReq": {
+    "properties": {
+     "scenario": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scenario"
+     }
+    },
+    "type": "object",
+    "title": "OpenReq"
+   },
+   "Outage": {
+    "properties": {
+     "branch": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Branch",
+      "description": "a branch, as edits name it: its case row, its name or from-to[-ckt] in bus numbers"
+     },
+     "gen": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gen",
+      "description": "or a unit, as edits name it: its case row or its name"
+     },
+     "start": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start",
+      "description": "first hour out, as its hour-ending time (YYYY-MM-DDTHH:00)"
+     },
+     "end": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "End",
+      "description": "last hour out, as its hour-ending time"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Outage",
+    "description": "One element out of service over a window of hours (both ends inclusive; omit one for an open end)."
+   },
+   "ReproduceReq": {
+    "properties": {
+     "command": {
+      "type": "string",
+      "enum": [
+       "dc",
+       "ac",
+       "opf",
+       "scopf"
+      ],
+      "title": "Command",
+      "description": "the command to run the edits with",
+      "default": "dc"
+     },
+     "options": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ScopfOptions"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "scopf: the run's options (an OPF result's `scopf.options`); each that differs from its default becomes a flag"
+     }
+    },
+    "type": "object",
+    "title": "ReproduceReq"
+   },
+   "ScopfOptions": {
+    "properties": {
+     "contingencies": {
+      "type": "string",
+      "enum": [
+       "n1",
+       "imported",
+       "none"
+      ],
+      "title": "Contingencies",
+      "description": "n1: every in-service branch; imported: the case's .con list; none: base case only",
+      "default": "n1"
+     },
+     "monitored": {
+      "type": "string",
+      "enum": [
+       "all",
+       "imported"
+      ],
+      "title": "Monitored",
+      "description": "all: every rated in-service branch; imported: the case's .mon set (branches, interfaces)",
+      "default": "all"
+     },
+     "monitor_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Monitor Min Kv",
+      "description": "monitor only branches at or above this kV",
+      "default": 0.0
+     },
+     "contingency_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Contingency Min Kv",
+      "description": "N-1 only over branches at or above this kV",
+      "default": 0.0
+     },
+     "islanding": {
+      "type": "string",
+      "enum": [
+       "skip",
+       "include"
+      ],
+      "title": "Islanding",
+      "description": "single-branch outages that island buses: skipped (counted) or included with the island's load and generation lost and picked up by the reference",
+      "default": "skip"
+     },
+     "rating": {
+      "type": "string",
+      "enum": [
+       "a",
+       "b"
+      ],
+      "title": "Rating",
+      "description": "post-contingency limit: rate A (normal) or rate B (emergency) where set",
+      "default": "a"
+     },
+     "reserves": {
+      "type": "string",
+      "enum": [
+       "off",
+       "fixed",
+       "asdc"
+      ],
+      "title": "Reserves",
+      "description": "AS co-optimisation: off, fixed requirements, or ERCOT AS demand curves (NP 4.4.12)",
+      "default": "off"
+     },
+     "as_requirement": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "As Requirement",
+      "description": "MW per product (REGUP, REGDN, RRS, ECRS, NSPIN); default: the 2026 AS Plan median"
+     },
+     "reference": {
+      "type": "string",
+      "enum": [
+       "slack",
+       "load"
+      ],
+      "title": "Reference",
+      "description": "λ's reference: the case slack, or distributed over load (ERCOT's convention)",
+      "default": "slack"
+     },
+     "penalty": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Penalty",
+      "description": "$/MWh on a violated row; default: Att. P penalties by kV and base/contingency"
+     },
+     "slack": {
+      "type": "string",
+      "enum": [
+       "element",
+       "pair"
+      ],
+      "title": "Slack",
+      "description": "element: an element's contingency rows share one violation slack, so an unenforceable element pays its penalty once, on its worst contingency; pair: every (element, contingency) row has its own",
+      "default": "element"
+     },
+     "per_element": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Per Element",
+      "description": "violated contingencies added per element per iteration",
+      "default": 3
+     },
+     "max_rows_per_iteration": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Max Rows Per Iteration",
+      "default": 2000
+     },
+     "max_iterations": {
+      "type": "integer",
+      "maximum": 500.0,
+      "minimum": 1.0,
+      "title": "Max Iterations",
+      "default": 40
+     },
+     "tol_mw": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Tol Mw",
+      "description": "a flow this far over its limit counts as a violation",
+      "default": 0.0001
+     },
+     "segments": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Segments",
+      "description": "piecewise-linear segments per unit's cost curve",
+      "default": 4
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ScopfOptions",
+    "description": "Inputs of one SCOPF run besides the network state (the API body, CLI flags and MCP tool schema)."
+   },
+   "ScopfRequest": {
+    "properties": {
+     "contingencies": {
+      "type": "string",
+      "enum": [
+       "n1",
+       "imported",
+       "none"
+      ],
+      "title": "Contingencies",
+      "description": "n1: every in-service branch; imported: the case's .con list; none: base case only",
+      "default": "n1"
+     },
+     "monitored": {
+      "type": "string",
+      "enum": [
+       "all",
+       "imported"
+      ],
+      "title": "Monitored",
+      "description": "all: every rated in-service branch; imported: the case's .mon set (branches, interfaces)",
+      "default": "all"
+     },
+     "monitor_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Monitor Min Kv",
+      "description": "monitor only branches at or above this kV",
+      "default": 0.0
+     },
+     "contingency_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Contingency Min Kv",
+      "description": "N-1 only over branches at or above this kV",
+      "default": 0.0
+     },
+     "islanding": {
+      "type": "string",
+      "enum": [
+       "skip",
+       "include"
+      ],
+      "title": "Islanding",
+      "description": "single-branch outages that island buses: skipped (counted) or included with the island's load and generation lost and picked up by the reference",
+      "default": "skip"
+     },
+     "rating": {
+      "type": "string",
+      "enum": [
+       "a",
+       "b"
+      ],
+      "title": "Rating",
+      "description": "post-contingency limit: rate A (normal) or rate B (emergency) where set",
+      "default": "a"
+     },
+     "reserves": {
+      "type": "string",
+      "enum": [
+       "off",
+       "fixed",
+       "asdc"
+      ],
+      "title": "Reserves",
+      "description": "AS co-optimisation: off, fixed requirements, or ERCOT AS demand curves (NP 4.4.12)",
+      "default": "off"
+     },
+     "as_requirement": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "As Requirement",
+      "description": "MW per product (REGUP, REGDN, RRS, ECRS, NSPIN); default: the 2026 AS Plan median"
+     },
+     "reference": {
+      "type": "string",
+      "enum": [
+       "slack",
+       "load"
+      ],
+      "title": "Reference",
+      "description": "λ's reference: the case slack, or distributed over load (ERCOT's convention)",
+      "default": "slack"
+     },
+     "penalty": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Penalty",
+      "description": "$/MWh on a violated row; default: Att. P penalties by kV and base/contingency"
+     },
+     "slack": {
+      "type": "string",
+      "enum": [
+       "element",
+       "pair"
+      ],
+      "title": "Slack",
+      "description": "element: an element's contingency rows share one violation slack, so an unenforceable element pays its penalty once, on its worst contingency; pair: every (element, contingency) row has its own",
+      "default": "element"
+     },
+     "per_element": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Per Element",
+      "description": "violated contingencies added per element per iteration",
+      "default": 3
+     },
+     "max_rows_per_iteration": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Max Rows Per Iteration",
+      "default": 2000
+     },
+     "max_iterations": {
+      "type": "integer",
+      "maximum": 500.0,
+      "minimum": 1.0,
+      "title": "Max Iterations",
+      "default": 40
+     },
+     "tol_mw": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Tol Mw",
+      "description": "a flow this far over its limit counts as a violation",
+      "default": 0.0001
+     },
+     "segments": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Segments",
+      "description": "piecewise-linear segments per unit's cost curve",
+      "default": 4
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Limit",
+      "default": 200
+     },
+     "engine": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "pypsa",
+         "kernel"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Engine"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ScopfRequest"
+   },
+   "SnapshotReq": {
+    "properties": {
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     }
+    },
+    "type": "object",
+    "title": "SnapshotReq"
+   },
+   "SolveReq": {
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "dc",
+       "ac"
+      ],
+      "title": "Mode",
+      "default": "dc"
+     },
+     "method": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "nr",
+         "fdxb"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Method"
+     },
+     "flat": {
+      "type": "boolean",
+      "title": "Flat",
+      "default": false
+     },
+     "enforce_q_limits": {
+      "type": "boolean",
+      "title": "Enforce Q Limits",
+      "default": true
+     }
+    },
+    "type": "object",
+    "title": "SolveReq"
+   },
+   "TimeseriesRequest": {
+    "properties": {
+     "contingencies": {
+      "type": "string",
+      "enum": [
+       "n1",
+       "imported",
+       "none"
+      ],
+      "title": "Contingencies",
+      "description": "n1: every in-service branch; imported: the case's .con list; none: base case only",
+      "default": "n1"
+     },
+     "monitored": {
+      "type": "string",
+      "enum": [
+       "all",
+       "imported"
+      ],
+      "title": "Monitored",
+      "description": "all: every rated in-service branch; imported: the case's .mon set (branches, interfaces)",
+      "default": "all"
+     },
+     "monitor_min_kv": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Monitor Min Kv",
+      "description": "monitor only branches at or above this kV; default 345 where the case has 345 kV (the bulk system: public models are not N-1 secure below it), else every branch"
+     },
+     "contingency_min_kv": {
+      "type": "number",
+      "minimum": 0.0,
+      "title": "Contingency Min Kv",
+      "description": "N-1 only over branches at or above this kV",
+      "default": 0.0
+     },
+     "islanding": {
+      "type": "string",
+      "enum": [
+       "skip",
+       "include"
+      ],
+      "title": "Islanding",
+      "description": "single-branch outages that island buses: skipped (counted) or included with the island's load and generation lost and picked up by the reference",
+      "default": "skip"
+     },
+     "rating": {
+      "type": "string",
+      "enum": [
+       "a",
+       "b"
+      ],
+      "title": "Rating",
+      "description": "post-contingency limit: rate A (normal) or rate B (emergency) where set",
+      "default": "a"
+     },
+     "reserves": {
+      "type": "string",
+      "enum": [
+       "off",
+       "fixed",
+       "asdc"
+      ],
+      "title": "Reserves",
+      "description": "AS co-optimisation: off, fixed requirements, or ERCOT AS demand curves (NP 4.4.12)",
+      "default": "off"
+     },
+     "as_requirement": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "As Requirement",
+      "description": "MW per product (REGUP, REGDN, RRS, ECRS, NSPIN); default: the 2026 AS Plan median"
+     },
+     "reference": {
+      "type": "string",
+      "enum": [
+       "slack",
+       "load"
+      ],
+      "title": "Reference",
+      "description": "λ's reference: the case slack, or distributed over load (ERCOT's convention)",
+      "default": "load"
+     },
+     "penalty": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Penalty",
+      "description": "$/MWh on a violated row; default: Att. P penalties by kV and base/contingency"
+     },
+     "slack": {
+      "type": "string",
+      "enum": [
+       "element",
+       "pair"
+      ],
+      "title": "Slack",
+      "description": "element: an element's contingency rows share one violation slack, so an unenforceable element pays its penalty once, on its worst contingency; pair: every (element, contingency) row has its own",
+      "default": "element"
+     },
+     "per_element": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Per Element",
+      "description": "violated contingencies added per element per iteration",
+      "default": 3
+     },
+     "max_rows_per_iteration": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Max Rows Per Iteration",
+      "default": 2000
+     },
+     "max_iterations": {
+      "type": "integer",
+      "maximum": 500.0,
+      "minimum": 1.0,
+      "title": "Max Iterations",
+      "default": 40
+     },
+     "tol_mw": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Tol Mw",
+      "description": "a flow this far over its limit counts as a violation",
+      "default": 0.0001
+     },
+     "segments": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Segments",
+      "description": "piecewise-linear segments per unit's cost curve",
+      "default": 4
+     },
+     "inputs": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Inputs",
+      "description": "the hours' inputs: a CSV or Parquet file of hourly zone load and wind and solar availability (docs/timeseries.md \"The inputs file\"; a synthetic Texas2k day: examples/timeseries/texas2k-day.csv), or a plug-in provider's name (default: a plug-in's default provider, when one is installed)"
+     },
+     "start": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start",
+      "description": "the first Operating Day, YYYY-MM-DD (default: an inputs file's first day)"
+     },
+     "days": {
+      "type": "integer",
+      "maximum": 14.0,
+      "minimum": 1.0,
+      "title": "Days",
+      "description": "Operating Days to run",
+      "default": 1
+     },
+     "hours": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hours",
+      "description": "hours ending to run in each day (default all 24)"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "actual",
+       "forecast"
+      ],
+      "title": "Source",
+      "description": "for a provider with data vintages: actual, published actuals only; forecast, the newest forecast vintage at as_of; auto, the actual where published, else the forecast (an inputs file has one set of values: auto)",
+      "default": "auto"
+     },
+     "as_of": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "As Of",
+      "description": "forecast vintages published at or before this time (default: the newest the provider holds)"
+     },
+     "load_basis": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "absolute",
+       "shape"
+      ],
+      "title": "Load Basis",
+      "description": "absolute: the inputs' zone loads in MW as given (a case at the inputs' scale); shape: the case's own size, following each zone's hourly shape; auto picks by case",
+      "default": "auto"
+     },
+     "outages": {
+      "items": {
+       "$ref": "#/components/schemas/Outage"
+      },
+      "type": "array",
+      "title": "Outages",
+      "description": "branches or units out over windows of hours"
+     },
+     "deenergized": {
+      "type": "boolean",
+      "title": "Deenergized",
+      "description": "apply the de-energized points the inputs publish (an inputs file has none)",
+      "default": true
+     },
+     "warm": {
+      "type": "boolean",
+      "title": "Warm",
+      "description": "warm starts and LU reuse across the hours of a chain (exact)",
+      "default": true
+     },
+     "chain": {
+      "type": "integer",
+      "maximum": 48.0,
+      "minimum": 1.0,
+      "title": "Chain",
+      "description": "hours per warm-start chain (one pool task)",
+      "default": 6
+     },
+     "no_cache": {
+      "type": "boolean",
+      "title": "No Cache",
+      "description": "solve again even when this exact run is stored",
+      "default": false
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "TimeseriesRequest"
+   },
+   "TransferReq": {
+    "properties": {
+     "source": {
+      "$ref": "#/components/schemas/chatlmp__tools__builtin__Endpoint"
+     },
+     "sink": {
+      "$ref": "#/components/schemas/chatlmp__tools__builtin__Endpoint"
+     },
+     "basis": {
+      "type": "string",
+      "enum": [
+       "gen",
+       "load"
+      ],
+      "title": "Basis",
+      "default": "gen"
+     },
+     "mw": {
+      "type": "number",
+      "title": "Mw",
+      "description": "transfer size used for the incremental-flow view",
+      "default": 100.0
+     }
+    },
+    "type": "object",
+    "required": [
+     "source",
+     "sink"
+    ],
+    "title": "TransferReq"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "chatlmp__present__transfer__Endpoint": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "bus",
+       "area",
+       "zone",
+       "buses",
+       "system"
+      ],
+      "title": "Kind"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       }
+      ],
+      "title": "Id",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind"
+    ],
+    "title": "Endpoint"
+   },
+   "chatlmp__tools__builtin__Endpoint": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "bus",
+       "area",
+       "zone",
+       "buses",
+       "system"
+      ],
+      "title": "Kind"
+     },
+     "id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array"
+       }
+      ],
+      "title": "Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "id"
+    ],
+    "title": "Endpoint"
+   }
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "chatlmp-ieso-ui",
+  "private": true,
+  "license": "Apache-2.0 AND LicenseRef-IESO-Terms-of-Use",
+  "description": "The IESO sections of the Markets view: a UI extension (CHATLMP_UI_EXT), listed after chatlmp-markets' extension; no dependencies of its own. IESO's notice is shown on every card; IESO content stays under IESO's terms (the package NOTICE)."
+}

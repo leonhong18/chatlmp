@@ -1,0 +1,1681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="https://reports-public.ieso.ca/docrefs/stylesheet/DAVirtualTransactions_HTML_t1-1.xsl" ?>
+<Document docID="DAVirtualTransactions" xmlns="http://www.ieso.ca/schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ieso.ca/schema https://reports-public.ieso.ca/docrefs/schema/DAVirtualTransactions_r1.xsd">
+<DocHeader>
+<DocTitle>Day-Ahead Virtual Transactions(Total) Report</DocTitle>
+<DocRevision>1</DocRevision>
+<DocConfidentiality>
+<DocConfClass>PUB</DocConfClass>
+</DocConfidentiality>
+<CreatedAt>2026-11-05T13:30:09</CreatedAt>
+</DocHeader>
+<DocBody>
+<DayAheadVT>
+<DeliveryDate>2026-11-06</DeliveryDate>
+<ZonalTransactions>
+<ZoneName>EAST:HUB</ZoneName>
+<HourlyTransactions>
+<DeliveryHour>1</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.1</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>2</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.2</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>3</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.3</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>4</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.4</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>5</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.5</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>6</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.6</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>7</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.7</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>8</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.8</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>9</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>10.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>11.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>12.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>13.9</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>10</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>11</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.1</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>12</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.2</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>13</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.3</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>14</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.4</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>15</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.5</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>16</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.6</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>17</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.7</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>18</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.8</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>19</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>11.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>12.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>13.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>14.9</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>20</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>12</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>13</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>14</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>15</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>21</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>12.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>13.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>14.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>15.1</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>22</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>12.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>13.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>14.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>15.2</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>23</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>12.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>13.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>14.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>15.3</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>24</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>12.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>13.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>14.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>15.4</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+</ZonalTransactions>
+<ZonalTransactions>
+<ZoneName>WEST:HUB</ZoneName>
+<HourlyTransactions>
+<DeliveryHour>1</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.1</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>2</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.2</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>3</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.3</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>4</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.4</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>5</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.5</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>6</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.6</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>7</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.7</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>8</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.8</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>9</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>20.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>21.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>22.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>23.9</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>10</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>11</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.1</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>12</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.2</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>13</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.3</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>14</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.4</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>15</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.5</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.5</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>16</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.6</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.6</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>17</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.7</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.7</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>18</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.8</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.8</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>19</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>21.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>22.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>23.9</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>24.9</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>20</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>22</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>23</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>24</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>25</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>21</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>22.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>23.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>24.1</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>25.1</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>22</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>22.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>23.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>24.2</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>25.2</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>23</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>22.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>23.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>24.3</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>25.3</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+<HourlyTransactions>
+<DeliveryHour>24</DeliveryHour>
+<Transactions>
+<Type>Total Load Bid</Type>
+<Value>22.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Load Scheduled</Type>
+<Value>23.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Offered</Type>
+<Value>24.4</Value>
+</Transactions>
+<Transactions>
+<Type>Total Supply Scheduled</Type>
+<Value>25.4</Value>
+</Transactions>
+<Transactions>
+<Type>Net Scheduled</Type>
+<Value>2</Value>
+</Transactions>
+</HourlyTransactions>
+</ZonalTransactions>
+<VTTotals>
+<HourlyTotalTransactions>
+<DeliveryHour>1</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>30.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>32.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>34.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>36.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>2</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>30.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>32.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>34.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>36.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>3</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>30.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>32.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>34.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>36.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>4</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>30.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>32.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>34.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>36.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>5</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>31</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>33</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>35</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>37</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>6</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>31.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>33.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>35.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>37.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>7</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>31.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>33.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>35.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>37.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>8</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>31.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>33.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>35.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>37.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>9</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>31.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>33.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>35.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>37.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>10</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>32</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>34</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>36</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>38</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>11</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>32.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>34.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>36.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>38.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>12</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>32.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>34.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>36.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>38.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>13</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>32.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>34.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>36.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>38.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>14</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>32.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>34.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>36.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>38.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>15</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>33</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>35</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>37</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>39</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>16</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>33.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>35.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>37.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>39.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>17</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>33.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>35.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>37.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>39.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>18</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>33.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>35.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>37.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>39.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>19</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>33.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>35.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>37.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>39.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>20</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>34</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>36</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>38</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>40</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>21</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>34.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>36.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>38.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>40.2</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>22</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>34.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>36.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>38.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>40.4</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>23</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>34.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>36.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>38.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>40.6</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+<HourlyTotalTransactions>
+<DeliveryHour>24</DeliveryHour>
+<TotalTransactions>
+<Type>Total Load Bid</Type>
+<Value>34.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Load Scheduled</Type>
+<Value>36.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Offered</Type>
+<Value>38.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Supply Scheduled</Type>
+<Value>40.8</Value>
+</TotalTransactions>
+<TotalTransactions>
+<Type>Total Net Scheduled</Type>
+<Value>4</Value>
+</TotalTransactions>
+</HourlyTotalTransactions>
+</VTTotals>
+</DayAheadVT>
+</DocBody>
+</Document>

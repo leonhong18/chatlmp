@@ -1,0 +1,2657 @@
+{
+ "generated": "2026-12-01T01:28:24+00:00",
+ "engine_source": "768b7f6c5308cf9f",
+ "only": null,
+ "previous": null,
+ "machine": "arm64 \u00b7 Darwin 27.2.0 \u00b7 Python 3.13.15",
+ "workers": 10,
+ "quick": false,
+ "rule": {
+  "max_error": 0.001,
+  "min_speedup": 10.0
+ },
+ "runtime_s": 278.2,
+ "load_avg": [
+  6.0,
+  13.2
+ ],
+ "loaded": {
+  "load_avg": 6.0,
+  "cpus": 16,
+  "quiet_below": 4.0
+ },
+ "shortcuts": {
+  "dc_vs_ac": {
+   "adopted": false,
+   "error": 0.3665599273017493,
+   "error_metric": "max |\u0394P| / rating (unrated branches: / max(|P|, base MVA))",
+   "speedup": 104.26474547887834,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 104.26\u00d7 of 2026-11-30T11:11:04. DC is 104\u00d7 faster but misses losses and reactive flow: worst branch off by 36.7% of its rating (median 0.69%). Kept as its own mode, never as a silent substitute for AC.",
+   "kind": "approximation",
+   "case": "texas2k",
+   "verdict": "fails the rule (error 36.7% > 0.1%): not adopted, at the 104.26\u00d7 of 2026-11-30T11:11:04 (this run's 103.90\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "dc_lodf_n1": {
+   "adopted": true,
+   "error": 4.760454839859512e-14,
+   "error_metric": "max |\u0394P| / rating, every branch, sampled outages",
+   "speedup": 86.13353744178775,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 86.13\u00d7 of 2026-11-30T11:11:04. Post-outage DC flows for 3,043 outages via LODF in ~40 ms; identical to re-solving each outage (max deviation 4.8e-14 of rating).",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 86.13\u00d7 of 2026-11-30T11:11:04 (this run's 93.86\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "n1_ac_shortlist": {
+   "adopted": false,
+   "error": 0.8322147651006712,
+   "error_metric": "share of AC-violating outages missed by the DC top-25 shortlist",
+   "speedup": 9.156786620642643,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 9.16\u00d7 of 2026-11-30T11:11:04. Full AC N-1 finds 149 violating outages (12 unsolvable). The DC top-25 catches 17% of them (top-100: 60%, top-400: 77%): DC screening cannot see voltage collapse or reactive limits. Default is the full AC sweep.",
+   "kind": "approximation",
+   "case": "texas2k",
+   "verdict": "fails the rule (error 83.2% > 0.1%, speedup 9.2x < 10x): not adopted, at the 9.16\u00d7 of 2026-11-30T11:11:04 (this run's 11.49\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "n1_parallel": {
+   "adopted": true,
+   "error": 0.0,
+   "error_metric": "identical solutions (same solver per outage)",
+   "speedup": 9.394230162754749,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 9.39\u00d7 of 2026-11-30T11:11:04. 3,043 AC outage solves in 4.5 s instead of ~33 s serial.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 9.39\u00d7 of 2026-11-30T11:11:04 (this run's 7.26\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "ac_qstart": {
+   "adopted": true,
+   "error": 6.046332989839698e-09,
+   "error_metric": "max |\u0394V| (pu) vs rediscovering limits from scratch",
+   "speedup": 2.006099837443889,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 2.01\u00d7 of 2026-11-30T11:11:04. Warm-starting limits as well as voltages cuts Newton iterations per outage; median 18.2 \u2192 8.5 ms. Max voltage difference 6.0e-09 pu (both are valid limit-enforced solutions).",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 2.01\u00d7 of 2026-11-30T11:11:04 (this run's 2.14\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "sherman_morrison": {
+   "adopted": false,
+   "error": 3.9049172371580584e-14,
+   "error_metric": "max |\u0394P| / rating",
+   "speedup": 33.30992404507307,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 33.31\u00d7 of 2026-11-30T11:11:04. One extra solve on the base LU instead of a new factorization: 2.17 \u2192 0.07 ms per outage, identical flows. Matters for batch what-ifs; a single interactive toggle already re-solves in milliseconds either way.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact and much faster per outage, but the same identity already powers LODF screening for batches, and a single interactive toggle re-solves in ~2 ms with a fresh factor (cached per topology): not wired separately (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "woodbury_n2": {
+   "adopted": true,
+   "error": 3.5546954632430365e-14,
+   "error_metric": "max |\u0394P| / rating",
+   "speedup": 14.908176956394556,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 14.91\u00d7 of 2026-11-30T11:11:04. Two outages at once from the base LU: 2.11 \u2192 0.14 ms per N-2 pair alone, 22 \u00b5s per pair in a block of all 3,042 second outages after one first outage, identical flows. `chatlmp n11` screens every pair after the worst first outages this way (docs/n11.md).",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 14.91\u00d7 of 2026-11-30T11:11:04 (this run's 14.62\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "otdf_woodbury": {
+   "adopted": true,
+   "error": 2.851885394505871e-15,
+   "error_metric": "max |\u0394OTDF|",
+   "speedup": 6.092279961624554,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 6.09\u00d7 of 2026-11-30T11:11:04. Post-contingency shift factors of 5 monitored elements under 1-3 line outages, from the base LU (cached PTDF rows and one |C|\u00d7|C| solve) instead of a new factorization: 2.25 \u2192 0.37 ms per contingency, identical rows. The sensitivity service uses it for every post-contingency row; islanding outage sets fall back to the re-factorization automatically.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 6.09\u00d7 of 2026-11-30T11:11:04 (this run's 6.09\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "dc_factor_reuse": {
+   "adopted": true,
+   "error": 0.0,
+   "error_metric": "max |\u0394P| / rating",
+   "speedup": 22.31397979626288,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 22.31\u00d7 of 2026-11-30T11:11:04. Re-solving a known switching state costs 0.09 ms instead of 2.05 ms.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 22.31\u00d7 of 2026-11-30T11:11:04 (this run's 22.60\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "ac_warm_start": {
+   "adopted": true,
+   "error": 8.769942549946563e-10,
+   "error_metric": "max |\u0394V| (pu) vs a flat start",
+   "speedup": 1.949504363556051,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 1.95\u00d7 of 2026-11-30T11:11:04. After an edit, starting from the previous solution needs 4 iterations instead of 10: 23 \u2192 12 ms, same answer.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 1.95\u00d7 of 2026-11-30T11:11:04 (this run's 1.98\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "fdlf": {
+   "adopted": false,
+   "error": 4.4059282087936555e-09,
+   "error_metric": "max |\u0394P| / rating at convergence",
+   "speedup": 1.2249731196416958,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 1.22\u00d7 of 2026-11-30T11:11:04. Both converge to the same solution (converged); FDLF takes 25 cheap iterations vs Newton's 10: 22 \u2192 18 ms. Kept off by default: under stress (heavy transfers, many limit switches) its convergence is less reliable than Newton with line search.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact at convergence but only ~2-3\u00d7 faster and less robust under stress: kept off (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "ac_controls": {
+   "adopted": true,
+   "error": 6.474992759240446e-11,
+   "error_metric": "max |\u0394V| p.u., kernel vs PyPSA, controls acting",
+   "speedup": 65.57018400429939,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 65.57\u00d7 of 2026-11-30T11:11:04. On PSS/E's sample case the controls settle in 4 rounds (0 tap steps, 8 shunt switchings) on both engines, identical to 6e-11 p.u. They move bus voltages by up to 0.205 p.u. against holding every device at the file's position, and bring the median |V \u2212 PSS/E's solution| from 0.028 to 0.008 p.u. A controlled solve costs 16 ms on the kernel (2 ms held) and 998 ms through PyPSA.",
+   "kind": "model",
+   "case": "psse-sample",
+   "verdict": "passes 0.1% / 10x: adopted, at the 65.57\u00d7 of 2026-11-30T11:11:04 (this run's 63.12\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "ptdf_threshold": {
+   "adopted": false,
+   "error": 0.00796914765196623,
+   "error_metric": "max of |\u0394P|/rating and |\u0394LMP|/\u03bb",
+   "speedup": 0.051015729673231355,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 0.05\u00d7 of 2026-11-30T11:11:04. Keeps 79% of entries; flow error 0.797% of rating, LMP error 0.000% of \u03bb, but sparse products are only 0.1\u00d7 faster than dense at this size.",
+   "kind": "approximation",
+   "case": "texas2k",
+   "verdict": "fails the rule (error 0.797% > 0.1%, speedup 0.1x < 10x): not adopted, at the 0.05\u00d7 of 2026-11-30T11:11:04 (this run's 0.06\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "ptdf_lowrank": {
+   "adopted": false,
+   "error": 6.724280371767735,
+   "error_metric": "max |\u0394P| / rating at rank 1600",
+   "speedup": 0.6620409885077523,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 0.66\u00d7 of 2026-11-30T11:11:04. The PTDF's spectrum is nearly flat (\u03c3 from 64 down to 0.23; the top 200 of 2007 singular values hold 86% of the energy). Even rank 1600 leaves 4.5% relative flow error, and the worst branches (small generator step-ups) are off by many times their rating: compression fails.",
+   "kind": "approximation",
+   "case": "texas2k",
+   "verdict": "fails the rule (error 672% > 0.1%, speedup 0.7x < 10x): not adopted, at the 0.66\u00d7 of 2026-11-30T11:11:04 (this run's 0.80\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "incremental_dispatch": {
+   "adopted": false,
+   "error": 1.131327182851175e-14,
+   "error_metric": "max |\u0394P| / rating",
+   "speedup": 18.16663756283057,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 18.17\u00d7 of 2026-11-30T11:11:04. A generator change moves every flow by \u0394P times its PTDF column: 0.095 \u2192 0.005 ms with a precomputed PTDF. Not worth a default: the cached-LU re-solve is already sub-millisecond and needs no dense matrix.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact, but needs a dense PTDF per switching state (~50 MB, 0.2 s to build) to save a fraction of a millisecond: kept off (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "opf_direct_highs": {
+   "adopted": true,
+   "error": 1.1240824806367162e-11,
+   "error_metric": "max |\u0394LMP| / \u03bb",
+   "speedup": 2.5210221706196823,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 2.52\u00d7 of 2026-11-30T11:11:04. Same LP and the same LMPs; skipping the modeling layer cuts the DC-OPF from 151 to 58 ms.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 2.52\u00d7 of 2026-11-30T11:11:04 (this run's 2.59\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "scopf_cg": {
+   "adopted": true,
+   "error": 6.518874329231039e-11,
+   "error_metric": "max |\u0394LMP| $/MWh",
+   "speedup": 98.44726978243506,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 98.45\u00d7 of 2026-11-30T11:11:04. Constraint generation over 2,761 N-1 contingencies \u00d7 810 monitored elements (2 iterations, 29 rows, certified) against the brute-force full formulation over 46 of them (171,064 rows; every contingency the CG LP used plus every 100th other): 8 s \u2192 82 ms. \u03bb differs by 6.5e-11, the objective by 5.2e-08 $/h. Over all 2,761 contingencies the full formulation would have about 10,267,559 rows. On PyPSA's LOPF the same run (2 iterations, 29 rows, certified, 772 ms) gives the full formulation's LMPs to 6.5e-11 $/MWh and \u03bb to 6.5e-11.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 98.45\u00d7 of 2026-11-30T11:11:04 (this run's 94.16\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "scopf_cg_penalty": {
+   "adopted": true,
+   "error": 5.0445849564277566e-09,
+   "error_metric": "max |\u0394LMP| / max(|LMP|, $1)",
+   "speedup": 334.7867073876385,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 334.79\u00d7 of 2026-11-30T11:11:04. Constraint generation over 2,761 N-1 contingencies \u00d7 3,043 monitored elements (5 iterations, 424 rows, certified) against the brute-force full formulation over 190 of them (1,545,475 rows; every contingency the CG LP used plus every 400th other): 106 s \u2192 327 ms. \u03bb differs by 4.4e-07, the objective by 1.5e-03 $/h. Over all 2,761 contingencies the full formulation would have about 22,458,192 rows. On PyPSA's LOPF the same run (5 iterations, 424 rows, certified, 918 ms) gives the full formulation's LMPs to 4.8e-09 (relative) and \u03bb to 4.3e-07.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 334.79\u00d7 of 2026-11-30T11:11:04 (this run's 323.38\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "timeseries_warm": {
+   "adopted": true,
+   "error": 3.5389264860697616e-14,
+   "error_metric": "max |\u0394LMP| / max(|LMP|, $1) over 24 h",
+   "speedup": 2.689608379563972,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 2.69\u00d7 of 2026-11-30T11:11:04. 2026-10-10 (texas2k-day.csv) on texas2k, 24 hourly SCOPFs (N-1, \u2265 345 kV monitored), serial: cold 2.2 s (49 iterations, 800 rows) against warm 0.8 s (34 iterations, 212 rows; 20 hours seeded from the previous hour, one LU and contingency model per topology). The objective differs by 3.3e-15 (relative). On the 6-hour chains of the worker pool the warm day takes 0.5 s.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 2.69\u00d7 of 2026-11-30T11:11:04 (this run's 2.84\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "fcitc_brute": {
+   "adopted": true,
+   "error": 3.937117298846715e-10,
+   "error_metric": "max |\u0394FCITC| MW",
+   "speedup": 154.52679446429147,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 154.53\u00d7 of 2026-11-30T11:11:04. WEST \u2192 COAST 261.0 MW and COAST \u2192 WEST 68.1 MW over 2,761 N-1 contingencies \u00d7 3,043 monitored elements, both directions in one scan: 176 ms, against re-factorizing every post-contingency network and bisecting the transfer with 117,778 DC solves (28 s). The limiter it names sits at its limit to 1e-6 MW (tests/test_transfer.py).",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 154.53\u00d7 of 2026-11-30T11:11:04 (this run's 157.35\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "regression_sf": {
+   "adopted": false,
+   "error": 0.0023003102170774115,
+   "error_metric": "95th-percentile |SF error| (absolute) over buses \u00d7 binding constraints",
+   "speedup": null,
+   "summary": "360 simulated SCED-style runs (21 s of OPFs), 10 constraints bound in \u22655% of them. Ridge regression on \u03bb \u2212 LMP recovers their shift factors with median error 0.0001 and R\u00b2 1.0000: the public-data method works for constraints that bind, and only for those.",
+   "kind": "model",
+   "case": "texas2k",
+   "verdict": "a model-estimation method, not a speed shortcut: physics PTDFs stay the default; this is the calibration path for networks without a public model (a market's own grid, say)"
+  },
+  "sf_tiers": {
+   "adopted": false,
+   "error": 0.006114157883220918,
+   "error_metric": "90th-percentile |LODF error|, calibrated model, pairs whose elements both appear in observed constraints (|LODF| > 0.05)",
+   "speedup": null,
+   "summary": "240 simulated SCED-style runs with 31 post-contingency constraints; 20 of them and 10 base-case limits bound in \u22655% of runs with a regression standard error below 0.01. LODF error, 90th percentile over pairs with |LODF| > 0.05: observed pairs 0.00057 read from regressed rows through SF(c) \u2212 SF(d) (prior model 0.096); pairs whose elements both appear in an observed constraint 0.063 prior \u2192 0.0061 calibrated; all other pairs 0.062 \u2192 0.054. Regressed shift-factor rows are off by 0.00092 (95th percentile over buses), the prior model's by 0.022. Calibration fits the log-reactances of the 600 branches that move the observed rows most (4 Levenberg-Marquardt steps, analytic Jacobian, 2.4 s) and leaves the rest at the prior, so it helps most near binding constraints. The only market noise simulated is cent rounding, so the observed tier is a best case; the regression must include every published shadow price (dropping rarely binding ones biases the rest).",
+   "kind": "model",
+   "case": "texas2k",
+   "verdict": "a confidence measurement for market-learned sensitivities, not a speed shortcut: it sets the error each tier label stands for"
+  },
+  "engine_dc": {
+   "adopted": true,
+   "error": 5.3887561080046e-11,
+   "error_metric": "max |\u0394P| MW",
+   "speedup": 67.38285640875371,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 67.38\u00d7 of 2026-11-30T11:11:04. Over the base case and 3 outages the engines agree to 5e-11 (max |\u0394P| MW). A map click (an outage, then the dc re-solve) costs 3 ms on the kernel and 217 ms on PyPSA; a fresh session's first solve 3 ms and 253 ms; at steady state 0.1 ms and 187 ms (1917\u00d7).",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact and 73\u00d7 faster here; the kernel solves dc by default: exact within 1e-6 MW and 1e-6\u00b0, on every case (texas2k, ieee118, ieee300), and at least 73\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "engine_ac": {
+   "adopted": true,
+   "error": 9.43689570931383e-15,
+   "error_metric": "max |\u0394|V|| pu",
+   "speedup": 54.11108610975705,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 54.11\u00d7 of 2026-11-30T11:11:04. Over the base case and 3 outages the engines agree to 9e-15 (max |\u0394|V|| pu); the same 65 units held. A map click (an outage, then the ac re-solve) costs 20 ms on the kernel and 1115 ms on PyPSA; a fresh session's first solve 23 ms and 1390 ms; at steady state 19.9 ms and 1063 ms (53\u00d7).",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact and 55\u00d7 faster here; the kernel solves ac by default: exact within 1e-8 pu with the same switched set, on every case (texas2k, ieee118, ieee300), and at least 55\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "engine_opf": {
+   "adopted": true,
+   "error": 6.990852341459686e-10,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "speedup": 15.78295779938158,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 15.78\u00d7 of 2026-11-30T11:11:04. Over the base case and 3 outages the engines agree to 7e-10 (max |\u0394LMP| $/MWh at buses with load or generation); dispatch to 2e-09 MW and the objective to 1e-13 (relative), 1 binding in both. A map click (an outage, then the opf re-solve) costs 58 ms on the kernel and 890 ms on PyPSA; a fresh session's first solve 60 ms and 890 ms; at steady state 54.5 ms and 183 ms (3\u00d7).",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact and 15\u00d7 faster here; the kernel solves opf by default: exact within 1e-6 $/MWh of LMP, 1e-3 MW of dispatch, the objective to 1e-6 relative, the same binding and violated sets, on every case (texas2k, ieee118, ieee300), and at least 15\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "engine_scopf": {
+   "adopted": true,
+   "error": 1.1437243682954008e-11,
+   "error_metric": "max |\u0394LMP| relative at buses with load or generation",
+   "speedup": 8.945563501911305,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 8.95\u00d7 of 2026-11-30T11:11:04. Over the base case and 3 outages the engines agree to 1e-11 (max |\u0394LMP| relative at buses with load or generation); \u03bb to 7e-14 and the objective to 4e-15 (relative), dispatch to 9e-10 MW, 4 binding pairs, both certified. A map click (an outage, then the scopf re-solve) costs 98 ms on the kernel and 737 ms on PyPSA; a fresh session's first solve 104 ms and 691 ms; at steady state 87.7 ms and 662 ms (8\u00d7).",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact and 8\u00d7 faster here; the kernel solves scopf by default: exact within \u03bb and LMPs to 1e-6 relative, the objective to 1e-6 relative, both certified, on every case (texas2k), and at least 7.6\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "opf_lp_reuse": {
+   "adopted": true,
+   "error": 0.0,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "speedup": 1.0721407303520214,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 1.07\u00d7 of 2026-11-30T11:11:04. Over 6 load levels the kept LP gives the fresh build's LMPs to 0e+00 $/MWh, its dispatch to 0e+00 MW and its objective to 0e+00 (relative); the LP HiGHS holds is entry for entry the fresh build's. A re-solve costs 55 ms in place against 59 ms building the LP again.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 1.07\u00d7 of 2026-11-30T11:11:04 (this run's 1.08\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "pypsa_opf_reuse": {
+   "adopted": true,
+   "error": 0.0,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "speedup": 2.3771777912923637,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 2.38\u00d7 of 2026-11-30T11:11:04. Over 6 load levels the kept LOPF gives the fresh build's LMPs to 0e+00 $/MWh and its dispatch to 0e+00 MW; the LP HiGHS holds is entry for entry the fresh build's. A solve costs 344 ms in place against 888 ms building PyPSA's model again.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 2.38\u00d7 of 2026-11-30T11:11:04 (this run's 2.58\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  },
+  "pypsa_warm_start": {
+   "adopted": true,
+   "error": 2.199236348587874e-10,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "speedup": 2.102633739826808,
+   "summary": "Measured under load 6 on 16 CPUs: the speeds and times here are provisional; the verdict rests on the 2.10\u00d7 of 2026-11-30T11:11:04. Over 6 load levels the warm start gives the cold solve's LMPs to 2e-10 $/MWh and its dispatch to 1e-09 MW; 4 simplex iterations per re-solve (median). 183 ms warm against 342 ms cold.",
+   "kind": "exact",
+   "case": "texas2k",
+   "verdict": "exact to tolerance and faster: adopted, at the 2.10\u00d7 of 2026-11-30T11:11:04 (this run's 1.87\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "provisional": true
+  }
+ },
+ "experiments": [
+  {
+   "id": "dc_vs_ac",
+   "title": "DC power flow instead of AC",
+   "kind": "approximation",
+   "case": "texas2k",
+   "error": 0.3665599273017493,
+   "error_metric": "max |\u0394P| / rating (unrated branches: / max(|P|, base MVA))",
+   "exact_ms": 19.612625001173,
+   "approx_ms": 0.18877082298526407,
+   "speedup": 103.89648511891063,
+   "adopted": false,
+   "verdict": "fails the rule (error 36.7% > 0.1%): not adopted, at the 104.26\u00d7 of 2026-11-30T11:11:04 (this run's 103.90\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "DC is 104\u00d7 faster but misses losses and reactive flow: worst branch off by 36.7% of its rating (median 0.69%). Kept as its own mode, never as a silent substitute for AC.",
+   "details": {
+    "median_err_pct": 0.6865918206502839,
+    "p95_err_pct": 5.51044006233093,
+    "median_rel_err_heavy_pct": 2.004993224188782,
+    "ac_losses_mw": 1044.0543129373107,
+    "ac_iterations": 8
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 104.26474547887834,
+    "adopted": false,
+    "verdict": "fails the rule (error 36.7% > 0.1%): not adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "median_err_pct": 0.6865918206502839,
+     "p95_err_pct": 5.51044006233093,
+     "median_rel_err_heavy_pct": 2.004993224188782,
+     "ac_losses_mw": 1044.0543129373107,
+     "ac_iterations": 8
+    }
+   }
+  },
+  {
+   "id": "dc_vs_ac",
+   "title": "DC power flow instead of AC",
+   "kind": "approximation",
+   "case": "ieee300",
+   "error": 1.1467134586660364,
+   "error_metric": "max |\u0394P| / rating (unrated branches: / max(|P|, base MVA))",
+   "exact_ms": 2.6963339987560175,
+   "approx_ms": 0.05254928302227719,
+   "speedup": 51.31057635197348,
+   "adopted": false,
+   "verdict": "fails the rule (error 115% > 0.1%): not adopted, at the 51.03\u00d7 of 2026-11-30T11:11:04 (this run's 51.31\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "DC is 51\u00d7 faster but misses losses and reactive flow: worst branch off by 114.7% of its rating (median 1.85%). Kept as its own mode, never as a silent substitute for AC.",
+   "details": {
+    "median_err_pct": 1.845640068350903,
+    "p95_err_pct": 34.37827584118636,
+    "median_rel_err_heavy_pct": 3.1821873026937815,
+    "ac_losses_mw": 408.32565230643786,
+    "ac_iterations": 7
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 51.02693380602629,
+    "adopted": false,
+    "verdict": "fails the rule (error 115% > 0.1%): not adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "median_err_pct": 1.845640068350903,
+     "p95_err_pct": 34.37827584118636,
+     "median_rel_err_heavy_pct": 3.1821873026937815,
+     "ac_losses_mw": 408.32565230643786,
+     "ac_iterations": 7
+    }
+   }
+  },
+  {
+   "id": "dc_vs_ac",
+   "title": "DC power flow instead of AC",
+   "kind": "approximation",
+   "case": "ieee118",
+   "error": 0.4727558645624715,
+   "error_metric": "max |\u0394P| / rating (unrated branches: / max(|P|, base MVA))",
+   "exact_ms": 1.6307920013787225,
+   "approx_ms": 0.039837785412341224,
+   "speedup": 40.93580967162709,
+   "adopted": false,
+   "verdict": "fails the rule (error 47.3% > 0.1%): not adopted, at the 36.97\u00d7 of 2026-11-30T11:11:04 (this run's 40.94\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "DC is 41\u00d7 faster but misses losses and reactive flow: worst branch off by 47.3% of its rating (median 1.53%). Kept as its own mode, never as a silent substitute for AC.",
+   "details": {
+    "median_err_pct": 1.5348062973920937,
+    "p95_err_pct": 12.73837804775188,
+    "median_rel_err_heavy_pct": 3.454884687883898,
+    "ac_losses_mw": 132.48074930437673,
+    "ac_iterations": 6
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 36.97156321143096,
+    "adopted": false,
+    "verdict": "fails the rule (error 47.3% > 0.1%): not adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "median_err_pct": 1.5348062973920937,
+     "p95_err_pct": 12.73837804775188,
+     "median_rel_err_heavy_pct": 3.454884687883898,
+     "ac_losses_mw": 132.48074930437673,
+     "ac_iterations": 6
+    }
+   }
+  },
+  {
+   "id": "dc_lodf_n1",
+   "title": "LODF screening vs re-solving every outage (DC)",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 4.760454839859512e-14,
+   "error_metric": "max |\u0394P| / rating, every branch, sampled outages",
+   "exact_ms": 2.7170346875027462,
+   "approx_ms": 0.02894885501518729,
+   "speedup": 93.85637829466216,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 86.13\u00d7 of 2026-11-30T11:11:04 (this run's 93.86\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Post-outage DC flows for 3,043 outages via LODF in ~40 ms; identical to re-solving each outage (max deviation 4.8e-14 of rating).",
+   "details": {
+    "sampled": 400,
+    "radial_in_sample": 43,
+    "per_outage_exact_ms": 2.7170346875027462,
+    "per_outage_lodf_ms": 0.02894885501518729
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 86.13353744178775,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "sampled": 400,
+     "radial_in_sample": 43,
+     "per_outage_exact_ms": 2.408455207496445,
+     "per_outage_lodf_ms": 0.027961875002802117
+    }
+   }
+  },
+  {
+   "id": "dc_lodf_n1",
+   "title": "LODF screening vs re-solving every outage (DC)",
+   "kind": "exact",
+   "case": "ieee300",
+   "error": 1.9241497284383512e-13,
+   "error_metric": "max |\u0394P| / rating, every branch, sampled outages",
+   "exact_ms": 0.5927494466595817,
+   "approx_ms": 0.014681946631753817,
+   "speedup": 40.37267410968483,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 37.81\u00d7 of 2026-11-30T11:11:04 (this run's 40.37\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Post-outage DC flows for 411 outages via LODF in ~5 ms; identical to re-solving each outage (max deviation 1.9e-13 of rating).",
+   "details": {
+    "sampled": 150,
+    "radial_in_sample": 32,
+    "per_outage_exact_ms": 0.5927494466595817,
+    "per_outage_lodf_ms": 0.014681946631753817
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 37.81301005803018,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "sampled": 150,
+     "radial_in_sample": 32,
+     "per_outage_exact_ms": 0.5225863866750539,
+     "per_outage_lodf_ms": 0.013820280000800267
+    }
+   }
+  },
+  {
+   "id": "n1_ac_shortlist",
+   "title": "AC-confirm only the DC top-25 (vs full AC N-1)",
+   "kind": "approximation",
+   "case": "texas2k",
+   "error": 0.8322147651006712,
+   "error_metric": "share of AC-violating outages missed by the DC top-25 shortlist",
+   "exact_ms": 4532.303125000908,
+   "approx_ms": 394.6268415381079,
+   "speedup": 11.485035096284086,
+   "adopted": false,
+   "verdict": "fails the rule (error 83.2% > 0.1%, speedup 9.2x < 10x): not adopted, at the 9.16\u00d7 of 2026-11-30T11:11:04 (this run's 11.49\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Full AC N-1 finds 149 violating outages (12 unsolvable). The DC top-25 catches 17% of them (top-100: 60%, top-400: 77%): DC screening cannot see voltage collapse or reactive limits. Default is the full AC sweep.",
+   "details": {
+    "violators": 149,
+    "recall": {
+     "25": 0.16778523489932887,
+     "50": 0.3221476510067114,
+     "100": 0.6040268456375839,
+     "200": 0.610738255033557,
+     "400": 0.7651006711409396
+    },
+    "full_ac_wall_ms": 4532.303125000908,
+    "dc_screen_ms": 125.48933299694909,
+    "per_outage_ac_ms": 10.765500341646353,
+    "outages": 3043
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 9.156786620642643,
+    "adopted": false,
+    "verdict": "fails the rule (error 83.2% > 0.1%, speedup 9.2x < 10x): not adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "violators": 149,
+     "full_ac_wall_ms": 3848.373666001862,
+     "dc_screen_ms": 124.28291700052796,
+     "per_outage_ac_ms": 11.839705900001718,
+     "outages": 3043
+    }
+   }
+  },
+  {
+   "id": "n1_parallel",
+   "title": "Parallel AC N-1 (10 workers) vs serial",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 0.0,
+   "error_metric": "identical solutions (same solver per outage)",
+   "exact_ms": 32884.9068726268,
+   "approx_ms": 4532.303125000908,
+   "speedup": 7.255672439742258,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 9.39\u00d7 of 2026-11-30T11:11:04 (this run's 7.26\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "3,043 AC outage solves in 4.5 s instead of ~33 s serial.",
+   "details": {
+    "workers": 10,
+    "serial_estimate_ms": 32884.9068726268
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 9.394230162754749,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "workers": 10,
+     "serial_estimate_ms": 36152.50797070576
+    }
+   }
+  },
+  {
+   "id": "ac_qstart",
+   "title": "Contingency solves start from the base case's reactive-limit state",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 6.046332989839698e-09,
+   "error_metric": "max |\u0394V| (pu) vs rediscovering limits from scratch",
+   "exact_ms": 18.216791500890395,
+   "approx_ms": 8.507145998009946,
+   "speedup": 2.141351694816546,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 2.01\u00d7 of 2026-11-30T11:11:04 (this run's 2.14\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Warm-starting limits as well as voltages cuts Newton iterations per outage; median 18.2 \u2192 8.5 ms. Max voltage difference 6.0e-09 pu (both are valid limit-enforced solutions).",
+   "details": {
+    "max_dv_pu": 6.046332989839698e-09
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 2.006099837443889,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "max_dv_pu": 6.046332989839698e-09
+    }
+   }
+  },
+  {
+   "id": "sherman_morrison",
+   "title": "Rank-1 (Sherman-Morrison) outage update vs re-factorization",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 3.9049172371580584e-14,
+   "error_metric": "max |\u0394P| / rating",
+   "exact_ms": 2.1667500004696194,
+   "approx_ms": 0.06802099960623309,
+   "speedup": 31.854133473673176,
+   "adopted": false,
+   "verdict": "exact and much faster per outage, but the same identity already powers LODF screening for batches, and a single interactive toggle re-solves in ~2 ms with a fresh factor (cached per topology): not wired separately (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "One extra solve on the base LU instead of a new factorization: 2.17 \u2192 0.07 ms per outage, identical flows. Matters for batch what-ifs; a single interactive toggle already re-solves in milliseconds either way.",
+   "details": {
+    "sampled": 120
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 33.30992404507307,
+    "adopted": false,
+    "verdict": "exact and much faster per outage, but the same identity already powers LODF screening for batches, and a single interactive toggle re-solves in ~2 ms with a fresh factor (cached per topology): not wired separately",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "sampled": 120
+    }
+   }
+  },
+  {
+   "id": "woodbury_n2",
+   "title": "Woodbury rank-2 update for double outages vs re-factorization",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 3.5546954632430365e-14,
+   "error_metric": "max |\u0394P| / rating",
+   "exact_ms": 2.107084001181647,
+   "approx_ms": 0.14414600445888937,
+   "speedup": 14.617706603047678,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 14.91\u00d7 of 2026-11-30T11:11:04 (this run's 14.62\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Two outages at once from the base LU: 2.11 \u2192 0.14 ms per N-2 pair alone, 22 \u00b5s per pair in a block of all 3,042 second outages after one first outage, identical flows. `chatlmp n11` screens every pair after the worst first outages this way (docs/n11.md).",
+   "details": {
+    "sampled": 100,
+    "block_pairs": 3042,
+    "block_us_per_pair": 21.830498025757045
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 14.908176956394556,
+    "adopted": true,
+    "verdict": "exact and faster: the N-1-1 screen (`n11`) runs on it",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "sampled": 100,
+     "block_pairs": 3042,
+     "block_us_per_pair": 18.151805391155147
+    }
+   }
+  },
+  {
+   "id": "otdf_woodbury",
+   "title": "Multi-element OTDF by the Woodbury identity vs re-factorization",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 2.851885394505871e-15,
+   "error_metric": "max |\u0394OTDF|",
+   "exact_ms": 2.2545835017808713,
+   "approx_ms": 0.37039650123915635,
+   "speedup": 6.086946000402794,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 6.09\u00d7 of 2026-11-30T11:11:04 (this run's 6.09\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Post-contingency shift factors of 5 monitored elements under 1-3 line outages, from the base LU (cached PTDF rows and one |C|\u00d7|C| solve) instead of a new factorization: 2.25 \u2192 0.37 ms per contingency, identical rows. The sensitivity service uses it for every post-contingency row; islanding outage sets fall back to the re-factorization automatically.",
+   "details": {
+    "sampled": 100
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 6.092279961624554,
+    "adopted": true,
+    "verdict": "exact (identical rows to 1e-12) and faster: on by default in the sensitivity service",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "sampled": 100
+    }
+   }
+  },
+  {
+   "id": "dc_factor_reuse",
+   "title": "LU factor reuse per topology",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 0.0,
+   "error_metric": "max |\u0394P| / rating",
+   "exact_ms": 2.0536669981083833,
+   "approx_ms": 0.09085399869945832,
+   "speedup": 22.604035347985487,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 22.31\u00d7 of 2026-11-30T11:11:04 (this run's 22.60\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Re-solving a known switching state costs 0.09 ms instead of 2.05 ms.",
+   "details": {},
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 22.31397979626288,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {}
+   }
+  },
+  {
+   "id": "ac_warm_start",
+   "title": "Warm-started Newton-Raphson after an edit",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 8.769942549946563e-10,
+   "error_metric": "max |\u0394V| (pu) vs a flat start",
+   "exact_ms": 22.99960399977863,
+   "approx_ms": 11.595104497246211,
+   "speedup": 1.983561597503579,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 1.95\u00d7 of 2026-11-30T11:11:04 (this run's 1.98\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "After an edit, starting from the previous solution needs 4 iterations instead of 10: 23 \u2192 12 ms, same answer.",
+   "details": {
+    "edits": 12,
+    "iterations_cold": 10.0,
+    "iterations_warm": 4.5
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 1.949504363556051,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "edits": 12,
+     "iterations_cold": 10.0,
+     "iterations_warm": 4.5
+    }
+   }
+  },
+  {
+   "id": "fdlf",
+   "title": "Fast-decoupled load flow (XB) vs full Newton",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 4.4059282087936555e-09,
+   "error_metric": "max |\u0394P| / rating at convergence",
+   "exact_ms": 22.101458001998253,
+   "approx_ms": 18.006333004450426,
+   "speedup": 1.2274269278778573,
+   "adopted": false,
+   "verdict": "exact at convergence but only ~2-3\u00d7 faster and less robust under stress: kept off (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Both converge to the same solution (converged); FDLF takes 25 cheap iterations vs Newton's 10: 22 \u2192 18 ms. Kept off by default: under stress (heavy transfers, many limit switches) its convergence is less reliable than Newton with line search.",
+   "details": {
+    "iterations_nr": 10,
+    "iterations_fd": 25
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 1.2249731196416958,
+    "adopted": false,
+    "verdict": "exact at convergence but only ~2-3\u00d7 faster and less robust under stress: kept off",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "iterations_nr": 10,
+     "iterations_fd": 25
+    }
+   }
+  },
+  {
+   "id": "fdlf",
+   "title": "Fast-decoupled load flow (XB) vs full Newton",
+   "kind": "exact",
+   "case": "ieee300",
+   "error": 2.3535176912156964e-09,
+   "error_metric": "max |\u0394P| / rating at convergence",
+   "exact_ms": 2.5373749958816916,
+   "approx_ms": 3.342999996675644,
+   "speedup": 0.7590113665584551,
+   "adopted": false,
+   "verdict": "no speed gain: not adopted, at the 0.81\u00d7 of 2026-11-30T11:11:04 (this run's 0.76\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Both converge to the same solution (converged); FDLF takes 22 cheap iterations vs Newton's 7: 3 \u2192 3 ms. Kept off by default: under stress (heavy transfers, many limit switches) its convergence is less reliable than Newton with line search.",
+   "details": {
+    "iterations_nr": 7,
+    "iterations_fd": 22
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 0.8112079895683287,
+    "adopted": false,
+    "verdict": "exact at convergence but only ~2-3\u00d7 faster and less robust under stress: kept off",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "iterations_nr": 7,
+     "iterations_fd": 22
+    }
+   }
+  },
+  {
+   "id": "ac_controls",
+   "title": "Voltage controls in AC (tap changers, switched shunts): kernel vs PyPSA",
+   "kind": "model",
+   "case": "psse-sample",
+   "error": 6.474992759240446e-11,
+   "error_metric": "max |\u0394V| p.u., kernel vs PyPSA, controls acting",
+   "exact_ms": 998.1243750007707,
+   "approx_ms": 15.81399999849964,
+   "speedup": 63.1165027883817,
+   "adopted": true,
+   "verdict": "passes 0.1% / 10x: adopted, at the 65.57\u00d7 of 2026-11-30T11:11:04 (this run's 63.12\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "On PSS/E's sample case the controls settle in 4 rounds (0 tap steps, 8 shunt switchings) on both engines, identical to 6e-11 p.u. They move bus voltages by up to 0.205 p.u. against holding every device at the file's position, and bring the median |V \u2212 PSS/E's solution| from 0.028 to 0.008 p.u. A controlled solve costs 16 ms on the kernel (2 ms held) and 998 ms through PyPSA.",
+   "details": {
+    "positions_equal": true,
+    "rounds": 4,
+    "ltc_moves": 0,
+    "shunt_moves": 8,
+    "status": {
+     "ok": 9,
+     "limit": 1,
+     "held": 0,
+     "hunting": 0,
+     "outside": 0,
+     "unsolved": 0,
+     "out": 0
+    },
+    "max_move_pu": 0.2052699653427813,
+    "held_ms": 1.9336249970365316,
+    "median_dev_held_pu": 0.028134323330504363,
+    "median_dev_controls_pu": 0.008291304404064948,
+    "max_dev_held_pu": 0.17203032856728906,
+    "max_dev_controls_pu": 0.04487922965149682
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 65.57018400429939,
+    "adopted": true,
+    "verdict": "both engines settle every device alike and agree to 6e-11 p.u.: the controls are on",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "positions_equal": true,
+     "rounds": 4,
+     "ltc_moves": 0,
+     "shunt_moves": 8,
+     "max_move_pu": 0.2052699653427813,
+     "held_ms": 1.9936249991587829,
+     "median_dev_held_pu": 0.028134323330504363,
+     "median_dev_controls_pu": 0.008291304404064948,
+     "max_dev_held_pu": 0.17203032856728906,
+     "max_dev_controls_pu": 0.04487922965149682
+    }
+   }
+  },
+  {
+   "id": "ptdf_threshold",
+   "title": "Thresholded PTDF (|SF| < 1e-4 set to 0, as ERCOT does)",
+   "kind": "approximation",
+   "case": "texas2k",
+   "error": 0.00796914765196623,
+   "error_metric": "max of |\u0394P|/rating and |\u0394LMP|/\u03bb",
+   "exact_ms": 0.23416649855789728,
+   "approx_ms": 3.955875501560513,
+   "speedup": 0.059194607733616324,
+   "adopted": false,
+   "verdict": "fails the rule (error 0.797% > 0.1%, speedup 0.1x < 10x): not adopted, at the 0.05\u00d7 of 2026-11-30T11:11:04 (this run's 0.06\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Keeps 79% of entries; flow error 0.797% of rating, LMP error 0.000% of \u03bb, but sparse products are only 0.1\u00d7 faster than dense at this size.",
+   "details": {
+    "nnz_fraction": 0.7894167980258383,
+    "flow_err": 0.00796914765196623,
+    "lmp_err": 8.414640838382395e-17,
+    "ptdf_build_ms": 111.9018329991377
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 0.051015729673231355,
+    "adopted": false,
+    "verdict": "fails the rule (error 0.797% > 0.1%, speedup 0.1x < 10x): not adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "nnz_fraction": 0.7894167980258383,
+     "flow_err": 0.00796914765196623,
+     "lmp_err": 8.414640838382395e-17,
+     "ptdf_build_ms": 101.5762499991979
+    }
+   }
+  },
+  {
+   "id": "ptdf_lowrank",
+   "title": "Low-rank PTDF compression (truncated SVD)",
+   "kind": "approximation",
+   "case": "texas2k",
+   "error": 6.724280371767735,
+   "error_metric": "max |\u0394P| / rating at rank 1600",
+   "exact_ms": 0.23906250135041773,
+   "approx_ms": 0.2993964990309905,
+   "speedup": 0.798481285266039,
+   "adopted": false,
+   "verdict": "fails the rule (error 672% > 0.1%, speedup 0.7x < 10x): not adopted, at the 0.66\u00d7 of 2026-11-30T11:11:04 (this run's 0.80\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "The PTDF's spectrum is nearly flat (\u03c3 from 64 down to 0.23; the top 200 of 2007 singular values hold 86% of the energy). Even rank 1600 leaves 4.5% relative flow error, and the worst branches (small generator step-ups) are off by many times their rating: compression fails.",
+   "details": {
+    "ranks": [
+     {
+      "rank": 25,
+      "err_pct": 2128.7187108695994,
+      "rel2_pct": 87.18811938747834,
+      "speedup": 25.7860440732477
+     },
+     {
+      "rank": 100,
+      "err_pct": 3715.309713403176,
+      "rel2_pct": 78.73636852144752,
+      "speedup": 17.1530790864151
+     },
+     {
+      "rank": 400,
+      "err_pct": 7305.490261490749,
+      "rel2_pct": 45.739088326751975,
+      "speedup": 2.858761444964633
+     },
+     {
+      "rank": 800,
+      "err_pct": 2734.0279641940188,
+      "rel2_pct": 14.575469850257058,
+      "speedup": 1.4634583168262876
+     },
+     {
+      "rank": 1200,
+      "err_pct": 1002.9040676336624,
+      "rel2_pct": 6.87734464584962,
+      "speedup": 1.082342954858691
+     },
+     {
+      "rank": 1600,
+      "err_pct": 672.4280371767735,
+      "rel2_pct": 4.455141273016565,
+      "speedup": 0.798481285266039
+     }
+    ]
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 0.6620409885077523,
+    "adopted": false,
+    "verdict": "fails the rule (error 672% > 0.1%, speedup 0.7x < 10x): not adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {}
+   }
+  },
+  {
+   "id": "incremental_dispatch",
+   "title": "Incremental re-solve after a dispatch edit (PTDF column)",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 1.131327182851175e-14,
+   "error_metric": "max |\u0394P| / rating",
+   "exact_ms": 0.0950204994296655,
+   "approx_ms": 0.005209003575146198,
+   "speedup": 18.241588445636385,
+   "adopted": false,
+   "verdict": "exact, but needs a dense PTDF per switching state (~50 MB, 0.2 s to build) to save a fraction of a millisecond: kept off (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "A generator change moves every flow by \u0394P times its PTDF column: 0.095 \u2192 0.005 ms with a precomputed PTDF. Not worth a default: the cached-LU re-solve is already sub-millisecond and needs no dense matrix.",
+   "details": {
+    "generator": 236,
+    "dP_mw": 50.0
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 18.16663756283057,
+    "adopted": false,
+    "verdict": "exact, but needs a dense PTDF per switching state (~50 MB, 0.2 s to build) to save a fraction of a millisecond: kept off",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "generator": 236,
+     "dP_mw": 50.0
+    }
+   }
+  },
+  {
+   "id": "opf_direct_highs",
+   "title": "Direct HiGHS matrix assembly vs the linopy modeling layer",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 1.1240824806367162e-11,
+   "error_metric": "max |\u0394LMP| / \u03bb",
+   "exact_ms": 151.13341600226704,
+   "approx_ms": 58.44170899945311,
+   "speedup": 2.586054011590957,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 2.52\u00d7 of 2026-11-30T11:11:04 (this run's 2.59\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Same LP and the same LMPs; skipping the modeling layer cuts the DC-OPF from 151 to 58 ms.",
+   "details": {
+    "objective_highs": 1082487.6939660814,
+    "objective_linopy": 1082487.693966276
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 2.5210221706196823,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "objective_highs": 1082487.6939660814,
+     "objective_linopy": 1082487.693966276
+    }
+   }
+  },
+  {
+   "id": "scopf_cg",
+   "title": "SCOPF by constraint generation vs the full formulation",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 6.518874329231039e-11,
+   "error_metric": "max |\u0394LMP| $/MWh",
+   "exact_ms": 7720.503500000632,
+   "approx_ms": 81.99054199940292,
+   "speedup": 94.1633426457512,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 98.45\u00d7 of 2026-11-30T11:11:04 (this run's 94.16\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Constraint generation over 2,761 N-1 contingencies \u00d7 810 monitored elements (2 iterations, 29 rows, certified) against the brute-force full formulation over 46 of them (171,064 rows; every contingency the CG LP used plus every 100th other): 8 s \u2192 82 ms. \u03bb differs by 6.5e-11, the objective by 5.2e-08 $/h. Over all 2,761 contingencies the full formulation would have about 10,267,559 rows. On PyPSA's LOPF the same run (2 iterations, 29 rows, certified, 772 ms) gives the full formulation's LMPs to 6.5e-11 $/MWh and \u03bb to 6.5e-11.",
+   "details": {
+    "contingencies": 2761,
+    "monitored": 810,
+    "full_contingencies": 46,
+    "full_rows": 171064,
+    "full_ms": 7721,
+    "cg_iterations": 2,
+    "cg_rows": 29,
+    "certified": true,
+    "lambda_gap": 6.518874329231039e-11,
+    "objective_gap": 5.21540641784668e-08,
+    "unenforced_pairs": 0,
+    "max_abs_lmp": 27.421043198523005,
+    "pypsa": {
+     "error": 6.52597975658864e-11,
+     "lambda_gap": 6.52597975658864e-11,
+     "objective_gap": 4.470348358154297e-08,
+     "certified": true,
+     "ms": 771.6915830023936,
+     "iterations": 2,
+     "rows": 29,
+     "model_ms": 595.2677910026978
+    }
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 98.44726978243506,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "contingencies": 2761,
+     "monitored": 810,
+     "full_contingencies": 46,
+     "full_rows": 171064,
+     "full_ms": 7108,
+     "cg_iterations": 2,
+     "cg_rows": 29,
+     "certified": true,
+     "lambda_gap": 6.518874329231039e-11,
+     "objective_gap": 5.21540641784668e-08,
+     "unenforced_pairs": 0,
+     "max_abs_lmp": 27.421043198523005
+    }
+   }
+  },
+  {
+   "id": "scopf_cg_penalty",
+   "title": "SCOPF with penalty-priced rows vs the full formulation",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 5.0445849564277566e-09,
+   "error_metric": "max |\u0394LMP| / max(|LMP|, $1)",
+   "exact_ms": 105637.7975830037,
+   "approx_ms": 326.6648329954478,
+   "speedup": 323.38282824731186,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 334.79\u00d7 of 2026-11-30T11:11:04 (this run's 323.38\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Constraint generation over 2,761 N-1 contingencies \u00d7 3,043 monitored elements (5 iterations, 424 rows, certified) against the brute-force full formulation over 190 of them (1,545,475 rows; every contingency the CG LP used plus every 400th other): 106 s \u2192 327 ms. \u03bb differs by 4.4e-07, the objective by 1.5e-03 $/h. Over all 2,761 contingencies the full formulation would have about 22,458,192 rows. On PyPSA's LOPF the same run (5 iterations, 424 rows, certified, 918 ms) gives the full formulation's LMPs to 4.8e-09 (relative) and \u03bb to 4.3e-07.",
+   "details": {
+    "contingencies": 2761,
+    "monitored": 3043,
+    "full_contingencies": 190,
+    "full_rows": 1545475,
+    "full_ms": 105638,
+    "cg_iterations": 5,
+    "cg_rows": 424,
+    "certified": true,
+    "lambda_gap": 4.3858017306774855e-07,
+    "objective_gap": 0.0015183687210083008,
+    "unenforced_pairs": 57,
+    "max_abs_lmp": 1309047.2871779131,
+    "pypsa": {
+     "error": 4.835735478714298e-09,
+     "lambda_gap": 4.3418185668997467e-07,
+     "objective_gap": 0.0015554428100585938,
+     "certified": true,
+     "ms": 918.2065409986535,
+     "iterations": 5,
+     "rows": 424,
+     "model_ms": 441.73579099879134
+    }
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 334.7867073876385,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "contingencies": 2761,
+     "monitored": 3043,
+     "full_contingencies": 190,
+     "full_rows": 1545475,
+     "full_ms": 99115,
+     "cg_iterations": 5,
+     "cg_rows": 424,
+     "certified": true,
+     "lambda_gap": 4.3858017306774855e-07,
+     "objective_gap": 0.0015183687210083008,
+     "unenforced_pairs": 57,
+     "max_abs_lmp": 1309047.2871779131
+    }
+   }
+  },
+  {
+   "id": "timeseries_warm",
+   "title": "Time series: warm starts and LU reuse across hours",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 3.5389264860697616e-14,
+   "error_metric": "max |\u0394LMP| / max(|LMP|, $1) over 24 h",
+   "exact_ms": 2216.561000001093,
+   "approx_ms": 780.3031250005006,
+   "speedup": 2.8406409368149985,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 2.69\u00d7 of 2026-11-30T11:11:04 (this run's 2.84\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "2026-10-10 (texas2k-day.csv) on texas2k, 24 hourly SCOPFs (N-1, \u2265 345 kV monitored), serial: cold 2.2 s (49 iterations, 800 rows) against warm 0.8 s (34 iterations, 212 rows; 20 hours seeded from the previous hour, one LU and contingency model per topology). The objective differs by 3.3e-15 (relative). On the 6-hour chains of the worker pool the warm day takes 0.5 s.",
+   "details": {
+    "day": "2026-10-10",
+    "inputs": "texas2k-day.csv",
+    "hours": 24,
+    "monitor_min_kv": 345.0,
+    "chain": 6,
+    "topologies": 1,
+    "iterations_cold": 49,
+    "iterations_warm": 34,
+    "rows_cold": 800,
+    "rows_warm": 212,
+    "seeded_hours": 20,
+    "objective_gap_rel": 3.3101482277830487e-15,
+    "pool_ms": 487,
+    "certified": 24,
+    "lambda_range": [
+     24.591288559194524,
+     27.026303881930954
+    ],
+    "profile": "area",
+    "load_basis": "shape"
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 2.689608379563972,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "day": "2026-10-10",
+     "inputs": "texas2k-day.csv",
+     "hours": 24,
+     "monitor_min_kv": 345.0,
+     "chain": 6,
+     "topologies": 1,
+     "iterations_cold": 49,
+     "iterations_warm": 34,
+     "rows_cold": 800,
+     "rows_warm": 212,
+     "seeded_hours": 20,
+     "objective_gap_rel": 3.3101482277830487e-15,
+     "pool_ms": 310,
+     "certified": 24,
+     "profile": "area",
+     "load_basis": "shape"
+    }
+   }
+  },
+  {
+   "id": "fcitc_brute",
+   "title": "FCITC from the post-contingency scan vs brute-force incremental transfer",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 3.937117298846715e-10,
+   "error_metric": "max |\u0394FCITC| MW",
+   "exact_ms": 27707.25720900373,
+   "approx_ms": 176.08812500111526,
+   "speedup": 157.34881161820675,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 154.53\u00d7 of 2026-11-30T11:11:04 (this run's 157.35\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "WEST \u2192 COAST 261.0 MW and COAST \u2192 WEST 68.1 MW over 2,761 N-1 contingencies \u00d7 3,043 monitored elements, both directions in one scan: 176 ms, against re-factorizing every post-contingency network and bisecting the transfer with 117,778 DC solves (28 s). The limiter it names sits at its limit to 1e-6 MW (tests/test_transfer.py).",
+   "details": {
+    "directions": [
+     "WEST \u2192 COAST",
+     "COAST \u2192 WEST"
+    ],
+    "fcitc_mw": [
+     261.0330191114215,
+     68.06553347310886
+    ],
+    "brute_mw": [
+     261.0330191115559,
+     68.06553347271515
+    ],
+    "brute_solves": 117778,
+    "monitored": 3043,
+    "contingencies": 2761,
+    "pairs": 527609,
+    "skipped": {
+     "islanding": 282
+    },
+    "min_tdf": 0.03
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 154.52679446429147,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "brute_solves": 117778,
+     "monitored": 3043,
+     "contingencies": 2761,
+     "pairs": 527609,
+     "min_tdf": 0.03
+    }
+   }
+  },
+  {
+   "id": "regression_sf",
+   "title": "Shift factors regressed from market outputs vs physics",
+   "kind": "model",
+   "case": "texas2k",
+   "error": 0.0023003102170774115,
+   "error_metric": "95th-percentile |SF error| (absolute) over buses \u00d7 binding constraints",
+   "exact_ms": null,
+   "approx_ms": null,
+   "speedup": null,
+   "adopted": false,
+   "verdict": "a model-estimation method, not a speed shortcut: physics PTDFs stay the default; this is the calibration path for networks without a public model (a market's own grid, say)",
+   "summary": "360 simulated SCED-style runs (21 s of OPFs), 10 constraints bound in \u22655% of them. Ridge regression on \u03bb \u2212 LMP recovers their shift factors with median error 0.0001 and R\u00b2 1.0000: the public-data method works for constraints that bind, and only for those.",
+   "details": {
+    "runs": 360,
+    "constraints": 10,
+    "median_abs_err": 0.00011750863252621272,
+    "r2": 0.999959301709172,
+    "per_constraint": [
+     {
+      "constraint": "Houston 2 345 \u2013 Houston 12 345 #1",
+      "runs": 327,
+      "p95_abs_err": 0.0016555259215130457
+     },
+     {
+      "constraint": "Adrian 115 \u2013 Adrian 3 115 #1",
+      "runs": 172,
+      "p95_abs_err": 0.00019526829411831248
+     },
+     {
+      "constraint": "Allen 1 345 \u2013 Plano 1 345 #1",
+      "runs": 119,
+      "p95_abs_err": 0.0014572223294129127
+     },
+     {
+      "constraint": "Fruitvale 115 \u2013 Van 115 #1",
+      "runs": 107,
+      "p95_abs_err": 0.0005597617796939902
+     },
+     {
+      "constraint": "Abilene 5 345 \u2013 Merkel 2 345 #1",
+      "runs": 92,
+      "p95_abs_err": 0.0016264715078594873
+     },
+     {
+      "constraint": "Eastland 345 \u2013 Gordon 345 #1",
+      "runs": 66,
+      "p95_abs_err": 0.007314949113918507
+     }
+    ]
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46"
+  },
+  {
+   "id": "sf_tiers",
+   "title": "Shift-factor confidence tiers: observed vs calibrated vs prior",
+   "kind": "model",
+   "case": "texas2k",
+   "error": 0.006114157883220918,
+   "error_metric": "90th-percentile |LODF error|, calibrated model, pairs whose elements both appear in observed constraints (|LODF| > 0.05)",
+   "exact_ms": null,
+   "approx_ms": null,
+   "speedup": null,
+   "adopted": false,
+   "verdict": "a confidence measurement for market-learned sensitivities, not a speed shortcut: it sets the error each tier label stands for",
+   "summary": "240 simulated SCED-style runs with 31 post-contingency constraints; 20 of them and 10 base-case limits bound in \u22655% of runs with a regression standard error below 0.01. LODF error, 90th percentile over pairs with |LODF| > 0.05: observed pairs 0.00057 read from regressed rows through SF(c) \u2212 SF(d) (prior model 0.096); pairs whose elements both appear in an observed constraint 0.063 prior \u2192 0.0061 calibrated; all other pairs 0.062 \u2192 0.054. Regressed shift-factor rows are off by 0.00092 (95th percentile over buses), the prior model's by 0.022. Calibration fits the log-reactances of the 600 branches that move the observed rows most (4 Levenberg-Marquardt steps, analytic Jacobian, 2.4 s) and leaves the rest at the prior, so it helps most near binding constraints. The only market noise simulated is cent rounding, so the observed tier is a best case; the regression must include every published shadow price (dropping rarely binding ones biases the rest).",
+   "details": {
+    "runs": 240,
+    "pairs": 31,
+    "observed_constraints": 30,
+    "observed_pairs": 20,
+    "elements_observed": 39,
+    "other_outages_sampled": 300,
+    "calibration": {
+     "free_branches": 600,
+     "iterations": 4,
+     "objective_prior": 5072055.356757704,
+     "objective_final": 33662.10571098737
+    },
+    "sim_ms": 16235.71054200147,
+    "calibration_ms": 2376.758874997904,
+    "total_ms": 19029.949583004054,
+    "tiers": [
+     {
+      "metric": "SF",
+      "tier": "observed",
+      "group": "observed rows",
+      "count": 60180,
+      "median": 2.9561382346299583e-05,
+      "p90": 0.00045875165625029323,
+      "p95": 0.0009192820603772821
+     },
+     {
+      "metric": "SF",
+      "tier": "calibrated",
+      "group": "observed rows",
+      "count": 60180,
+      "median": 0.00014146332522340537,
+      "p90": 0.001517485520013771,
+      "p95": 0.0037064457493191883
+     },
+     {
+      "metric": "SF",
+      "tier": "prior",
+      "group": "observed rows",
+      "count": 60180,
+      "median": 0.0013992467011495983,
+      "p90": 0.015062123222724301,
+      "p95": 0.0219872792315284
+     },
+     {
+      "metric": "LODF",
+      "tier": "observed",
+      "group": "observed pairs",
+      "count": 19,
+      "median": 4.615030600835235e-05,
+      "p90": 0.0005652710350611648,
+      "p95": 0.0014859508321681928
+     },
+     {
+      "metric": "LODF",
+      "tier": "calibrated",
+      "group": "observed pairs",
+      "count": 19,
+      "median": 0.0003456209147769118,
+      "p90": 0.007124484217329497,
+      "p95": 0.007367591780215097
+     },
+     {
+      "metric": "LODF",
+      "tier": "prior",
+      "group": "observed pairs",
+      "count": 19,
+      "median": 0.03586269433724615,
+      "p90": 0.09553413644831608,
+      "p95": 0.1430213320680654
+     },
+     {
+      "metric": "LODF",
+      "tier": "calibrated",
+      "group": "both elements observed",
+      "count": 173,
+      "median": 0.0011148955141473682,
+      "p90": 0.006114157883220918,
+      "p95": 0.01085018855859946
+     },
+     {
+      "metric": "LODF",
+      "tier": "prior",
+      "group": "both elements observed",
+      "count": 173,
+      "median": 0.019817819591058626,
+      "p90": 0.06276007924743623,
+      "p95": 0.0871518542358458
+     },
+     {
+      "metric": "LODF",
+      "tier": "calibrated",
+      "group": "all other pairs",
+      "count": 11165,
+      "median": 0.013383177958756737,
+      "p90": 0.05401824042649224,
+      "p95": 0.07672620976236642
+     },
+     {
+      "metric": "LODF",
+      "tier": "prior",
+      "group": "all other pairs",
+      "count": 11165,
+      "median": 0.01809394188588928,
+      "p90": 0.062291310591078904,
+      "p95": 0.08409681286730218
+     }
+    ]
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46"
+  },
+  {
+   "id": "engine_dc",
+   "title": "DC power flow: kernel (cached sparse LU) vs PyPSA lpf",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 5.3887561080046e-11,
+   "error_metric": "max |\u0394P| MW",
+   "exact_ms": 216.81433399498928,
+   "approx_ms": 2.959750003356021,
+   "speedup": 73.2542727423419,
+   "adopted": true,
+   "verdict": "exact and 73\u00d7 faster here; the kernel solves dc by default: exact within 1e-6 MW and 1e-6\u00b0, on every case (texas2k, ieee118, ieee300), and at least 73\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 5e-11 (max |\u0394P| MW). A map click (an outage, then the dc re-solve) costs 3 ms on the kernel and 217 ms on PyPSA; a fresh session's first solve 3 ms and 253 ms; at steady state 0.1 ms and 187 ms (1917\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 2.959750003356021,
+     "pypsa": 216.81433399498928
+    },
+    "clicks": {
+     "kernel": [
+      2.856999999494292,
+      2.9935830025351606,
+      2.959750003356021
+     ],
+     "pypsa": [
+      307.10895800439175,
+      216.81433399498928,
+      213.44266700180015
+     ]
+    },
+    "first_ms": {
+     "kernel": 3.137583000352606,
+     "pypsa": 252.5801660012803
+    },
+    "steady_ms": {
+     "kernel": 0.09758400119608268,
+     "pypsa": 187.07091699616285
+    },
+    "steady_speedup": 1917.0244579361688,
+    "gaps": [
+     {
+      "err": 3.54702933691442e-11,
+      "angle": 5.247915224414803e-13
+     },
+     {
+      "err": 3.1320723792305216e-11,
+      "angle": 4.325554366790383e-13
+     },
+     {
+      "err": 5.3887561080046e-11,
+      "angle": 1.1609024587341836e-12
+     },
+     {
+      "err": 3.424815986363683e-11,
+      "angle": 1.2404163257707716e-12
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 67.38285640875371,
+    "adopted": true,
+    "verdict": "exact and 67\u00d7 faster here; the kernel solves dc by default: exact within 1e-6 MW and 1e-6\u00b0, on every case (texas2k, ieee118, ieee300), and at least 67\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 1539.6270783507114,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_ac",
+   "title": "AC power flow with reactive limits: kernel (ordered-LU Newton) vs PyPSA pf in the PV\u2192PQ outer loop",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 9.43689570931383e-15,
+   "error_metric": "max |\u0394|V|| pu",
+   "exact_ms": 1114.5560830045724,
+   "approx_ms": 20.301750002545305,
+   "speedup": 54.899507819022325,
+   "adopted": true,
+   "verdict": "exact and 55\u00d7 faster here; the kernel solves ac by default: exact within 1e-8 pu with the same switched set, on every case (texas2k, ieee118, ieee300), and at least 55\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 9e-15 (max |\u0394|V|| pu); the same 65 units held. A map click (an outage, then the ac re-solve) costs 20 ms on the kernel and 1115 ms on PyPSA; a fresh session's first solve 23 ms and 1390 ms; at steady state 19.9 ms and 1063 ms (53\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 20.301750002545305,
+     "pypsa": 1114.5560830045724
+    },
+    "clicks": {
+     "kernel": [
+      25.252999999793246,
+      20.105124996916857,
+      20.301750002545305
+     ],
+     "pypsa": [
+      1115.965208002308,
+      1114.5560830045724,
+      1112.782917000004
+     ]
+    },
+    "first_ms": {
+     "kernel": 23.189457999251317,
+     "pypsa": 1390.2985419990728
+    },
+    "steady_ms": {
+     "kernel": 19.897250003850786,
+     "pypsa": 1062.6277909977944
+    },
+    "steady_speedup": 53.40576164003268,
+    "gaps": [
+     {
+      "err": 8.659739592076221e-15,
+      "angle": 2.3252456653390877e-14,
+      "same": true,
+      "switched": 65
+     },
+     {
+      "err": 9.43689570931383e-15,
+      "angle": 4.774504432829594e-14,
+      "same": true,
+      "switched": 78
+     },
+     {
+      "err": 6.8833827526759706e-15,
+      "angle": 3.0941268986778796e-14,
+      "same": true,
+      "switched": 74
+     },
+     {
+      "err": 7.993605777301127e-15,
+      "angle": 9.983054723189151e-15,
+      "same": true,
+      "switched": 70
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 54.11108610975705,
+    "adopted": true,
+    "verdict": "exact and 54\u00d7 faster here; the kernel solves ac by default: exact within 1e-8 pu with the same switched set, on every case (texas2k, ieee118, ieee300), and at least 54\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 55.955995886411,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_opf",
+   "title": "DC-OPF: kernel (direct HiGHS LP) vs PyPSA optimize with soft branch limits",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 6.990852341459686e-10,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "exact_ms": 889.9798749989714,
+   "approx_ms": 58.22933400486363,
+   "speedup": 15.284046953458809,
+   "adopted": true,
+   "verdict": "exact and 15\u00d7 faster here; the kernel solves opf by default: exact within 1e-6 $/MWh of LMP, 1e-3 MW of dispatch, the objective to 1e-6 relative, the same binding and violated sets, on every case (texas2k, ieee118, ieee300), and at least 15\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 7e-10 (max |\u0394LMP| $/MWh at buses with load or generation); dispatch to 2e-09 MW and the objective to 1e-13 (relative), 1 binding in both. A map click (an outage, then the opf re-solve) costs 58 ms on the kernel and 890 ms on PyPSA; a fresh session's first solve 60 ms and 890 ms; at steady state 54.5 ms and 183 ms (3\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 58.22933400486363,
+     "pypsa": 889.9798749989714
+    },
+    "clicks": {
+     "kernel": [
+      60.09583299601218,
+      58.22933400486363,
+      56.75570900348248
+     ],
+     "pypsa": [
+      883.3030409950879,
+      946.0590829985449,
+      889.9798749989714
+     ]
+    },
+    "first_ms": {
+     "kernel": 59.870542005228344,
+     "pypsa": 890.2193749963772
+    },
+    "steady_ms": {
+     "kernel": 54.498292003700044,
+     "pypsa": 183.3073749949108
+    },
+    "steady_speedup": 3.36354348467408,
+    "gaps": [
+     {
+      "err": 3.743139131984208e-11,
+      "dispatch": 2.0359038899187e-09,
+      "objective": 9.894070544891143e-14,
+      "same": true,
+      "binding": 1
+     },
+     {
+      "err": 4.512656914812396e-11,
+      "dispatch": 9.318341653852258e-10,
+      "objective": 3.9773534298478156e-14,
+      "same": true,
+      "binding": 4
+     },
+     {
+      "err": 6.990852341459686e-10,
+      "dispatch": 1.0384155757492408e-09,
+      "objective": 4.4093196706544807e-14,
+      "same": true,
+      "binding": 1
+     },
+     {
+      "err": 2.858513425962883e-11,
+      "dispatch": 1.9349499780219048e-10,
+      "objective": 6.882831368002126e-15,
+      "same": true,
+      "binding": 1
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 15.78295779938158,
+    "adopted": true,
+    "verdict": "exact and 16\u00d7 faster here; the kernel solves opf by default: exact within 1e-6 $/MWh of LMP, 1e-3 MW of dispatch, the objective to 1e-6 relative, the same binding and violated sets, on every case (texas2k, ieee118, ieee300), and at least 16\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 3.170753416540662,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_dc",
+   "title": "DC power flow: kernel (cached sparse LU) vs PyPSA lpf",
+   "kind": "exact",
+   "case": "ieee118",
+   "error": 1.5631940186722204e-12,
+   "error_metric": "max |\u0394P| MW",
+   "exact_ms": 58.629874998587184,
+   "approx_ms": 0.6430420035030693,
+   "speedup": 91.17580916828452,
+   "adopted": true,
+   "verdict": "exact and 91\u00d7 faster here; the kernel solves dc by default: exact within 1e-6 MW and 1e-6\u00b0, on every case (texas2k, ieee118, ieee300), and at least 73\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 2e-12 (max |\u0394P| MW). A map click (an outage, then the dc re-solve) costs 1 ms on the kernel and 59 ms on PyPSA; a fresh session's first solve 1 ms and 56 ms; at steady state 0.0 ms and 30 ms (1043\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 0.6430420035030693,
+     "pypsa": 58.629874998587184
+    },
+    "clicks": {
+     "kernel": [
+      0.622125000518281,
+      0.665708001179155,
+      0.6430420035030693
+     ],
+     "pypsa": [
+      58.629874998587184,
+      59.805500000948086,
+      55.21470800158568
+     ]
+    },
+    "first_ms": {
+     "kernel": 0.7657919995835982,
+     "pypsa": 56.45524999999907
+    },
+    "steady_ms": {
+     "kernel": 0.029229497158667073,
+     "pypsa": 30.490375000226777
+    },
+    "steady_speedup": 1043.1371718341666,
+    "gaps": [
+     {
+      "err": 1.2079226507921703e-12,
+      "angle": 1.304027419400042e-13
+     },
+     {
+      "err": 1.5631940186722204e-12,
+      "angle": 8.03090057069538e-14
+     },
+     {
+      "err": 1.1368683772161603e-12,
+      "angle": 1.335832966214677e-13
+     },
+     {
+      "err": 1.3358203432289883e-12,
+      "angle": 1.304027419400042e-13
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 88.99703505571047,
+    "adopted": true,
+    "verdict": "exact and 89\u00d7 faster here; the kernel solves dc by default: exact within 1e-6 MW and 1e-6\u00b0, on every case (texas2k, ieee118, ieee300), and at least 67\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 986.9131263909884,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_ac",
+   "title": "AC power flow with reactive limits: kernel (ordered-LU Newton) vs PyPSA pf in the PV\u2192PQ outer loop",
+   "kind": "exact",
+   "case": "ieee118",
+   "error": 1.1102230246251565e-15,
+   "error_metric": "max |\u0394|V|| pu",
+   "exact_ms": 220.28837499965448,
+   "approx_ms": 2.6599159973557107,
+   "speedup": 82.81779395238371,
+   "adopted": true,
+   "verdict": "exact and 83\u00d7 faster here; the kernel solves ac by default: exact within 1e-8 pu with the same switched set, on every case (texas2k, ieee118, ieee300), and at least 55\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 1e-15 (max |\u0394|V|| pu); the same 6 units held. A map click (an outage, then the ac re-solve) costs 3 ms on the kernel and 220 ms on PyPSA; a fresh session's first solve 2 ms and 155 ms; at steady state 1.6 ms and 137 ms (87\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 2.6599159973557107,
+     "pypsa": 220.28837499965448
+    },
+    "clicks": {
+     "kernel": [
+      3.6249579934519716,
+      2.0765829976880923,
+      2.6599159973557107
+     ],
+     "pypsa": [
+      295.0494160031667,
+      150.11854199838126,
+      220.28837499965448
+     ]
+    },
+    "first_ms": {
+     "kernel": 2.2798330028308555,
+     "pypsa": 155.22708399657859
+    },
+    "steady_ms": {
+     "kernel": 1.5838124963920563,
+     "pypsa": 137.45779200689867
+    },
+    "steady_speedup": 86.78918263369506,
+    "gaps": [
+     {
+      "err": 8.881784197001252e-16,
+      "angle": 6.665704240638719e-15,
+      "same": true,
+      "switched": 6
+     },
+     {
+      "err": 6.661338147750939e-16,
+      "angle": 4.154438922072504e-15,
+      "same": true,
+      "switched": 7
+     },
+     {
+      "err": 1.1102230246251565e-15,
+      "angle": 3.596379962391123e-15,
+      "same": true,
+      "switched": 6
+     },
+     {
+      "err": 7.771561172376096e-16,
+      "angle": 4.867514259443157e-15,
+      "same": true,
+      "switched": 7
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 80.6548503026586,
+    "adopted": true,
+    "verdict": "exact and 81\u00d7 faster here; the kernel solves ac by default: exact within 1e-8 pu with the same switched set, on every case (texas2k, ieee118, ieee300), and at least 54\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 81.09416740429401,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_opf",
+   "title": "DC-OPF: kernel (direct HiGHS LP) vs PyPSA optimize with soft branch limits",
+   "kind": "exact",
+   "case": "ieee118",
+   "error": 2.0605739337042905e-12,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "exact_ms": 266.76550000411225,
+   "approx_ms": 2.143624995369464,
+   "speedup": 124.44597379689255,
+   "adopted": true,
+   "verdict": "exact and 124\u00d7 faster here; the kernel solves opf by default: exact within 1e-6 $/MWh of LMP, 1e-3 MW of dispatch, the objective to 1e-6 relative, the same binding and violated sets, on every case (texas2k, ieee118, ieee300), and at least 15\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 2e-12 (max |\u0394LMP| $/MWh at buses with load or generation); dispatch to 1e-11 MW and the objective to 4e-15 (relative), 0 binding in both. A map click (an outage, then the opf re-solve) costs 2 ms on the kernel and 267 ms on PyPSA; a fresh session's first solve 2 ms and 265 ms; at steady state 0.8 ms and 42 ms (56\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 2.143624995369464,
+     "pypsa": 266.76550000411225
+    },
+    "clicks": {
+     "kernel": [
+      1.9869589959853329,
+      2.143624995369464,
+      2.277834006235935
+     ],
+     "pypsa": [
+      268.90541699685855,
+      265.02599999366794,
+      266.76550000411225
+     ]
+    },
+    "first_ms": {
+     "kernel": 2.158041999791749,
+     "pypsa": 264.9884589991416
+    },
+    "steady_ms": {
+     "kernel": 0.7543339961557649,
+     "pypsa": 42.04212500189897
+    },
+    "steady_speedup": 55.734098179525176,
+    "gaps": [
+     {
+      "err": 2.0605739337042905e-12,
+      "dispatch": 1.2278178473934531e-11,
+      "objective": 3.792572525180311e-15,
+      "same": true,
+      "binding": 0
+     },
+     {
+      "err": 6.750155989720952e-13,
+      "dispatch": 1.4779288903810084e-12,
+      "objective": 4.597057606279165e-16,
+      "same": true,
+      "binding": 0
+     },
+     {
+      "err": 2.4868995751603507e-13,
+      "dispatch": 5.5706550483591855e-12,
+      "objective": 1.7238966023546897e-15,
+      "same": true,
+      "binding": 0
+     },
+     {
+      "err": 1.0089706847793423e-12,
+      "dispatch": 8.981260180007666e-12,
+      "objective": 2.758234563767501e-15,
+      "same": true,
+      "binding": 0
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 122.18418244248025,
+    "adopted": true,
+    "verdict": "exact and 122\u00d7 faster here; the kernel solves opf by default: exact within 1e-6 $/MWh of LMP, 1e-3 MW of dispatch, the objective to 1e-6 relative, the same binding and violated sets, on every case (texas2k, ieee118, ieee300), and at least 16\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 56.44633774033774,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_dc",
+   "title": "DC power flow: kernel (cached sparse LU) vs PyPSA lpf",
+   "kind": "exact",
+   "case": "ieee300",
+   "error": 1.944044925039634e-11,
+   "error_metric": "max |\u0394P| MW",
+   "exact_ms": 69.77208399621304,
+   "approx_ms": 0.7705840034759603,
+   "speedup": 90.54442303692292,
+   "adopted": true,
+   "verdict": "exact and 91\u00d7 faster here; the kernel solves dc by default: exact within 1e-6 MW and 1e-6\u00b0, on every case (texas2k, ieee118, ieee300), and at least 73\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 2e-11 (max |\u0394P| MW). A map click (an outage, then the dc re-solve) costs 1 ms on the kernel and 70 ms on PyPSA; a fresh session's first solve 1 ms and 69 ms; at steady state 0.0 ms and 41 ms (1176\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 0.7705840034759603,
+     "pypsa": 69.77208399621304
+    },
+    "clicks": {
+     "kernel": [
+      0.7708330012974329,
+      0.7705840034759603,
+      0.7691659993724898
+     ],
+     "pypsa": [
+      69.99954200000502,
+      67.73545799660496,
+      69.77208399621304
+     ]
+    },
+    "first_ms": {
+     "kernel": 0.8901249966584146,
+     "pypsa": 69.12241600366542
+    },
+    "steady_ms": {
+     "kernel": 0.03516650394885801,
+     "pypsa": 41.36804200243205
+    },
+    "steady_speedup": 1176.3478696259606,
+    "gaps": [
+     {
+      "err": 8.981260180007666e-12,
+      "angle": 6.551942643814845e-13
+     },
+     {
+      "err": 1.944044925039634e-11,
+      "angle": 1.3612774036663851e-12
+     },
+     {
+      "err": 1.602984411874786e-11,
+      "angle": 6.615553737444115e-13
+     },
+     {
+      "err": 8.981260180007666e-12,
+      "angle": 6.170276082039223e-13
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 85.75301715932805,
+    "adopted": true,
+    "verdict": "exact and 86\u00d7 faster here; the kernel solves dc by default: exact within 1e-6 MW and 1e-6\u00b0, on every case (texas2k, ieee118, ieee300), and at least 67\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 1128.2125077742858,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_ac",
+   "title": "AC power flow with reactive limits: kernel (ordered-LU Newton) vs PyPSA pf in the PV\u2192PQ outer loop",
+   "kind": "exact",
+   "case": "ieee300",
+   "error": 7.926992395823618e-14,
+   "error_metric": "max |\u0394|V|| pu",
+   "exact_ms": 302.78420799731975,
+   "approx_ms": 5.019500000344124,
+   "speedup": 60.321587404435036,
+   "adopted": true,
+   "verdict": "exact and 60\u00d7 faster here; the kernel solves ac by default: exact within 1e-8 pu with the same switched set, on every case (texas2k, ieee118, ieee300), and at least 55\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 8e-14 (max |\u0394|V|| pu); the same 10 units held. A map click (an outage, then the ac re-solve) costs 5 ms on the kernel and 303 ms on PyPSA; a fresh session's first solve 3 ms and 207 ms; at steady state 2.8 ms and 188 ms (67\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 5.019500000344124,
+     "pypsa": 302.78420799731975
+    },
+    "clicks": {
+     "kernel": [
+      5.822084000101313,
+      5.019500000344124,
+      3.3574170010979287
+     ],
+     "pypsa": [
+      311.8566670018481,
+      302.78420799731975,
+      205.8790829978534
+     ]
+    },
+    "first_ms": {
+     "kernel": 3.481291998468805,
+     "pypsa": 207.02466600050684
+    },
+    "steady_ms": {
+     "kernel": 2.809978999721352,
+     "pypsa": 187.6124999980675
+    },
+    "steady_speedup": 66.76651320763318,
+    "gaps": [
+     {
+      "err": 3.608224830031759e-14,
+      "angle": 3.1809360701838725e-14,
+      "same": true,
+      "switched": 10
+     },
+     {
+      "err": 7.926992395823618e-14,
+      "angle": 1.2798152142026339e-13,
+      "same": true,
+      "switched": 30
+     },
+     {
+      "err": 3.441691376337985e-14,
+      "angle": 1.7299827750122814e-14,
+      "same": true,
+      "switched": 25
+     },
+     {
+      "err": 1.3433698597964394e-14,
+      "angle": 6.454881966981308e-14,
+      "same": true,
+      "switched": 12
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 57.58568825824262,
+    "adopted": true,
+    "verdict": "exact and 58\u00d7 faster here; the kernel solves ac by default: exact within 1e-8 pu with the same switched set, on every case (texas2k, ieee118, ieee300), and at least 54\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 65.92545644166522,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_opf",
+   "title": "DC-OPF: kernel (direct HiGHS LP) vs PyPSA optimize with soft branch limits",
+   "kind": "exact",
+   "case": "ieee300",
+   "error": 2.2026824808563106e-12,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "exact_ms": 295.2924159981194,
+   "approx_ms": 3.000583004904911,
+   "speedup": 98.41168050189542,
+   "adopted": true,
+   "verdict": "exact and 98\u00d7 faster here; the kernel solves opf by default: exact within 1e-6 $/MWh of LMP, 1e-3 MW of dispatch, the objective to 1e-6 relative, the same binding and violated sets, on every case (texas2k, ieee118, ieee300), and at least 15\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 2e-12 (max |\u0394LMP| $/MWh at buses with load or generation); dispatch to 4e-11 MW and the objective to 2e-15 (relative), 0 binding in both. A map click (an outage, then the opf re-solve) costs 3 ms on the kernel and 295 ms on PyPSA; a fresh session's first solve 3 ms and 340 ms; at steady state 1.5 ms and 55 ms (36\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 3.000583004904911,
+     "pypsa": 295.2924159981194
+    },
+    "clicks": {
+     "kernel": [
+      2.9250000006868504,
+      3.000583004904911,
+      3.0925829996704124
+     ],
+     "pypsa": [
+      298.53916699357796,
+      295.2924159981194,
+      291.21129100531107
+     ]
+    },
+    "first_ms": {
+     "kernel": 3.006541999639012,
+     "pypsa": 339.85945799940964
+    },
+    "steady_ms": {
+     "kernel": 1.5381660050479695,
+     "pypsa": 55.1014579978073
+    },
+    "steady_speedup": 35.82282914651263,
+    "gaps": [
+     {
+      "err": 1.6910917111090384e-12,
+      "dispatch": 2.432898327242583e-11,
+      "objective": 1.3149368945651745e-15,
+      "same": true,
+      "binding": 0
+     },
+     {
+      "err": 2.2026824808563106e-12,
+      "dispatch": 2.0691004465334117e-11,
+      "objective": 1.150569782744528e-15,
+      "same": true,
+      "binding": 0
+     },
+     {
+      "err": 1.7053025658242404e-12,
+      "dispatch": 3.5925040720030665e-11,
+      "objective": 1.9724053418477604e-15,
+      "same": true,
+      "binding": 0
+     },
+     {
+      "err": 1.8047785488306545e-12,
+      "dispatch": 1.0118128557223827e-11,
+      "objective": 6.574684472825874e-16,
+      "same": true,
+      "binding": 0
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 97.51097420588947,
+    "adopted": true,
+    "verdict": "exact and 98\u00d7 faster here; the kernel solves opf by default: exact within 1e-6 $/MWh of LMP, 1e-3 MW of dispatch, the objective to 1e-6 relative, the same binding and violated sets, on every case (texas2k, ieee118, ieee300), and at least 16\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 37.78916182067903,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "engine_scopf",
+   "title": "SCOPF: kernel (its own LP) vs PyPSA's LOPF grown by constraint generation",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 1.1437243682954008e-11,
+   "error_metric": "max |\u0394LMP| relative at buses with load or generation",
+   "exact_ms": 737.3247499999707,
+   "approx_ms": 97.54133399837883,
+   "speedup": 7.559100534879144,
+   "adopted": true,
+   "verdict": "exact and 8\u00d7 faster here; the kernel solves scopf by default: exact within \u03bb and LMPs to 1e-6 relative, the objective to 1e-6 relative, both certified, on every case (texas2k), and at least 7.6\u00d7 faster (its speed was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over the base case and 3 outages the engines agree to 1e-11 (max |\u0394LMP| relative at buses with load or generation); \u03bb to 7e-14 and the objective to 4e-15 (relative), dispatch to 9e-10 MW, 4 binding pairs, both certified. A map click (an outage, then the scopf re-solve) costs 98 ms on the kernel and 737 ms on PyPSA; a fresh session's first solve 104 ms and 691 ms; at steady state 87.7 ms and 662 ms (8\u00d7).",
+   "details": {
+    "click_ms": {
+     "kernel": 97.54133399837883,
+     "pypsa": 737.3247499999707
+    },
+    "clicks": {
+     "kernel": [
+      93.46237499994459,
+      97.54133399837883,
+      106.71420799917541
+     ],
+     "pypsa": [
+      676.8761669954984,
+      783.2990840033744,
+      737.3247499999707
+     ]
+    },
+    "first_ms": {
+     "kernel": 103.76983400055906,
+     "pypsa": 691.4059160044417
+    },
+    "steady_ms": {
+     "kernel": 87.70799999911105,
+     "pypsa": 661.8083749999641
+    },
+    "steady_speedup": 7.545587346726316,
+    "gaps": [
+     {
+      "err": 2.8024040332874266e-12,
+      "lam": 6.932153690046192e-14,
+      "dispatch": 6.798472895752639e-11,
+      "objective": 3.186554491232003e-15,
+      "same": true,
+      "binding": 4,
+      "rows": [
+       29,
+       29
+      ]
+     },
+     {
+      "err": 1.1437243682954008e-11,
+      "lam": 2.6991231424976068e-14,
+      "dispatch": 3.3503511076560244e-10,
+      "objective": 3.611396664642636e-15,
+      "same": true,
+      "binding": 4,
+      "rows": [
+       29,
+       29
+      ]
+     },
+     {
+      "err": 9.103671340236917e-13,
+      "lam": 1.1075665223659536e-14,
+      "dispatch": 9.341931672679493e-10,
+      "objective": 3.8238775249012454e-15,
+      "same": true,
+      "binding": 4,
+      "rows": [
+       29,
+       29
+      ]
+     },
+     {
+      "err": 1.1651114689597021e-12,
+      "lam": 9.33632689947395e-16,
+      "dispatch": 4.691855792771094e-10,
+      "objective": 1.6995140123428516e-15,
+      "same": true,
+      "binding": 3,
+      "rows": [
+       24,
+       24
+      ]
+     }
+    ],
+    "exact_ok": true
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 8.945563501911305,
+    "adopted": true,
+    "verdict": "exact and 9\u00d7 faster here; the kernel solves scopf by default: exact within \u03bb and LMPs to 1e-6 relative, the objective to 1e-6 relative, both certified, on every case (texas2k), and at least 8.9\u00d7 faster",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "steady_speedup": 8.710279144820683,
+     "exact_ok": true
+    }
+   }
+  },
+  {
+   "id": "opf_lp_reuse",
+   "title": "Kernel DC-OPF re-solved in place (kept LP, new numbers)",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 0.0,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "exact_ms": 59.232374995190185,
+   "approx_ms": 54.91941700165626,
+   "speedup": 1.0785324795673605,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 1.07\u00d7 of 2026-11-30T11:11:04 (this run's 1.08\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over 6 load levels the kept LP gives the fresh build's LMPs to 0e+00 $/MWh, its dispatch to 0e+00 MW and its objective to 0e+00 (relative); the LP HiGHS holds is entry for entry the fresh build's. A re-solve costs 55 ms in place against 59 ms building the LP again.",
+   "details": {
+    "lp_equal": true,
+    "dispatch_mw": 0.0,
+    "objective_rel": 0.0
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 1.0721407303520214,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "lp_equal": true,
+     "dispatch_mw": 0.0,
+     "objective_rel": 0.0
+    }
+   }
+  },
+  {
+   "id": "pypsa_opf_reuse",
+   "title": "PyPSA OPF re-solved in place (cached LOPF, new numbers)",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 0.0,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "exact_ms": 888.4713125007693,
+   "approx_ms": 344.47685449777055,
+   "speedup": 2.579190157191009,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 2.38\u00d7 of 2026-11-30T11:11:04 (this run's 2.58\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over 6 load levels the kept LOPF gives the fresh build's LMPs to 0e+00 $/MWh and its dispatch to 0e+00 MW; the LP HiGHS holds is entry for entry the fresh build's. A solve costs 344 ms in place against 888 ms building PyPSA's model again.",
+   "details": {
+    "lp_equal": true,
+    "dispatch_mw": 0.0
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 2.3771777912923637,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "lp_equal": true,
+     "dispatch_mw": 0.0
+    }
+   }
+  },
+  {
+   "id": "pypsa_warm_start",
+   "title": "PyPSA OPF warm-started from the last basis",
+   "kind": "exact",
+   "case": "texas2k",
+   "error": 2.199236348587874e-10,
+   "error_metric": "max |\u0394LMP| $/MWh at buses with load or generation",
+   "exact_ms": 342.0054789967253,
+   "approx_ms": 182.52385400410276,
+   "speedup": 1.8737577116306,
+   "adopted": true,
+   "verdict": "exact to tolerance and faster: adopted, at the 2.10\u00d7 of 2026-11-30T11:11:04 (this run's 1.87\u00d7 was measured under load 6 on 16 CPUs: provisional)",
+   "summary": "Over 6 load levels the warm start gives the cold solve's LMPs to 2e-10 $/MWh and its dispatch to 1e-09 MW; 4 simplex iterations per re-solve (median). 183 ms warm against 342 ms cold.",
+   "details": {
+    "dispatch_mw": 1.4116494639893062e-09,
+    "iterations": [
+     4,
+     4,
+     6,
+     3,
+     5,
+     5
+    ]
+   },
+   "engine_package": "chatlmp",
+   "engine_source": "768b7f6c5308cf9f",
+   "ran": "2026-11-30T19:23:46",
+   "provisional": {
+    "load_avg": [
+     6.0,
+     13.2
+    ],
+    "cpus": 16
+   },
+   "speed_basis": {
+    "speedup": 2.102633739826808,
+    "adopted": true,
+    "verdict": "exact to tolerance and faster: adopted",
+    "measured": "2026-11-30T11:11:04",
+    "details": {
+     "dispatch_mw": 9.853238225332461e-10
+    }
+   }
+  }
+ ]
+}

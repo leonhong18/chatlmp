@@ -1,0 +1,57 @@
+# Agent-benchmark tasks for PJM (the core's bench/tasks.yaml format; the core's docs/agent-bench.md).
+#
+# Run with the plug-ins on and the files folder set: CHATLMP_PLUGINS=chatlmp_markets.plugin,chatlmp_pjm.plugin and
+# CHATLMP_PJM_ARCHIVE=<a folder holding tests/fixtures/backcast_world.py's output and the contingency-list fixture>.
+# Every number is synthetic. `tests/test_bench_tasks.py` runs every truth step on the synthetic world and resolves every
+# expect path, so the tasks stay valid. The core's runner (scripts/agent_bench.py) reads only its own bench/tasks.yaml,
+# so a scripted round needs an option to name another file first.
+
+version: 1
+
+# The same fixed prompt as the core's file: the benchmark measures the tool, not prompt tuning.
+system: >-
+  You are an autonomous agent with only a shell. A command-line tool named `chatlmp` is on your PATH and you
+  have never used it. Learn it from its own help (`chatlmp --help`, `chatlmp commands`,
+  `chatlmp <command> --help`, `chatlmp schema <command>`) and use it to answer the question. Do not search
+  for source code or documentation files: use only what the tool prints. Your working directory is empty and you
+  may write files there. Work until you have the answer, then end your final message with the requested ANSWER
+  line.
+
+tasks:
+  - id: PJM1
+    tier: basic
+    title: a day-ahead synchronized reserve clearing
+    prompt: >-
+      For PJM on 2026-08-04, what was the mean day-ahead synchronized reserve clearing price at PJM_RTO, and in how many
+      intervals was the cleared amount short of the requirement?
+    answer: mcp=<value> shortage=<count>
+    truth:
+      - {name: res, argv: [pjm, reserves, --day, "2026-08-04", --locale, PJM_RTO]}
+    expect:
+      mcp: {path: res.requirement_sets.0.products.0.mcp.mean, tol: 0.05}
+      shortage: {path: res.requirement_sets.0.products.0.shortage_intervals, type: int}
+
+  - id: PJM2
+    tier: basic
+    title: the station graph from the contingency list
+    prompt: >-
+      How many stations does PJM's public contingency list imply through single-line contingencies, and how many
+      neighbours does station ALDERTON have?
+    answer: stations=<count> degree=<count>
+    truth:
+      - {name: g, argv: [pjm, contingency-graph, --station, ALDERTON]}
+    expect:
+      stations: {path: g.graph.stations, type: int}
+      degree: {path: g.station.degree, type: int}
+
+  - id: PJM3
+    tier: intermediate
+    title: decomposing a price, reference not hub
+    prompt: >-
+      For PJM on 2026-08-05, what are the energy and congestion components at hub.ALPHA at interval index 17?
+    answer: energy=<value> congestion=<value>
+    truth:
+      - {name: d, argv: [markets, decompose, --market, pjm, --day, "2026-08-05", --interval, "17", --location, hub.ALPHA, --limit, "1"]}
+    expect:
+      energy: {path: d.locations.0.energy, tol: 0.01}
+      congestion: {path: d.locations.0.congestion, tol: 0.01}

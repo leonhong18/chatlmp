@@ -1,0 +1,36 @@
+Chat LMP
+Copyright 2026 Leon Hong
+
+Third-party material bundled with Chat LMP, and what it takes from grid operators and from OpenStreetMap, is listed
+with its own terms in the Chat LMP repository's THIRD_PARTY.md.
+
+The chatlmp-solver package bundles examples/timeseries/texas2k-day.csv: made-up hourly shapes over the area names of
+the synthetic Texas2k case (ACTIVSg2000, Texas A&M University), not measured data.
+
+The SCOPF's default ancillary-service requirements (packages/solver/src/chatlmp/engine/reserves.py) are a summary
+computed from the Ancillary Service Plan reports ERCOT posts on its public website, redistributed as an analysis under
+ERCOT's Terms of Use, item 5; ERCOT does not guarantee the accuracy of any such compilations, charts, or analyses. The
+AS demand-curve parameters (packages/solver/src/chatlmp/engine/asdc.py) are four values reproduced unmodified from
+ERCOT's posted "AORDC Regression Fit Parameters for RTC+B Go-Live" workbook. Source: ERCOT; redistributed under
+ERCOT's Terms of Use (https://www.ercot.com/help/terms), item 5.
+
+In the IESO package (markets/ieso), the values and quotations it takes from the IESO's documents are not licensed
+under Apache-2.0: they remain under the IESO's Terms of Use, reproduced with the IESO's notice ("Copyright © 2004-2026
+Independent Electricity System Operator, all rights reserved. This information is subject to the Terms of Use set out
+in the IESO’s website (www.ieso.ca)").
+
+The market packages' code names a few OpenStreetMap values (object ids, station names, tag values and station
+positions), and their verification files record lengths measured on OpenStreetMap's lines: © OpenStreetMap
+contributors, ODbL 1.0 (the Open Database License 1.0). The repository's docs/osm-region.md lists every place.
+
+The market packages' network data is published separately from this repository, as its data release 2026.12.01
+(https://github.com/leonhong18/chatlmp/releases/tag/2026.12.01), and is not covered by this repository's licence.
+It contains data © OpenStreetMap contributors, available under the Open Database License (ODbL) 1.0, and data from the
+U.S. Energy Information Administration and the U.S. Census Bureau (public domain). The ERCOT case's line ratings, and
+those of every market's checks, are derived from FERC Form 1 data via Catalyst Cooperative's Public Utility Data
+Liberation project (PUDL), licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). Each release asset
+carries its own ATTRIBUTION.md; the Chat LMP repository's THIRD_PARTY.md has the terms.
+
+A built UI (frontend/dist, and the chatlmp-ui wheel made from it) bundles JavaScript libraries under their own
+licences. Their texts are in its licenses/ folder: dependencies.md, and inlined.md for the libraries MapLibre GL JS
+carries inlined and pmtiles' BSD-3-Clause text.

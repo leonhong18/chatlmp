@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Chat LMP"
+type: software
+authors:
+  - family-names: "Hong"
+    given-names: "Leon"
+# The code's licence. Third-party content in the repository (IESO content, OpenStreetMap values, PyPSA's example
+# networks, fonts and others) keeps its own terms, listed in THIRD_PARTY.md.
+license: Apache-2.0
+repository-code: "https://github.com/leonhong18/chatlmp"
+version: "0.1.0"
+date-released: "2026-12-01"
+abstract: "A local-first power-flow and network-analysis studio in the browser: DC and AC power flow, DC-OPF, SCOPF, N-1, transfer capability and hosting on public test cases and imported models."
+keywords:
+  - power systems
+  - power flow
+  - optimal power flow
+  - contingency analysis
+  - PyPSA
+references:
+  - type: article
+    title: "Grid Structural Characteristics as Validation Criteria for Synthetic Networks"
+    authors:
+      - family-names: "Birchfield"
+        given-names: "Adam B."
+      - family-names: "Xu"
+        given-names: "Ti"
+      - family-names: "Gegner"
+        given-names: "Kathleen M."
+      - family-names: "Shetye"
+        given-names: "Komal S."
+      - family-names: "Overbye"
+        given-names: "Thomas J."
+    journal: "IEEE Transactions on Power Systems"
+    volume: 32
+    issue: "4"
+    year: 2017

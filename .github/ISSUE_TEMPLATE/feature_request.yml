@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a tool, case, command, or improvement for Chat LMP
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: What are you trying to do that Chat LMP does not support today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: >
+        What would the feature look like — a new tool or view, a new CLI command / MCP tool, a change to an
+        existing one? If it fits the existing command or edit vocabulary, say so (see docs/agents.md).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workaround you're using today, or other tools that do this.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that would help — a reference paper, a similar feature in another tool, a case where this matters.

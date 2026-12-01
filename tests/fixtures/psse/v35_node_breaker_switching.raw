@@ -1,0 +1,185 @@
+@!IC,SBASE,REV,XFRRAT,NXFRAT,BASFRQ
+0,  100.00, 35,     0,     0, 60.00     / PSS(R)E-35.4 synthetic fixture
+SYNTHETIC V35: OPEN SWITCHING DEVICES AND OUT-OF-SERVICE NODES
+ONE STAR OF BREAKERS PER BUS, AS PSS/E WRITES NODE-BREAKER SUBSTATIONS
+GENERAL, THRSHZ=0.0001, PQBRAK=0.7, BLOWUP=5.0, MaxIsolLvls=4, CAMaxReptSln=20, ChkDupCntLbl=0
+RATING, 1, "RATE1 ", "NORMAL                          "
+0 / END OF SYSTEM-WIDE DATA, BEGIN BUS DATA
+@!   I,'NAME        ', BASKV, IDE,AREA,ZONE,OWNER, VM,        VA,    NVHI,   NVLO,   EVHI,   EVLO
+     1,'ALPHA 230   ', 230.0000,3,   1,   1,   1,1.02000,   0.0000,1.10000,0.90000,1.10000,0.90000
+     2,'BRAVO 230   ', 230.0000,2,   1,   1,   2,1.01000,   0.0000,1.10000,0.90000,1.10000,0.90000
+     3,'CHARLIE 230 ', 230.0000,1,   1,   1,   2,1.00000,   0.0000,1.10000,0.90000,1.10000,0.90000
+     4,'DELTA 230   ', 230.0000,1,   1,   1,   1,1.00000,   0.0000,1.10000,0.90000,1.10000,0.90000
+     5,'ECHO 230    ', 230.0000,1,   1,   1,   1,1.00000,   0.0000,1.10000,0.90000,1.10000,0.90000
+0 / END OF BUS DATA, BEGIN LOAD DATA
+@!   I,'ID',STAT,AREA,ZONE,      PL,        QL,        IP,        IQ,        YP,        YQ, OWNER,SCALE,INTRPT,  DGENP,     DGENQ,DGENF,'  LOAD TYPE '
+     2,'1 ',   1,   1,   1,    40.000,    10.000,     0.000,     0.000,     0.000,     0.000,   2,    1,     0,     0.000,     0.000,    0,'            '
+     3,'1 ',   1,   1,   1,    30.000,     5.000,     0.000,     0.000,     0.000,     0.000,   2,    1,     0,     0.000,     0.000,    0,'            '
+     3,'2 ',   1,   1,   1,    50.000,    10.000,     0.000,     0.000,     0.000,     0.000,   2,    1,     0,     0.000,     0.000,    0,'            '
+     3,'3 ',   1,   1,   1,    20.000,     4.000,     0.000,     0.000,     0.000,     0.000,   2,    1,     0,     0.000,     0.000,    0,'            '
+     4,'1 ',   1,   1,   1,    60.000,    15.000,     0.000,     0.000,     0.000,     0.000,   1,    1,     0,     0.000,     0.000,    0,'            '
+     5,'1 ',   1,   1,   1,    10.000,     2.000,     0.000,     0.000,     0.000,     0.000,   1,    1,     0,     0.000,     0.000,    0,'            '
+0 / END OF LOAD DATA, BEGIN FIXED SHUNT DATA
+0 / END OF FIXED SHUNT DATA, BEGIN GENERATOR DATA
+@!   I,'ID',      PG,        QG,        QT,        QB,     VS,    IREG,NREG,     MBASE,     ZR,         ZX,         RT,         XT,     GTAP,STAT, RMPCT,      PT,        PB,BASLOD,O1,    F1,  O2,    F2,  O3,    F3,  O4,    F4,WMOD, WPF
+     1,'1 ',   100.000,     0.000,   200.000,  -200.000,1.02000,     0,     0,   300.000, 0.00000E+0, 1.00000E+0, 0.00000E+0, 0.00000E+0,1.00000,1,  100.0,   300.000,     0.000,   0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000,0, 1.0000
+     2,'1 ',    80.000,     0.000,    60.000,   -60.000,1.01000,     0,     0,   150.000, 0.00000E+0, 1.00000E+0, 0.00000E+0, 0.00000E+0,1.00000,1,  100.0,   150.000,     0.000,   0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000,0, 1.0000
+     2,'2 ',    20.000,     0.000,    30.000,   -30.000,1.01000,     0,     0,    50.000, 0.00000E+0, 1.00000E+0, 0.00000E+0, 0.00000E+0,1.00000,1,  100.0,    50.000,     0.000,   0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000,0, 1.0000
+0 / END OF GENERATOR DATA, BEGIN BRANCH DATA
+@!   I,     J,'CKT',      R,           X,       B,                   'N A M E'                 ,  RATE1,  RATE2,  RATE3,  RATE4,  RATE5,  RATE6,  RATE7,  RATE8,  RATE9, RATE10, RATE11, RATE12,   GI,      BI,      GJ,      BJ,STAT,MET, LEN,  O1,  F1,    O2,  F2,    O3,  F3,    O4,  F4
+     1,     2,'1 ', 1.00000E-2, 1.00000E-1, 2.00000E-2,'ALPHA-BRAVO                             ', 200.0, 220.0, 240.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0, 0.00000, 0.00000, 0.00000, 0.00000,1,1,  10.0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000
+     1,     3,'1 ', 1.00000E-2, 1.00000E-1, 2.00000E-2,'ALPHA-CHARLIE                           ', 200.0, 220.0, 240.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0, 0.00000, 0.00000, 0.00000, 0.00000,1,1,  10.0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000
+     2,     3,'1 ', 1.00000E-2, 1.00000E-1, 2.00000E-2,'BRAVO-CHARLIE                           ', 200.0, 220.0, 240.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0, 0.00000, 0.00000, 0.00000, 0.00000,1,1,  10.0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000
+     3,     4,'1 ', 1.00000E-2, 1.00000E-1, 2.00000E-2,'CHARLIE-DELTA 1                         ', 200.0, 220.0, 240.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0, 0.00000, 0.00000, 0.00000, 0.00000,1,1,  10.0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000
+     2,     4,'1 ', 1.00000E-2, 1.00000E-1, 2.00000E-2,'BRAVO-DELTA                             ', 200.0, 220.0, 240.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0, 0.00000, 0.00000, 0.00000, 0.00000,1,1,  10.0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000
+     3,     4,'2 ', 1.00000E-2, 1.00000E-1, 2.00000E-2,'CHARLIE-DELTA 2                         ', 200.0, 220.0, 240.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0, 0.00000, 0.00000, 0.00000, 0.00000,1,1,  10.0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000
+     4,     5,'1 ', 1.00000E-2, 1.00000E-1, 2.00000E-2,'DELTA-ECHO                              ', 200.0, 220.0, 240.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0, 0.00000, 0.00000, 0.00000, 0.00000,1,1,  10.0,   1,1.0000,   0,1.0000,   0,1.0000,   0,1.0000
+0 / END OF BRANCH DATA, BEGIN SYSTEM SWITCHING DEVICE DATA
+0 / END OF SYSTEM SWITCHING DEVICE DATA, BEGIN TRANSFORMER DATA
+0 / END OF TRANSFORMER DATA, BEGIN AREA DATA
+@! I,   ISW,    PDES,     PTOL,    'ARNAME'
+   1,     1,     0.000,    10.000,'SYNTH       '
+0 / END OF AREA DATA, BEGIN TWO-TERMINAL DC DATA
+0 / END OF TWO-TERMINAL DC DATA, BEGIN VSC DC LINE DATA
+0 / END OF VSC DC LINE DATA, BEGIN IMPEDANCE CORRECTION DATA
+0 / END OF IMPEDANCE CORRECTION DATA, BEGIN MULTI-TERMINAL DC DATA
+0 / END OF MULTI-TERMINAL DC DATA, BEGIN MULTI-SECTION LINE DATA
+0 / END OF MULTI-SECTION LINE DATA, BEGIN ZONE DATA
+   1,'SYNTH       '
+0 / END OF ZONE DATA, BEGIN INTER-AREA TRANSFER DATA
+0 / END OF INTER-AREA TRANSFER DATA, BEGIN OWNER DATA
+   1,'OWNER ONE   '
+   2,'OWNER TWO   '
+0 / END OF OWNER DATA, BEGIN FACTS DEVICE DATA
+0 / END OF FACTS DEVICE DATA, BEGIN SWITCHED SHUNT DATA
+0 / END OF SWITCHED SHUNT DATA, BEGIN GNE DATA
+0 / END OF GNE DATA, BEGIN INDUCTION MACHINE DATA
+0 / END OF INDUCTION MACHINE DATA, BEGIN SUBSTATION DATA
+@! BEGIN SUBSTATION DATA BLOCK
+@!  IS,                'N A M E'                 ,    LATITUDE,   LONGITUDE,    SGR
+     1,'ALPHA                                   ',   0.0000000,   0.0000000, 0.1000
+@! BEGIN SUBSTATION NODE DATA
+@!  NI,                'N A M E'                 ,     I,STATUS,   VM  ,   VA
+     1,'A HUB                                   ',     1,     1
+     2,'A G1                                    ',     1,     1
+     3,'A L12                                   ',     1,     1
+     4,'A L13                                   ',     1,     1
+     0 / END OF SUBSTATION NODE DATA, BEGIN SUBSTATION SWITCHING DEVICE DATA
+@!  NI, NJ,CKTID,                'N A M E'                 ,  TYPE,STATUS, NSTAT,     X  ,  RATE1,  RATE2,  RATE3
+     1,  2, '1 ','A G1 BREAKER                            ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  3, '1 ','A L12 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  4, '1 ','A L13 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     0 / END OF SUBSTATION SWITCHING DEVICE DATA, BEGIN SUBSTATION TERMINAL DATA
+@!   I, NI, TYP,     J,     K, ID
+     1,  2, 'M',              '1 '
+     1,  3, 'B',     2,       '1 '
+     1,  4, 'B',     3,       '1 '
+     0 / END OF SUBSTATION TERMINAL DATA
+@! BEGIN SUBSTATION DATA BLOCK
+@!  IS,                'N A M E'                 ,    LATITUDE,   LONGITUDE,    SGR
+     2,'BRAVO                                   ',   0.0000000,   0.0000000, 0.1000
+@! BEGIN SUBSTATION NODE DATA
+@!  NI,                'N A M E'                 ,     I,STATUS,   VM  ,   VA
+     1,'B HUB                                   ',     2,     1
+     2,'B G1                                    ',     2,     1
+     3,'B G2                                    ',     2,     1
+     4,'B LD1                                   ',     2,     1
+     5,'B L12                                   ',     2,     1
+     6,'B L23                                   ',     2,     1
+     7,'B L24                                   ',     2,     1
+     0 / END OF SUBSTATION NODE DATA, BEGIN SUBSTATION SWITCHING DEVICE DATA
+@!  NI, NJ,CKTID,                'N A M E'                 ,  TYPE,STATUS, NSTAT,     X  ,  RATE1,  RATE2,  RATE3
+     1,  2, '1 ','B G1 BREAKER (OPEN)                     ',     2,     0,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  3, '1 ','B G2 BREAKER                            ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  4, '1 ','B LD1 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  5, '1 ','B L12 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  6, '1 ','B L23 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  7, '1 ','B L24 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     0 / END OF SUBSTATION SWITCHING DEVICE DATA, BEGIN SUBSTATION TERMINAL DATA
+@!   I, NI, TYP,     J,     K, ID
+     2,  2, 'M',              '1 '
+     2,  3, 'M',              '2 '
+     2,  4, 'L',              '1 '
+     2,  5, 'B',     1,       '1 '
+     2,  6, 'B',     3,       '1 '
+     2,  7, 'B',     4,       '1 '
+     0 / END OF SUBSTATION TERMINAL DATA
+@! BEGIN SUBSTATION DATA BLOCK
+@!  IS,                'N A M E'                 ,    LATITUDE,   LONGITUDE,    SGR
+     3,'CHARLIE                                 ',   0.0000000,   0.0000000, 0.1000
+@! BEGIN SUBSTATION NODE DATA
+@!  NI,                'N A M E'                 ,     I,STATUS,   VM  ,   VA
+     1,'C HUB                                   ',     3,     1
+     2,'C LD1                                   ',     3,     0
+     3,'C LD2                                   ',     3,     1
+     4,'C L13                                   ',     3,     1
+     5,'C L23                                   ',     3,     1
+     6,'C L34A                                  ',     3,     1
+     7,'C HUB2                                  ',     3,     1
+     8,'C LD3                                   ',     3,     1
+     9,'C L34B                                  ',     3,     1
+     0 / END OF SUBSTATION NODE DATA, BEGIN SUBSTATION SWITCHING DEVICE DATA
+@!  NI, NJ,CKTID,                'N A M E'                 ,  TYPE,STATUS, NSTAT,     X  ,  RATE1,  RATE2,  RATE3
+     1,  2, '1 ','C LD1 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  3, '1 ','C LD2 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  4, '1 ','C L13 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  5, '1 ','C L23 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  6, '1 ','C L34A BREAKER (OPEN)                   ',     2,     0,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  7, '1 ','C BUS COUPLER (OPEN)                    ',     2,     0,     1, 0.00010,   0.00,   0.00,   0.00
+     7,  8, '1 ','C LD3 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     7,  9, '1 ','C L34B BREAKER                          ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     0 / END OF SUBSTATION SWITCHING DEVICE DATA, BEGIN SUBSTATION TERMINAL DATA
+@!   I, NI, TYP,     J,     K, ID
+     3,  2, 'L',              '1 '
+     3,  3, 'L',              '2 '
+     3,  4, 'B',     1,       '1 '
+     3,  5, 'B',     2,       '1 '
+     3,  6, 'B',     4,       '1 '
+     3,  8, 'L',              '3 '
+     3,  9, 'B',     4,       '2 '
+     0 / END OF SUBSTATION TERMINAL DATA
+@! BEGIN SUBSTATION DATA BLOCK
+@!  IS,                'N A M E'                 ,    LATITUDE,   LONGITUDE,    SGR
+     4,'DELTA                                   ',   0.0000000,   0.0000000, 0.1000
+@! BEGIN SUBSTATION NODE DATA
+@!  NI,                'N A M E'                 ,     I,STATUS,   VM  ,   VA
+     1,'D HUB                                   ',     4,     1
+     2,'D LD1                                   ',     4,     1
+     3,'D L34A                                  ',     4,     1
+     4,'D L24                                   ',     4,     1
+     5,'D L34B                                  ',     4,     1
+     6,'D L45                                   ',     4,     1
+     0 / END OF SUBSTATION NODE DATA, BEGIN SUBSTATION SWITCHING DEVICE DATA
+@!  NI, NJ,CKTID,                'N A M E'                 ,  TYPE,STATUS, NSTAT,     X  ,  RATE1,  RATE2,  RATE3
+     1,  2, '1 ','D LD1 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  3, '1 ','D L34A BREAKER                          ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  4, '1 ','D L24 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  5, '1 ','D L34B BREAKER                          ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  6, '1 ','D L45 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     0 / END OF SUBSTATION SWITCHING DEVICE DATA, BEGIN SUBSTATION TERMINAL DATA
+@!   I, NI, TYP,     J,     K, ID
+     4,  2, 'L',              '1 '
+     4,  3, 'B',     3,       '1 '
+     4,  4, 'B',     2,       '1 '
+     4,  5, 'B',     3,       '2 '
+     4,  6, 'B',     5,       '1 '
+     0 / END OF SUBSTATION TERMINAL DATA
+@! BEGIN SUBSTATION DATA BLOCK
+@!  IS,                'N A M E'                 ,    LATITUDE,   LONGITUDE,    SGR
+     5,'ECHO                                    ',   0.0000000,   0.0000000, 0.1000
+@! BEGIN SUBSTATION NODE DATA
+@!  NI,                'N A M E'                 ,     I,STATUS,   VM  ,   VA
+     1,'E HUB                                   ',     5,     0
+     2,'E LD1                                   ',     5,     0
+     3,'E L45                                   ',     5,     0
+     0 / END OF SUBSTATION NODE DATA, BEGIN SUBSTATION SWITCHING DEVICE DATA
+@!  NI, NJ,CKTID,                'N A M E'                 ,  TYPE,STATUS, NSTAT,     X  ,  RATE1,  RATE2,  RATE3
+     1,  2, '1 ','E LD1 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     1,  3, '1 ','E L45 BREAKER                           ',     2,     1,     1, 0.00010,   0.00,   0.00,   0.00
+     0 / END OF SUBSTATION SWITCHING DEVICE DATA, BEGIN SUBSTATION TERMINAL DATA
+@!   I, NI, TYP,     J,     K, ID
+     5,  2, 'L',              '1 '
+     5,  3, 'B',     4,       '1 '
+     0 / END OF SUBSTATION TERMINAL DATA
+0 / END OF SUBSTATION DATA
+Q

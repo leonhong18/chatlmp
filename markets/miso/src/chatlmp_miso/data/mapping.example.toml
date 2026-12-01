@@ -1,0 +1,70 @@
+# An INVENTED example of the column mapping the generic reader takes (chatlmp_miso/data/mapped.py).
+#
+# Every column name below (EXAMPLE_*) is made up for this example and for the package's invented test files: none is a
+# column name of a MISO report. To read your own files, copy this file to <archive>/mapping.toml (or point
+# $CHATLMP_MISO_MAPPING at it), keep the tables of the products you have, and replace each EXAMPLE_* name with the
+# column name in your own file. Fields, time forms and options: the docstring of chatlmp_miso/data/mapped.py.
+# The file must be long (one row per record); reshape a wide file first.
+
+[rt_5min_expost_lmp]
+time = { column = "EXAMPLE_INTERVAL_START", format = "%Y-%m-%d %H:%M", stamp_is = "begin", minutes = 5, zone = "EST" }
+columns = { EXAMPLE_NODE = "node", EXAMPLE_PRICE = "lmp", EXAMPLE_CONGESTION = "mcc", EXAMPLE_LOSS = "mlc" }
+
+[rt_5min_exante_asm_mcp]
+time = { column = "EXAMPLE_INTERVAL_START", format = "%Y-%m-%d %H:%M", stamp_is = "begin", minutes = 5 }
+columns = { EXAMPLE_ZONE = "location", EXAMPLE_PRODUCT_LABEL = "mcp_type", EXAMPLE_PRODUCT = "product", EXAMPLE_PRICE = "price" }
+
+[rt_5min_expost_asm_mcp]
+time = { column = "EXAMPLE_INTERVAL_START", format = "%Y-%m-%d %H:%M", stamp_is = "begin", minutes = 5 }
+columns = { EXAMPLE_ZONE = "location", EXAMPLE_PRODUCT_LABEL = "mcp_type", EXAMPLE_PRODUCT = "product", EXAMPLE_PRICE = "price" }
+
+[da_exante_str_mcp]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", hour_ending_column = "EXAMPLE_HOUR_ENDING" }
+columns = { EXAMPLE_ZONE = "location", EXAMPLE_PRODUCT_LABEL = "mcp_type", EXAMPLE_PRICE = "price" }
+fixed = { product = "str" }
+
+[da_expost_str_mcp]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", hour_ending_column = "EXAMPLE_HOUR_ENDING" }
+columns = { EXAMPLE_ZONE = "location", EXAMPLE_PRODUCT_LABEL = "mcp_type", EXAMPLE_PRICE = "price" }
+fixed = { product = "str" }
+
+[da_exante_ramp_mcp]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", hour_ending_column = "EXAMPLE_HOUR_ENDING" }
+columns = { EXAMPLE_ZONE = "location", EXAMPLE_PRODUCT_LABEL = "mcp_type", EXAMPLE_PRODUCT = "product", EXAMPLE_PRICE = "price" }
+
+[da_expost_ramp_mcp]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", hour_ending_column = "EXAMPLE_HOUR_ENDING" }
+columns = { EXAMPLE_ZONE = "location", EXAMPLE_PRODUCT_LABEL = "mcp_type", EXAMPLE_PRODUCT = "product", EXAMPLE_PRICE = "price" }
+
+[da_bc_hist]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", hour_ending_column = "EXAMPLE_HOUR_ENDING" }
+columns = { EXAMPLE_CONSTRAINT_ID = "constraint_id", EXAMPLE_CONSTRAINT = "name", EXAMPLE_SHADOW_PRICE = "shadow_price", EXAMPLE_PURPOSE = "description", EXAMPLE_STEP1_MW = "bp1", EXAMPLE_STEP1_PRICE = "pc1" }
+
+[rt_bc_hist]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", clock_column = "EXAMPLE_CLOCK", clock_format = "%H:%M", stamp_is = "begin", minutes = 5 }
+columns = { EXAMPLE_CONSTRAINT_ID = "constraint_id", EXAMPLE_CONSTRAINT = "name", EXAMPLE_SHADOW_PRICE = "shadow_price", EXAMPLE_PURPOSE = "description", EXAMPLE_STEP1_MW = "bp1", EXAMPLE_STEP1_PRICE = "pc1" }
+
+[sr_la_rg]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", hour_ending_column = "EXAMPLE_HOUR_ENDING" }
+columns = { EXAMPLE_AREA = "region", EXAMPLE_FORECAST_MW = "mtlf_mw", EXAMPLE_OUT_MW = "outage_mw" }
+
+[sr_gfm]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", hour_ending_column = "EXAMPLE_HOUR_ENDING" }
+columns = { EXAMPLE_RUN = "market", EXAMPLE_AREA = "region", EXAMPLE_FUEL = "fuel", EXAMPLE_MW = "mw" }
+
+[mom]
+time = { day_column = "EXAMPLE_DAY", day_format = "%Y-%m-%d", hour_ending_column = "EXAMPLE_HOUR_ENDING" }
+columns = { EXAMPLE_AREA = "region", EXAMPLE_GROUP = "section", EXAMPLE_LINE = "item", EXAMPLE_MW = "mw" }
+
+[nsi_5min]
+time = { column = "EXAMPLE_INTERVAL_END", format = "%Y-%m-%d %H:%M", stamp_is = "end", minutes = 5 }
+columns = { EXAMPLE_NEIGHBOUR = "counterparty", EXAMPLE_MW = "posted" }
+records = "example_rows"
+net_import_sign = 1
+
+[nai]
+time = { column = "EXAMPLE_INTERVAL_END", format = "%Y-%m-%d %H:%M", stamp_is = "end", minutes = 5 }
+columns = { EXAMPLE_MW = "posted" }
+fixed = { counterparty = "MISO" }
+records = "example_rows"
+net_import_sign = 1

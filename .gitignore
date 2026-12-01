@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+# Local agent settings
+.claude/settings.local.json
+# Data never lives in git (see docs/data.md): it is under $CHATLMP_DATA
+*.pmtiles
+*.zip
+# The test suite's per-session data overlays (tests/conftest.py, docs/testing.md)
+.test-sandbox/
+# mkdocs build output (docs/docs-site.md)
+/site/
+# tests/e2e/smoke.py's screenshots, unless --refresh-docs / CHATLMP_SMOKE_REFRESH_DOCS=1
+.smoke-output/
+# local tool caches
+.ruff_cache/
+# run_sharded.sh working files: per-shard/merged JSON lands under .smoke-output/ (already ignored above); only
+# its stdout logs land under docs/screenshots/, debug-only
+docs/screenshots/shard-*.stdout.log
+docs/screenshots/server-*.stdout.log
